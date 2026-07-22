@@ -73,11 +73,11 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+# .env
+# .env.development.local
+# .env.test.local
+# .env.production.local
+# .env.local
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -135,7 +135,7 @@ audio.webm
 *.wav
 
 # Firebase Admin SDK key
-spanish-pronunciation-pro-firebase-admin*
+# spanish-pronunciation-pro-firebase-admin*
 
 # Python temp files
 __pycache__/
@@ -150,8 +150,8 @@ __pycache__/
 # Backend-specific ignores
 serviceAccountKey.json
 config.py
-spanish-pronunciation-pro-firebase-adminsdk-fbsvc-ede0ecd420.json
-spanish-pronunciation-pro-firebase-adminsdk-fbsvc-af37a865d2.json
+# spanish-pronunciation-pro-firebase-adminsdk-fbsvc-ede0ecd420.json
+# spanish-pronunciation-pro-firebase-adminsdk-fbsvc-af37a865d2.json
 
 # Frontend-specific ignores
 .idea
@@ -175,4 +175,4 @@ node_modules/
 frontend/node_modules/
 
 # Environment variables
-.env
+# .env
