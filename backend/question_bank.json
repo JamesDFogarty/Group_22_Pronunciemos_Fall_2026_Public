@@ -1,0 +1,60 @@
+{
+  "special_vowel_combinations": {
+    "ai": {
+      "word": [
+        "aire",
+        "baile",
+        "paisaje",
+        "maíz",
+        "caimán",
+        "traición"
+      ],
+      "sentences": [
+        "El aire mueve las hojas.",
+        "Bailamos cerca del mar.",
+        "El paisaje parece tranquilo.",
+        "Compramos maíz amarillo.",
+        "El caimán nada despacio.",
+        "La traición causó tristeza."
+      ]
+    }
+  },
+  "consonants": {
+    "soft_consonants": {
+      "word": [
+        "cena",
+        "cielo",
+        "cine",
+        "cero",
+        "gente",
+        "girasol"
+      ],
+      "sentences": [
+        "La cena está preparada.",
+        "El cielo está despejado.",
+        "Vamos al cine esta noche.",
+        "Tengo cero monedas.",
+        "La gente espera afuera.",
+        "El girasol crece rápidamente."
+      ]
+    },
+    "ll": {
+      "word": [
+        "lluvia",
+        "llave",
+        "calle",
+        "caballo",
+        "estrella",
+        "amarillo"
+      ],
+      "sentences": [
+        "La lluvia moja la calle.",
+        "La llave está en la mesa.",
+        "El caballo corre rápido.",
+        "Veo una estrella brillante.",
+        "El autobús es amarillo.",
+        "Ella camina por la calle."
+      ]
+    }
+  }
+}

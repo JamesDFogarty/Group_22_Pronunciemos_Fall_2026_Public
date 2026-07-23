@@ -6,7 +6,14 @@ from fastapi import FastAPI, HTTPException, Form, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-
+import random
+import librosa
+import soundfile as sf
+import numpy as np
+import string
+import asyncio
+from collections import deque
+from pathlib import Path
 
 import firebase_admin
 from firebase_admin import credentials, auth, firestore
@@ -64,6 +71,94 @@ app.mount("/audio", StaticFiles(directory="audio"), name="audio")
 
 with open("accent_metadata.json", "r", encoding="utf-8") as f:
     accent_data = json.load(f)
+
+
+BASE_DIR = Path(__file__).resolve().parent
+
+QUESTION_BANK_PATH = BASE_DIR / "question_bank.json"
+
+
+def normalize_bank_key(value: str) -> str:
+    normalized = value.strip().lower().replace(" ", "_")
+
+    aliases = {
+        "words": "word",
+        "sentence": "sentences",
+    }
+
+    return aliases.get(normalized, normalized)
+
+
+def load_question_bank(path: Path):
+
+    if not path.exists():
+        raise RuntimeError(
+            f"Question bank file was not found: {path}"
+        )
+
+    with path.open("r", encoding="utf-8") as bank_file:
+        raw_bank = json.load(bank_file)
+
+    loaded_bank = {}
+
+    for chunk, lessons in raw_bank.items():
+        for lesson, difficulties in lessons.items():
+            for difficulty, questions in difficulties.items():
+
+                clean_questions = list(
+                    dict.fromkeys(
+                        question.strip()
+                        for question in questions
+                        if isinstance(question, str) and question.strip()
+                    )
+                )
+
+                if not clean_questions:
+                    raise ValueError(
+                        f"No questions found for "
+                        f"{chunk}/{lesson}/{difficulty}"
+                    )
+
+                key = (
+                    normalize_bank_key(chunk),
+                    normalize_bank_key(lesson),
+                    normalize_bank_key(difficulty),
+                )
+
+                loaded_bank[key] = clean_questions
+
+    return loaded_bank
+
+
+QUESTION_BANK = load_question_bank(QUESTION_BANK_PATH)
+
+question_queues = {}
+
+last_questions = {}
+
+question_bank_lock = asyncio.Lock()
+
+
+def refill_question_queue(key):
+    """
+    shuffle all questions for one lesson and create a new queue
+    """
+
+    questions = QUESTION_BANK[key].copy()
+    random.shuffle(questions)
+
+    previous_question = last_questions.get(key)
+
+    if (
+        len(questions) > 1
+        and questions[0] == previous_question
+    ):
+        questions[0], questions[1] = questions[1], questions[0]
+
+    queue = deque(questions)
+    question_queues[key] = queue
+
+    return queue
 
 @app.get("/")
 async def root():
@@ -130,19 +225,6 @@ model = genai.GenerativeModel(
   generation_config=generation_config,
 )
 
-
-#For testing
-#custom_http_client = httpx.Client(
-   # timeout=httpx.Timeout(
-        #timeout=120.0,  # Total timeout
-       # connect=15.0,   # Time to establish the 'handshake'
-       # read=90.0,      # Time to wait for the AI's actual data
-        #write=15.0      # Time to send your prompt to OpenAI
-    #),
-    # Disables connection pooling which can "hang" behind proxies
-   # limits=httpx.Limits(max_connections=5, max_keepalive_connections=0)
-#)
-#unsafe_http_client = httpx.Client(verify=False)
 
 @app.post("/sendVoiceNote")
 async def send_voice_note(data: AudioData):
@@ -411,83 +493,50 @@ async def updateTopicProgress(uid, topic: int):
 
 
 @app.post("/generateSentence")
-async def generateSentence(chunk: str, lesson: str, difficulty: str):
-    try:
-        if chunk == "special_vowel_combinations" and difficulty == "sentences":
-            # Generate a word
-            word_prompt = (
-                f"SYSTEM: You are a helpful assistant that generates a large variety of clean Spanish words for a pronunciation app for beginners. "
-                f"The current lesson chunk is '{chunk}', specific lesson is '{lesson}', and difficulty is 'word'. "
-                f"Make sure the word includes '{lesson}' exactly as it appears. "
-                f"USER: Generate one unique and creative Spanish word for the lesson '{lesson}' in the chunk '{chunk}'."
-            )
-            
-            word_response = model.generate_content(
-                word_prompt,
-                generation_config=genai.types.GenerationConfig(
-                temperature=0.5,  
-                top_p=1,
-                top_k=1,          
-                
+async def generateSentence(
+    chunk: str,
+    lesson: str,
+    difficulty: str
+):
+    """
+    Return one premade question without repeating questions
+    until the selected bank has been exhausted.
+    """
+
+    key = (
+        normalize_bank_key(chunk),
+        normalize_bank_key(lesson),
+        normalize_bank_key(difficulty),
     )
-            )
-            generated_word = word_response.text.strip()
 
-            if "\n" in generated_word:
-                generated_word = generated_word.split("\n")[0].strip()
+    async with question_bank_lock:
 
-            # Generate a sentence including that word
-            sentence_prompt = (
-                f"SYSTEM: You are a helpful assistant generating Spanish sentences (max 10 words). "
-                f"The sentence must include the word '{generated_word}' exactly. "
-                f"Generate ONLY the Spanish sentence, no extra text. Use correct accents. "
-                f"USER: Generate a unique Spanish sentence for lesson '{lesson}' including the word '{generated_word}'."
+        # The requested combination does not exist in question_bank.json.
+        if key not in QUESTION_BANK:
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    "No premade questions found for "
+                    f"chunk='{chunk}', "
+                    f"lesson='{lesson}', "
+                    f"difficulty='{difficulty}'."
+                ),
             )
-            
-            sentence_response = model.generate_content(
-                sentence_prompt,
-                generation_config=genai.types.GenerationConfig(temperature=1.0)
-            )
-            current_sentence = sentence_response.text.strip()
 
-        else:
-            # General generation logic
-            general_prompt = (
-                f"SYSTEM: You are a helpful assistant generating Spanish {difficulty} for a pronunciation app. "
-                f"Lesson chunk: '{chunk}', Specific lesson: '{lesson}'. "
-                f"If the difficulty is sentences, keep it under 10 words unless it's 'complex sentences'. "
-                f"Generate ONLY the Spanish text, no explanations or introductions. "
-                f"CRITICAL RULES: "
-                f"1. Output ONLY the word itself. "
-                f"2. Do NOT provide a list. "
-                f"3. Do NOT provide definitions or translations. "
-                f"4. Do NOT use bullet points or numbering. "
-                f"5. No conversational filler (no 'Here is your word'). "
-                f"Example Request: Lesson 'll', Difficulty 'word' "
-                f"Example Response: Lluvia"
-                f"USER: Generate a unique and creative Spanish {difficulty} for the lesson '{lesson}' in the chunk '{chunk}'."
-            )
-            
-            response = model.generate_content(
-                general_prompt,
-                generation_config=genai.types.GenerationConfig(
-                temperature=0.5,  
-                top_p=1,
-                top_k=1,          
-                
-                )
-            )
-            current_sentence = response.text.strip()
+        # Get the existing queue for this lesson.
+        queue = question_queues.get(key)
 
-    except Exception as e:
-        print(f"!!! GEMINI ERROR: {e}")
-        backup_sentences = [
-            "El gato duerme.", "La niña corre.", "El perro ladra.", 
-            "Hace mucho calor.", "Llueve afuera.", "El vaso está lleno."
-        ]
-        current_sentence = random.choice(backup_sentences)
-        
-    return current_sentence
+        # Create and shuffle the queue when it is missing or empty.
+        if not queue:
+            queue = refill_question_queue(key)
+
+        # Remove and return the next question.
+        question = queue.popleft()
+
+        # Remember it so the next cycle does not immediately repeat it.
+        last_questions[key] = question
+
+    return question
 
 
 @app.post("/get-coaching")

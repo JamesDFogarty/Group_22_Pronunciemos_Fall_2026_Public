@@ -79,7 +79,7 @@ const generateLessonData = (topic, lesson, level) => {
   };
 };
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = "http://127.0.0.1:8080";
 
 function LessonsPracticePage() {
   const [user] = useAuthState(auth);
@@ -707,14 +707,14 @@ const sendAudioToServer = (blob) => {
       <Confetti
         width={dimensions.width}
         height={dimensions.height}
-        recycle={false} // Stops it from looping forever
+        recycle={false} 
         numberOfPieces={300}
-        gravity={0.2} // Makes it fall slightly slower 
+        gravity={0.2}  
         style={{
-          position: 'fixed', // Use fixed to ensure it ignores scroll/container height
+          position: 'fixed', 
           top: 0,
           left: 0,
-          zIndex: 1000 // Ensure it's on top of all cards
+          zIndex: 1000 
         }}
       />
     )}
