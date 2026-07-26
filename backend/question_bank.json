@@ -1,0 +1,618 @@
+{
+  "vowels": {
+    "a": {
+      "words": [
+        "casa",
+        "mapa",
+        "cama",
+        "taza",
+        "rana",
+        "plaza",
+        "manzana",
+        "ventana"
+      ],
+      "simple_sentences": [
+        "Ana lava la taza.",
+        "La rana salta.",
+        "Marta abre la ventana.",
+        "La manzana está madura.",
+        "Pablo camina a casa.",
+        "Sara prepara una ensalada."
+      ],
+      "complex_sentences": [
+        "Ana prepara una ensalada mientras Marta lava las tazas.",
+        "La rana salta hasta la plaza cuando empieza la mañana.",
+        "Pablo guarda el mapa antes de caminar hacia la montaña.",
+        "La maestra habla con calma para ayudar a la clase."
+      ]
+    },
+    "e": {
+      "words": [
+        "mesa",
+        "leche",
+        "verde",
+        "tener",
+        "enero",
+        "pelota",
+        "escuela",
+        "elefante"
+      ],
+      "simple_sentences": [
+        "Elena bebe leche.",
+        "La mesa es verde.",
+        "Pedro tiene una pelota.",
+        "El elefante es enorme.",
+        "Elena entra en la escuela.",
+        "Pepe vende tomates."
+      ],
+      "complex_sentences": [
+        "Elena bebe leche mientras espera que empiece la clase.",
+        "El elefante se mueve lentamente entre los árboles verdes.",
+        "Pedro tiene que entregar el proyecto antes del viernes.",
+        "La maestra explica el ejercicio para que todos lo entiendan."
+      ]
+    },
+    "i": {
+      "words": [
+        "vino",
+        "isla",
+        "libro",
+        "niño",
+        "camisa",
+        "familia",
+        "visita",
+        "difícil"
+      ],
+      "simple_sentences": [
+        "Mi prima vive aquí.",
+        "El niño mira el libro.",
+        "Isabel visita a su familia.",
+        "La camisa está limpia.",
+        "Luis dibuja un círculo.",
+        "La niña sonríe."
+      ],
+      "complex_sentences": [
+        "Mi prima visita la isla porque quiere vivir allí algún día.",
+        "El niño mira el libro mientras identifica las imágenes.",
+        "Isabel limpia la cocina antes de recibir a su familia.",
+        "Luis escribe una historia difícil, pero sigue intentándolo."
+      ]
+    },
+    "o": {
+      "words": [
+        "oso",
+        "lobo",
+        "rojo",
+        "boca",
+        "tomate",
+        "otoño",
+        "doctor",
+        "comedor"
+      ],
+      "simple_sentences": [
+        "El oso come.",
+        "El globo es rojo.",
+        "Rosa compra tomates.",
+        "El doctor abrió la boca.",
+        "El lobo corre solo.",
+        "Comemos en el comedor."
+      ],
+      "complex_sentences": [
+        "El oso come tomates mientras el lobo observa desde el bosque.",
+        "Rosa compró un globo rojo porque hoy celebra su cumpleaños.",
+        "El doctor recomendó reposo después de observar los síntomas.",
+        "Cuando llega el otoño, los colores del bosque cambian poco a poco."
+      ]
+    },
+    "u": {
+      "words": [
+        "uva",
+        "uno",
+        "luna",
+        "tubo",
+        "música",
+        "mucho",
+        "universo",
+        "futuro"
+      ],
+      "simple_sentences": [
+        "Una uva cayó.",
+        "La luna luce mucho.",
+        "Julia escucha música.",
+        "Tu futuro es único.",
+        "Bruno usa un tubo.",
+        "Luz sube la escalera."
+      ],
+      "complex_sentences": [
+        "Julia escucha música mientras dibuja la luna sobre un fondo azul.",
+        "Bruno usa un tubo nuevo para construir una fuente pequeña.",
+        "Aunque tuvo dudas, Luz buscó una solución útil para el grupo.",
+        "Tu futuro puede cambiar cuando descubres nuevas oportunidades."
+      ]
+    }
+  },
+  "consonants": {
+    "soft_consonants": {
+      "words": [
+        "cena",
+        "cielo",
+        "cine",
+        "cereza",
+        "gente",
+        "girasol",
+        "gigante",
+        "gelatina"
+      ],
+      "sentences": [
+        "La cena está preparada.",
+        "El cielo está despejado.",
+        "La gente visita el cine.",
+        "El girasol crece en el jardín.",
+        "Cecilia sirve gelatina de cereza.",
+        "El gigante camina lentamente."
+      ]
+    },
+    "hard_consonants": {
+      "words": [
+        "casa",
+        "copa",
+        "cuna",
+        "gato",
+        "goma",
+        "gusano",
+        "queso",
+        "guerra"
+      ],
+      "sentences": [
+        "Carlos compra una copa.",
+        "El gato juega con la cuerda.",
+        "Gustavo guarda el queso.",
+        "La casa queda junto al lago.",
+        "El gusano cruza la cuna de hojas.",
+        "La guerra terminó hace muchos años."
+      ]
+    },
+    "vowel_consonant_combos": {
+      "words": [
+        "mapa",
+        "mesa",
+        "mimo",
+        "moto",
+        "mula",
+        "pato",
+        "tela",
+        "vino"
+      ],
+      "sentences": [
+        "Marta mira el mapa.",
+        "Pepe pone pan en la mesa.",
+        "Mi moto tiene una rueda nueva.",
+        "La mula camina por el campo.",
+        "El pato nada en el lago.",
+        "Violeta vende vino y queso."
+      ]
+    }
+  },
+  "unique_sounds": {
+    "ñ": {
+      "words": [
+        "niño",
+        "mañana",
+        "año",
+        "señor",
+        "piña",
+        "baño",
+        "español",
+        "otoño"
+      ],
+      "sentences": [
+        "El niño come piña.",
+        "Mañana es mi cumpleaños.",
+        "El señor habla español.",
+        "En otoño hace frío.",
+        "La niña entra al baño.",
+        "Este año viajamos a España."
+      ]
+    },
+    "rr": {
+      "words": [
+        "perro",
+        "carro",
+        "tierra",
+        "correr",
+        "barrio",
+        "torre",
+        "arroz",
+        "guitarra"
+      ],
+      "sentences": [
+        "El perro corre por el barrio.",
+        "El carro está junto a la torre.",
+        "Rosa prepara arroz.",
+        "La guitarra suena fuerte.",
+        "El ferrocarril cruza la tierra.",
+        "Quiero correr alrededor del parque."
+      ]
+    },
+    "ll": {
+      "words": [
+        "llave",
+        "lluvia",
+        "amarillo",
+        "calle",
+        "pollo",
+        "caballo",
+        "silla",
+        "botella"
+      ],
+      "sentences": [
+        "La llave está en la silla.",
+        "La lluvia moja la calle.",
+        "El caballo amarillo corre.",
+        "El pollo está junto a la botella.",
+        "Ella lleva una chaqueta amarilla.",
+        "La calle está llena de hojas."
+      ]
+    },
+    "ch": {
+      "words": [
+        "chico",
+        "chica",
+        "leche",
+        "noche",
+        "mucho",
+        "cuchara",
+        "chocolate",
+        "derecha"
+      ],
+      "sentences": [
+        "La chica toma leche.",
+        "El chico come chocolate.",
+        "Esta noche hace mucho frío.",
+        "La cuchara está a la derecha.",
+        "Nacho escucha una canción.",
+        "El cachorro duerme mucho."
+      ]
+    },
+    "qu": {
+      "words": [
+        "queso",
+        "quince",
+        "querer",
+        "pequeño",
+        "parque",
+        "equipo",
+        "quemar",
+        "quizá"
+      ],
+      "sentences": [
+        "Quiero comer queso.",
+        "El equipo juega en el parque.",
+        "Quizá lleguemos a las quince.",
+        "El perro pequeño quiere correr.",
+        "No debes quemar el papel.",
+        "Queta compró quince paquetes."
+      ]
+    }
+  },
+  "special_vowel_combinations": {
+    "ai": {
+      "words": [
+        "aire",
+        "baile",
+        "paisaje",
+        "caimán",
+        "traigo",
+        "vainilla",
+        "fraile",
+        "gaita"
+      ],
+      "sentences": [
+        "El aire está fresco.",
+        "Vamos al baile esta noche.",
+        "El paisaje es muy bonito.",
+        "Traigo vainilla para el postre.",
+        "El caimán nada lentamente.",
+        "El fraile escucha una gaita."
+      ]
+    },
+    "ue": {
+      "words": [
+        "fuego",
+        "puerta",
+        "huevo",
+        "nuevo",
+        "escuela",
+        "sueño",
+        "puente",
+        "luego"
+      ],
+      "sentences": [
+        "El fuego está encendido.",
+        "Cierra la puerta, por favor.",
+        "El huevo está en la mesa.",
+        "La escuela tiene un puente nuevo.",
+        "Tengo sueño luego de estudiar.",
+        "Puedes volver después."
+      ]
+    },
+    "eu": {
+      "words": [
+        "Europa",
+        "eucalipto",
+        "deuda",
+        "neumático",
+        "reunión",
+        "neutral",
+        "seudónimo",
+        "feudal"
+      ],
+      "sentences": [
+        "Europa tiene muchos idiomas.",
+        "El eucalipto crece rápido.",
+        "La deuda quedó pagada.",
+        "El neumático está nuevo.",
+        "La reunión fue neutral.",
+        "El autor usa un seudónimo."
+      ]
+    },
+    "au": {
+      "words": [
+        "auto",
+        "aula",
+        "pausa",
+        "causa",
+        "autor",
+        "aplauso",
+        "aurora",
+        "restaurante"
+      ],
+      "sentences": [
+        "El auto está afuera.",
+        "Entramos al aula.",
+        "Hagamos una pausa.",
+        "El autor recibió un aplauso.",
+        "La aurora iluminó el cielo.",
+        "Cenamos en un restaurante."
+      ]
+    },
+    "ei": {
+      "words": [
+        "reina",
+        "peine",
+        "seis",
+        "veinte",
+        "aceite",
+        "afeitar",
+        "reino",
+        "reiniciar"
+      ],
+      "sentences": [
+        "La reina tiene un peine.",
+        "Tengo seis libros.",
+        "Hay aceite en la cocina.",
+        "Mi padre se va a afeitar.",
+        "El rey gobierna el reino.",
+        "Debemos reiniciar el equipo."
+      ]
+    },
+    "ia": {
+      "words": [
+        "familia",
+        "viaje",
+        "diario",
+        "piano",
+        "historia",
+        "farmacia",
+        "gracia",
+        "hacia"
+      ],
+      "sentences": [
+        "Mi familia sale de viaje.",
+        "Escribo en mi diario.",
+        "Lucía toca el piano.",
+        "La historia termina bien.",
+        "Camino hacia la farmacia.",
+        "María dio las gracias."
+      ]
+    },
+    "io": {
+      "words": [
+        "radio",
+        "patio",
+        "limpio",
+        "novio",
+        "estudio",
+        "edificio",
+        "silencio",
+        "precio"
+      ],
+      "sentences": [
+        "La radio está en el patio.",
+        "El piso está limpio.",
+        "Mi novio estudia medicina.",
+        "El edificio está en silencio.",
+        "Conozco el precio del libro.",
+        "Estudio español todos los días."
+      ]
+    },
+    "oi": {
+      "words": [
+        "oigo",
+        "boina",
+        "heroico",
+        "coincidir",
+        "androide",
+        "estoico",
+        "boicot",
+        "coincidencia"
+      ],
+      "sentences": [
+        "Oigo música desde aquí.",
+        "La boina es negra.",
+        "Su esfuerzo fue heroico.",
+        "No quiero coincidir con ese horario.",
+        "El androide camina despacio.",
+        "La coincidencia fue sorprendente."
+      ]
+    },
+    "ui": {
+      "words": [
+        "ruido",
+        "cuidar",
+        "ciudad",
+        "juicio",
+        "circuito",
+        "huir",
+        "construir",
+        "destruir"
+      ],
+      "sentences": [
+        "Escucho un ruido fuerte.",
+        "Debemos cuidar la ciudad.",
+        "El juicio terminó ayer.",
+        "El circuito está cerrado.",
+        "El conejo intenta huir.",
+        "Van a construir una escuela."
+      ]
+    },
+    "ie": {
+      "words": [
+        "tierra",
+        "cielo",
+        "tiempo",
+        "piedra",
+        "fiesta",
+        "nieve",
+        "siempre",
+        "siete"
+      ],
+      "sentences": [
+        "La tierra está húmeda.",
+        "El cielo está azul.",
+        "No tengo mucho tiempo.",
+        "La piedra cayó al suelo.",
+        "Siempre celebramos esta fiesta.",
+        "Siete niños juegan en la nieve."
+      ]
+    }
+  },
+  "accent_marks": {
+    "accent_marks": {
+      "regional_practice": [
+        "Lee en voz alta y marca la sílaba tónica: café, canción, árbol y música.",
+        "Compara la pronunciación de papa y papá, publico y publicó, termino y terminó.",
+        "Pronuncia con claridad las palabras: lápiz, teléfono, difícil y también.",
+        "Lee la oración: María llevó el camión hasta la estación.",
+        "Identifica dónde cae el énfasis en: médico, pared, azúcar y compás.",
+        "Repite dos veces: El pájaro cantó una canción junto al árbol."
+      ]
+    }
+  },
+  "regional_differences": {
+    "mexico": {
+      "easy": [
+        "México",
+        "tortilla",
+        "chile",
+        "calle",
+        "gente",
+        "zapato"
+      ],
+      "medium": [
+        "La tortilla está caliente.",
+        "La gente camina por la calle.",
+        "Quiero chile con mi comida.",
+        "Ese zapato es nuevo.",
+        "México tiene muchos acentos.",
+        "El niño compra una quesadilla."
+      ],
+      "hard": [
+        "En distintas regiones de México, algunas palabras cambian de ritmo y entonación.",
+        "La gente camina por la calle mientras compra tortillas y fruta fresca.",
+        "El sonido de la s suele mantenerse claro en muchas variedades del español mexicano.",
+        "Aunque el vocabulario cambia por región, los hablantes se entienden sin dificultad.",
+        "La entonación puede variar entre el norte, el centro y el sur del país.",
+        "Practica esta frase con ritmo natural: ¿Quieres una quesadilla con chile?"
+      ]
+    },
+    "spain": {
+      "easy": [
+        "cena",
+        "zapato",
+        "gracias",
+        "vosotros",
+        "calle",
+        "Madrid"
+      ],
+      "medium": [
+        "Vosotros cenáis temprano.",
+        "El zapato está junto a la silla.",
+        "Gracias por venir a Madrid.",
+        "La calle está cerca de la plaza.",
+        "Cecilia compra cinco cerezas.",
+        "El cielo está despejado."
+      ],
+      "hard": [
+        "En gran parte de España, la z y la c ante e o i se distinguen de la s.",
+        "Vosotros podéis practicar la diferencia entre casa y caza.",
+        "Cecilia cerró la ventana antes de salir hacia la plaza.",
+        "La pronunciación cambia entre regiones como Andalucía, Galicia y Castilla.",
+        "Aunque existe una variedad estándar, no todos los hablantes españoles suenan igual.",
+        "Practica con cuidado: Zaragoza, cereza, zapato, cinco y sensación."
+      ]
+    },
+    "argentina": {
+      "easy": [
+        "yo",
+        "llave",
+        "calle",
+        "playa",
+        "vos",
+        "Buenos Aires"
+      ],
+      "medium": [
+        "Yo encontré la llave.",
+        "Vos caminás por la calle.",
+        "La playa está lejos.",
+        "Ayer llegué a Buenos Aires.",
+        "Ella llama a su familia.",
+        "Vos tenés un libro nuevo."
+      ],
+      "hard": [
+        "En gran parte de Argentina, la y y la ll pueden tener un sonido fuerte y característico.",
+        "Vos podés practicar diciendo: yo llevo la llave amarilla.",
+        "Ayer caminamos por una calle tranquila de Buenos Aires.",
+        "El uso de vos cambia algunas formas verbales, como tenés, querés y hablás.",
+        "La entonación argentina puede subir y bajar de manera muy marcada.",
+        "Practica con ritmo natural: ¿Vos querés ir conmigo a la playa?"
+      ]
+    },
+    "caribe": {
+      "easy": [
+        "costa",
+        "fiesta",
+        "pescado",
+        "amigo",
+        "playa",
+        "Caribe"
+      ],
+      "medium": [
+        "Estamos en la costa.",
+        "La fiesta termina tarde.",
+        "El pescado está fresco.",
+        "Mi amigo vive cerca de la playa.",
+        "El Caribe tiene muchas variedades.",
+        "Los niños juegan en la arena."
+      ],
+      "hard": [
+        "En varias zonas del Caribe, la s al final de sílaba puede aspirarse o debilitarse.",
+        "La fiesta está animada y los amigos bailan cerca de la costa.",
+        "Algunas consonantes finales pueden pronunciarse con menos fuerza en el habla rápida.",
+        "El ritmo caribeño suele ser ágil, pero cambia entre países e islas.",
+        "Las variedades de Cuba, Puerto Rico y República Dominicana no son idénticas.",
+        "Practica primero despacio y luego con ritmo natural: Los amigos están en la playa."
+      ]
+    }
+  }
+}
