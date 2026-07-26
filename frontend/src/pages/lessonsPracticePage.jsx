@@ -310,10 +310,10 @@ useEffect(() => {
       
       setFeedbackBox("<span class='text-green-500 font-bold'>Correct!</span>");
     } else if(selectedText && isWordCorrect) {
-      toast.success("Correct word! Try the whole sentence again or pick a new word!", { duration: 4000 });
+      setFeedbackBox(
+        "<span class='text-green-500 font-bold'>Correct word! Try the whole sentence again or pick a new word!</span>"
+      );
       correctSFX.play();
-      
-      setFeedbackBox("<span class='text-green-500 font-bold'>Correct word!</span>");
     } else {
       setFeedbackBox("<span class='motion-preset-pulse motion-duration-2000 text-red-500 font-bold'>Try Again</span>");
     }
@@ -754,13 +754,16 @@ const sendAudioToServer = (blob) => {
                 {loading ? (
                   <span className="animate-pulse opacity-20 tracking-tighter">GENERATING...</span>
                 ) : (
-                    feedbackHTML ? (
-                        <div dangerouslySetInnerHTML={{ __html: feedbackHTML }} key="feedback-active" />
-                    ) : (
-                        <span key="sentence-plain">{spanishSentence}</span>
-                    )
+                    <span key="sentence-plain">{spanishSentence}</span>
                 )}
               </div>
+
+              {feedbackHTML && (
+                <div
+                  className="mt-6 w-full rounded-2xl border-2 border-[var(--border-color)] px-6 py-4 text-center"
+                  dangerouslySetInnerHTML={{ __html: feedbackHTML }}
+                />
+              )}
   
               <div className="flex flex-wrap justify-center gap-4 mt-8">
                 <Button
