@@ -453,9 +453,17 @@ const sendAudioToServer = (blob) => {
               console.log("Sentence pronounced correctly!");
               if (!isLessonComplete && !isCurrentCorrect) handleCorrectAnswer();
             } else {
-              setQuestionStatus(false, wordStatus);
+
+              const statusMessage =
+                selectedText && wordStatus
+                  ? "<div class='mb-4 text-green-500 font-bold'>Correct word! Try the whole sentence again or pick a new word!</div>"
+                  : "<div class='mb-4 text-red-500 font-bold'>Try Again</div>";
+              
+              if (selectedText && wordStatus) {
+                correctSFX.play();
+              }
     
-              const loadingHtml = `${html}<div class='mt-6 p-4 rounded-2xl bg-black/5 border border-[var(--brand-gold)]/10 text-[20px] italic text-[var(--text-main)] animate-pulse'>
+              const loadingHtml = `${statusMessage}${html}<div class='mt-6 p-4 rounded-2xl bg-black/5 border border-[var(--brand-gold)]/10 text-[20px] italic text-[var(--text-main)] animate-pulse'>
                   Loading additional feedback...
               </div>`;
               setFeedbackBox(loadingHtml);
@@ -469,13 +477,13 @@ const sendAudioToServer = (blob) => {
                       azure_results: results
                   });
 
-                  const finalHtml = `${html}<div class='mt-6 p-4 rounded-2xl bg-black/10 border border-[var(--brand-gold)]/20 text-[20px] italic text-[var(--text-main)]'>
+                  const finalHtml = `${statusMessage}${html}<div class='mt-6 p-4 rounded-2xl bg-black/10 border border-[var(--brand-gold)]/20 text-[20px] italic text-[var(--text-main)]'>
                       ${coachingResponse.data.coach_tip}
                   </div>`;
                   setFeedbackBox(finalHtml);
               } catch (coachError) {
                   console.error("Coaching failed:", coachError);
-                  setFeedbackBox(html);
+                  setFeedbackBox(`${statusMessage}${html}`);
               }
             }
 
