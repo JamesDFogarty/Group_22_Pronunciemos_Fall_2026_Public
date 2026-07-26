@@ -28,6 +28,7 @@ const RegionalLesson = () => {
     const [isFinished, setIsFinished] = useState(false);
     const [isRegenerating, setIsRegenerating] = useState(false);
     const [showConfetti, setShowConfetti] = useState(false);
+    const [feedback, setFeedback] = useState(null);
 
     const isCurrentComboComplete = profile?.completedCombos?.[5]?.[`${topicId}-easy`] === true;
     //const isCurrentComboComplete = profile?.completedCombos?.[5]?.[topicId] === true;
@@ -115,7 +116,10 @@ const RegionalLesson = () => {
         if (guess === currentQuestion.correctAnswer) {
             const newScore = score + 1;
             setScore(newScore);
-            toast.success("Correct!");
+            setFeedback({
+                type: "success",
+                message: "Correct!"
+            });
 
             if (newScore >= 7) {
                 setShowConfetti(true);
@@ -125,7 +129,10 @@ const RegionalLesson = () => {
                 generateQuestion();
             }
         } else {
-            toast.error("Not quite! Try again.");
+            setFeedback({
+                type: "error",
+                message: "Not quite! Try again."
+            });
         }
     };
 
@@ -202,6 +209,17 @@ const RegionalLesson = () => {
                         </div>
                         <div className="w-full pt-8 border-t border-[var(--border-color)]">
                             <h3 className="text-center font-black text-[10px] uppercase tracking-[0.4em] text-[var(--text-muted)] mb-8">Select the likely region</h3>
+                            {feedback && (
+                                <div
+                                    className={`mb-6 rounded-2xl border-2 px-6 py-4 text-center font-black ${
+                                        feedback.type === "success"
+                                            ? "border-green-500 bg-green-500/10 text-green-500"
+                                            : "border-red-500 bg-red-500/10 text-red-500"
+                                    }`}
+                                >
+                                    {feedback.message}
+                                </div>
+                            )}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                                 {category.lessons.map((region) => (
                                     <button key={region.value} onClick={() => handleGuess(region.value)} className="group relative py-8 px-10 rounded-[35px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] text-[var(--text-main)] font-black text-xl hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-all">
