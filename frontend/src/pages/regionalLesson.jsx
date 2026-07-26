@@ -68,6 +68,7 @@ const RegionalLesson = () => {
 
     const generateQuestion = async () => {
         if (!category) return;
+        setFeedback(null);
         setIsRegenerating(true);
         try {
             const randomLesson = category.lessons[Math.floor(Math.random() * category.lessons.length)];
@@ -126,7 +127,9 @@ const RegionalLesson = () => {
                 setIsFinished(true);
                 handleTrophyUnlock(); 
             } else {
-                generateQuestion();
+                setTimeout(() => {
+                    generateQuestion();
+                }, 1000);
             }
         } else {
             setFeedback({
