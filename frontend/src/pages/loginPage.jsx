@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaGoogle } from "react-icons/fa";
+import { FaGoogle, FaEye, FaEyeSlash } from "react-icons/fa";
 import { signInWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import { toast } from 'sonner';
 
@@ -18,6 +18,7 @@ function LoginPage({ user, isFetching }) {
   const navigate = useNavigate();
   const [cred, setCred] = useState({ email: '', password: '' });
   const [errorMessage, setErrorMessage] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
     if (!isFetching && user) {
@@ -102,16 +103,27 @@ function LoginPage({ user, isFetching }) {
                 <Link to="/passwordReset" className="text-xs text-blue-500 hover:underline">Forgot password?</Link>
 
               </div>
-              <Input 
-                id="password" 
-                type="password" 
-                name="password" 
-                value={cred.password} 
-                onChange={handleChange} 
-                placeholder="Enter your Password"
-                className="rounded-xl text-black border-gray-200 h-11 focus:ring-[#C59C47]" 
-                required 
-              />
+              <div className="relative">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={cred.password}
+                  onChange={handleChange}
+                  placeholder="Enter your Password"
+                  className="rounded-xl text-black border-gray-200 h-11 pr-12 focus:ring-[#C59C47]"
+                  required
+                />
+              
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((previous) => !previous)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-[#C59C47]"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                </button>
+              </div>
               {errorMessage && (<div className="text-xs text-red-500 mt-1">{errorMessage}</div>)}
             </div>
           </CardContent>
