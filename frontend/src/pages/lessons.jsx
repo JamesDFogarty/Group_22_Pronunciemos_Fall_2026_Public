@@ -184,6 +184,8 @@ function LessonsPage({ user }) {
           const practicePath =
             category.id === 'regional_differences'
               ? `/regionalLesson?topic=${category.id}`
+              : category.id === 'alphabet_mouth_positions'
+              ? '/alphabetLesson'
               : `/lessonsPractice?topic=${category.id}&lesson=${currentLesson}&level=${currentLevel}`;
 
           return (
@@ -225,7 +227,7 @@ function LessonsPage({ user }) {
                 </p>
 
                 <div className="grid grid-cols-1 gap-6 pt-4">
-                  {category.id !== 'regional_differences' && (
+                  {category.id !== 'regional_differences' && category.id !== 'alphabet_mouth_positions' && (
                     <div className="space-y-3">
                       <Label
                         className="uppercase tracking-widest text-xs font-bold ml-1 opacity-80"
@@ -256,7 +258,7 @@ function LessonsPage({ user }) {
                   )}
 
                 
-                  {category.id !== 'regional_differences' && (
+                  {category.id !== 'regional_differences' && category.id !== 'alphabet_mouth_positions' && (
                     <div className="space-y-3">
                       <Label
                         className="uppercase tracking-widest text-xs font-bold ml-1 opacity-80"

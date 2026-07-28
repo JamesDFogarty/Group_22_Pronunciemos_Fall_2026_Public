@@ -10,7 +10,8 @@ import PasswordReset from './pages/passwordReset.jsx';
 import LessonsPage from './pages/lessons.jsx';
 import ProfilePage from './pages/profilePage.jsx';
 import SettingsPage from './pages/settingsPage.jsx';
-import RegionalLesson from './pages/regionalLesson.jsx'; 
+import RegionalLesson from './pages/regionalLesson.jsx';
+import AlphabetLesson from './pages/alphabetLesson.jsx';
 
 import { auth } from './firebase.js';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -110,6 +111,7 @@ function AppContent() {
             <Route path="/settings" element={<SettingsPage user={user} />} />
             <Route path="/lessonsPractice" element={<LessonsPracticePage />} />
             <Route path="/regionalLesson" element={<RegionalLesson />} />
+            <Route path="/alphabetLesson" element={<AlphabetLesson />} />
           </Route>
         </Route>
       </Routes>
