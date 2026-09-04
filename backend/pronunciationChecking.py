@@ -36,7 +36,7 @@ def correct_pronunciation_azure(sentence, audio_path, dialect):
 				i.pronounced_correctly = False
 	output_str = []
 	for ipa in output_mapping.ipa_mapping:
-		output_str.append([ipa.ortho_letter, str(ipa.pronounced_correctly), str(ipa.stressed_correctly)])
+		output_str.append([ipa.ortho_letter, str(ipa.pronounced_correctly), str(ipa.stressed_correctly), ipa.ipa_letter])
 		
 	return output_str
 
@@ -88,7 +88,7 @@ def compare_strings(sentence, user_ipa, pronunciation_scores):
 			sentence_mapping.ipa_mapping[index].pronounced_correctly = pronunciation_scores[i]
 	output_str = []
 	for ipa in sentence_mapping.ipa_mapping:
-		output_str.append([ipa.ortho_letter, str(ipa.pronounced_correctly), str(ipa.stressed_correctly)])
+		output_str.append([ipa.ortho_letter, str(ipa.pronounced_correctly), str(ipa.stressed_correctly), ipa.ipa_letter])
 	
 	return output_str 
 		

@@ -32,6 +32,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 from openai import OpenAI
 
 import pronunciationChecking
+import pronunciationFeedback
 import ipaTransliteration as epi
 import whisperIPAtranscription as stt
 import random
@@ -105,13 +106,26 @@ def load_question_bank(path: Path):
         for lesson, difficulties in lessons.items():
             for difficulty, questions in difficulties.items():
 
-                clean_questions = list(
-                    dict.fromkeys(
-                        question.strip()
-                        for question in questions
-                        if isinstance(question, str) and question.strip()
-                    )
-                )
+                clean_questions = []
+                seen_texts = set()
+
+                for question in questions:
+                    # Support both the legacy bare-string format and the
+                    # migrated {"text": ..., "ipa": {...}} format so this
+                    # keeps working whether or not question_bank.json has
+                    # been run through build_ipa_answer_keys.py yet.
+                    if isinstance(question, str):
+                        question = {"text": question, "ipa": None}
+
+                    if not isinstance(question, dict):
+                        continue
+
+                    text = (question.get("text") or "").strip()
+                    if not text or text in seen_texts:
+                        continue
+
+                    seen_texts.add(text)
+                    clean_questions.append({"text": text, "ipa": question.get("ipa")})
 
                 if not clean_questions:
                     raise ValueError(
@@ -148,10 +162,11 @@ def refill_question_queue(key):
     random.shuffle(questions)
 
     previous_question = last_questions.get(key)
+    previous_text = previous_question.get("text") if previous_question else None
 
     if (
         len(questions) > 1
-        and questions[0] == previous_question
+        and questions[0]["text"] == previous_text
     ):
         questions[0], questions[1] = questions[1], questions[0]
 
@@ -536,7 +551,17 @@ async def generateSentence(
         # Remember it so the next cycle does not immediately repeat it.
         last_questions[key] = question
 
-    return question
+    # Return the plaintext only, matching the original API contract.
+    # The "ipa" answer key stored on `question` is intentionally NOT sent
+    # here: the frontend expects a bare sentence string (it worked that way
+    # before question_bank.json was migrated to {text, ipa} objects), and
+    # grading never reads this field anyway - /checkPronunciation always
+    # recomputes the expected IPA live, per-dialect, from the sentence text
+    # at check time. If you later want to show students an answer key (e.g.
+    # only on the "regional differences" lesson, or behind a toggle), add a
+    # separate opt-in field or endpoint rather than changing this response
+    # shape again.
+    return question["text"]
 
 
 @app.post("/get-coaching")
@@ -551,10 +576,10 @@ async def get_coaching(data: dict):
 
     if not failed_letters:
         return {"coach_tip": "¡Perfecto!"}
-    
+
     marked_word = ""
     current_pos = 0
-    
+
     for result in results:
         sound = result[0]      
         is_correct = result[1] 
@@ -573,7 +598,21 @@ async def get_coaching(data: dict):
 
     print(f"DEBUG: Received coaching request with failed letters: {marked_word}, sentence: '{sentence}', dialect: '{dialect}'")
 
-    # PROMPT TUNING: Focus on word-level patterns instead of letter-by-letter
+    # DECISION TREE (primary, deterministic): classify the errors already
+    # graded by Azure into a fixed set of phonetic categories (trilled r,
+    # tapped r, enye, jota, ceceo, sheismo, intervocalic b/d/g, vowel
+    # purity, stress placement, etc.) and return a canned, reviewable tip.
+    # Same input -> same output every time, which the LLM call below can't
+    # guarantee.
+    feedback = pronunciationFeedback.generate_feedback(results, sentence, dialect)
+
+    # FALLBACK (Gemini): only used when the decision tree couldn't pin the
+    # error to one of its known categories ("general") - e.g. an unusual or
+    # compound error the tree doesn't have a rule for yet. Remove this
+    # block entirely if you'd rather always stay deterministic.
+    if feedback["category"] != "general" or not base64_audio:
+        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
+
     prompt = [
         { "mime_type": "audio/wav", "data": base64_audio },
         f"SYSTEM: High-precision grading (Azure) confirmed errors in these bracketed zones: {marked_word} for the word/text '{sentence}', with focus on '{dialect}' dialect/sound. "
@@ -584,10 +623,17 @@ async def get_coaching(data: dict):
     ]
 
     try:
-        response = model.generate_content(prompt)
-        return {"coach_tip": response.text.strip()}
+        response = await asyncio.wait_for(
+            asyncio.to_thread(model.generate_content, prompt),
+            timeout=10,
+        )
+        return {"coach_tip": response.text.strip(), "category": "llm_fallback"}
+    except asyncio.TimeoutError:
+        print("DEBUG: Gemini coaching call timed out, falling back to deterministic tip.")
+        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
     except Exception as e:
-        return {"coach_tip": "Buen intento. Trata de relajar la lengua y conectar los sonidos más suavemente."}
+        print(f"DEBUG: Gemini coaching call failed ({e}), falling back to deterministic tip.")
+        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
 
 @app.post("/generateRegionalSentence")
 async def generateRegionalSentence(topic: str, region: str = ""):

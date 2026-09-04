@@ -2,616 +2,4396 @@
   "vowels": {
     "a": {
       "words": [
-        "casa",
-        "mapa",
-        "cama",
-        "taza",
-        "rana",
-        "plaza",
-        "manzana",
-        "ventana"
+        {
+          "text": "casa",
+          "ipa": {
+            "latam_stressed": "kˈasa",
+            "latam": "kasa",
+            "spain": "kasa",
+            "argentina": "kasa",
+            "puerto_rico": "kasa"
+          }
+        },
+        {
+          "text": "mapa",
+          "ipa": {
+            "latam_stressed": "mˈapa",
+            "latam": "mapa",
+            "spain": "mapa",
+            "argentina": "mapa",
+            "puerto_rico": "mapa"
+          }
+        },
+        {
+          "text": "cama",
+          "ipa": {
+            "latam_stressed": "kˈama",
+            "latam": "kama",
+            "spain": "kama",
+            "argentina": "kama",
+            "puerto_rico": "kama"
+          }
+        },
+        {
+          "text": "taza",
+          "ipa": {
+            "latam_stressed": "tˈasa",
+            "latam": "tasa",
+            "spain": "taθa",
+            "argentina": "tasa",
+            "puerto_rico": "tasa"
+          }
+        },
+        {
+          "text": "rana",
+          "ipa": {
+            "latam_stressed": "rˈana",
+            "latam": "rana",
+            "spain": "rana",
+            "argentina": "rana",
+            "puerto_rico": "rana"
+          }
+        },
+        {
+          "text": "plaza",
+          "ipa": {
+            "latam_stressed": "plˈasa",
+            "latam": "plasa",
+            "spain": "plaθa",
+            "argentina": "plasa",
+            "puerto_rico": "plasa"
+          }
+        },
+        {
+          "text": "manzana",
+          "ipa": {
+            "latam_stressed": "mansˈana",
+            "latam": "mansana",
+            "spain": "manθana",
+            "argentina": "mansana",
+            "puerto_rico": "mansana"
+          }
+        },
+        {
+          "text": "ventana",
+          "ipa": {
+            "latam_stressed": "bentˈana",
+            "latam": "bentana",
+            "spain": "bentana",
+            "argentina": "bentana",
+            "puerto_rico": "bentana"
+          }
+        }
       ],
       "simple_sentences": [
-        "Ana lava la taza.",
-        "La rana salta.",
-        "Marta abre la ventana.",
-        "La manzana está madura.",
-        "Pablo camina a casa.",
-        "Sara prepara una ensalada."
+        {
+          "text": "Ana lava la taza.",
+          "ipa": {
+            "latam_stressed": "ˈanalˈabalatˈasa",
+            "latam": "analabalatasa",
+            "spain": "analabalataθa",
+            "argentina": "analabalatasa",
+            "puerto_rico": "analabalatasa"
+          }
+        },
+        {
+          "text": "La rana salta.",
+          "ipa": {
+            "latam_stressed": "larˈanasˈalta",
+            "latam": "laranasalta",
+            "spain": "laranasalta",
+            "argentina": "laranasalta",
+            "puerto_rico": "laranasalta"
+          }
+        },
+        {
+          "text": "Marta abre la ventana.",
+          "ipa": {
+            "latam_stressed": "mˈaɾtaˈabɾelabentˈana",
+            "latam": "maɾtaabɾelabentana",
+            "spain": "maɾtaabɾelabentana",
+            "argentina": "maɾtaabɾelabentana",
+            "puerto_rico": "maltaabɾelabentana"
+          }
+        },
+        {
+          "text": "La manzana está madura.",
+          "ipa": {
+            "latam_stressed": "lamansˈanaestˈamadˈura",
+            "latam": "lamansanaestamaduɾa",
+            "spain": "lamanθanaestamaduɾa",
+            "argentina": "lamansanaetamaduɾa",
+            "puerto_rico": "lamansanaetamauɾa"
+          }
+        },
+        {
+          "text": "Pablo camina a casa.",
+          "ipa": {
+            "latam_stressed": "pˈablokamˈinaakˈasa",
+            "latam": "pablokaminaakasa",
+            "spain": "pablokaminaakasa",
+            "argentina": "pablokaminaakasa",
+            "puerto_rico": "pablokaminaakasa"
+          }
+        },
+        {
+          "text": "Sara prepara una ensalada.",
+          "ipa": {
+            "latam_stressed": "sˈarapɾepˈaraˈunaensalˈada",
+            "latam": "saɾapɾepaɾaunaensalada",
+            "spain": "saɾapɾepaɾaunaensalada",
+            "argentina": "saɾapɾepaɾaunaensalada",
+            "puerto_rico": "saɾapɾepaɾaunaensalaa"
+          }
+        }
       ],
       "complex_sentences": [
-        "Ana prepara una ensalada mientras Marta lava las tazas.",
-        "La rana salta hasta la plaza cuando empieza la mañana.",
-        "Pablo guarda el mapa antes de caminar hacia la montaña.",
-        "La maestra habla con calma para ayudar a la clase."
+        {
+          "text": "Ana prepara una ensalada mientras Marta lava las tazas.",
+          "ipa": {
+            "latam_stressed": "ˈanapɾepˈaraˈunaensalˈadamˈjentɾasmˈaɾtalˈabalastˈasas",
+            "latam": "anapɾepaɾaunaensaladamjentɾasmaɾtalabalastasas",
+            "spain": "anapɾepaɾaunaensaladamjentɾasmaɾtalabalastaθas",
+            "argentina": "anapɾepaɾaunaensaladamjentɾamaɾtalabalatasa",
+            "puerto_rico": "anapɾepaɾaunaensalaamjentɾamaltalabalatasa"
+          }
+        },
+        {
+          "text": "La rana salta hasta la plaza cuando empieza la mañana.",
+          "ipa": {
+            "latam_stressed": "larˈanasˈaltaˈastalaplˈasakˈwandoempˈjesalamanjˈana",
+            "latam": "laranasaltaastalaplasakwandoempjesalamaɲana",
+            "spain": "laranasaltaastalaplaθakwandoempjeθalamaɲana",
+            "argentina": "laranasaltaatalaplasakwandoempjesalamaɲana",
+            "puerto_rico": "laranasaltaatalaplasakwandoempjesalamaɲana"
+          }
+        },
+        {
+          "text": "Pablo guarda el mapa antes de caminar hacia la montaña.",
+          "ipa": {
+            "latam_stressed": "pˈablogˈwaɾdaelmˈapaˈantesdekaminˈaɾˈasjalamontˈanja",
+            "latam": "pablogwaɾdaelmapaantesdekaminaɾasjalamontaɲa",
+            "spain": "pablogwaɾdaelmapaantesdekaminaɾaθjalamontaɲa",
+            "argentina": "pablogwaɾdaelmapaantedekaminaɾasjalamontaɲa",
+            "puerto_rico": "pablogwaldaelmapaantedekaminaɾasjalamontaɲa"
+          }
+        },
+        {
+          "text": "La maestra habla con calma para ayudar a la clase.",
+          "ipa": {
+            "latam_stressed": "lamaˈestɾaˈablakonkˈalmapˈaraajudˈaɾalaklˈase",
+            "latam": "lamaestɾaablakonkalmapaɾaajudaɾalaklase",
+            "spain": "lamaestɾaablakonkalmapaɾaajudaɾalaklase",
+            "argentina": "lamaetɾaablakonkalmapaɾaaʃudaɾalaklase",
+            "puerto_rico": "lamaetɾaablakonkalmapaɾaajuaɾalaklase"
+          }
+        }
       ]
     },
     "e": {
       "words": [
-        "mesa",
-        "leche",
-        "verde",
-        "tener",
-        "enero",
-        "pelota",
-        "escuela",
-        "elefante"
+        {
+          "text": "mesa",
+          "ipa": {
+            "latam_stressed": "mˈesa",
+            "latam": "mesa",
+            "spain": "mesa",
+            "argentina": "mesa",
+            "puerto_rico": "mesa"
+          }
+        },
+        {
+          "text": "leche",
+          "ipa": {
+            "latam_stressed": "lˈeʃe",
+            "latam": "leʃe",
+            "spain": "leʃe",
+            "argentina": "leʃe",
+            "puerto_rico": "leʃe"
+          }
+        },
+        {
+          "text": "verde",
+          "ipa": {
+            "latam_stressed": "bˈeɾde",
+            "latam": "beɾde",
+            "spain": "beɾde",
+            "argentina": "beɾde",
+            "puerto_rico": "belde"
+          }
+        },
+        {
+          "text": "tener",
+          "ipa": {
+            "latam_stressed": "tenˈeɾ",
+            "latam": "teneɾ",
+            "spain": "teneɾ",
+            "argentina": "teneɾ",
+            "puerto_rico": "teneɾ"
+          }
+        },
+        {
+          "text": "enero",
+          "ipa": {
+            "latam_stressed": "enˈero",
+            "latam": "eneɾo",
+            "spain": "eneɾo",
+            "argentina": "eneɾo",
+            "puerto_rico": "eneɾo"
+          }
+        },
+        {
+          "text": "pelota",
+          "ipa": {
+            "latam_stressed": "pelˈota",
+            "latam": "pelota",
+            "spain": "pelota",
+            "argentina": "pelota",
+            "puerto_rico": "pelota"
+          }
+        },
+        {
+          "text": "escuela",
+          "ipa": {
+            "latam_stressed": "eskˈwela",
+            "latam": "eskwela",
+            "spain": "eskwela",
+            "argentina": "ekwela",
+            "puerto_rico": "ekwela"
+          }
+        },
+        {
+          "text": "elefante",
+          "ipa": {
+            "latam_stressed": "elefˈante",
+            "latam": "elefante",
+            "spain": "elefante",
+            "argentina": "elefante",
+            "puerto_rico": "elefante"
+          }
+        }
       ],
       "simple_sentences": [
-        "Elena bebe leche.",
-        "La mesa es verde.",
-        "Pedro tiene una pelota.",
-        "El elefante es enorme.",
-        "Elena entra en la escuela.",
-        "Pepe vende tomates."
+        {
+          "text": "Elena bebe leche.",
+          "ipa": {
+            "latam_stressed": "elˈenabˈebelˈeʃe",
+            "latam": "elenabebeleʃe",
+            "spain": "elenabebeleʃe",
+            "argentina": "elenabebeleʃe",
+            "puerto_rico": "elenabebeleʃe"
+          }
+        },
+        {
+          "text": "La mesa es verde.",
+          "ipa": {
+            "latam_stressed": "lamˈesaesbˈeɾde",
+            "latam": "lamesaesbeɾde",
+            "spain": "lamesaesbeɾde",
+            "argentina": "lamesaebeɾde",
+            "puerto_rico": "lamesaebelde"
+          }
+        },
+        {
+          "text": "Pedro tiene una pelota.",
+          "ipa": {
+            "latam_stressed": "pˈedɾotˈjeneˈunapelˈota",
+            "latam": "pedɾotjeneunapelota",
+            "spain": "pedɾotjeneunapelota",
+            "argentina": "pedɾotjeneunapelota",
+            "puerto_rico": "pedɾotjeneunapelota"
+          }
+        },
+        {
+          "text": "El elefante es enorme.",
+          "ipa": {
+            "latam_stressed": "elelefˈanteesenˈoɾme",
+            "latam": "elelefanteesenoɾme",
+            "spain": "elelefanteesenoɾme",
+            "argentina": "elelefanteesenoɾme",
+            "puerto_rico": "elelefanteesenolme"
+          }
+        },
+        {
+          "text": "Elena entra en la escuela.",
+          "ipa": {
+            "latam_stressed": "elˈenaˈentɾaenlaeskˈwela",
+            "latam": "elenaentɾaenlaeskwela",
+            "spain": "elenaentɾaenlaeskwela",
+            "argentina": "elenaentɾaenlaekwela",
+            "puerto_rico": "elenaentɾaenlaekwela"
+          }
+        },
+        {
+          "text": "Pepe vende tomates.",
+          "ipa": {
+            "latam_stressed": "pˈepebˈendetomˈates",
+            "latam": "pepebendetomates",
+            "spain": "pepebendetomates",
+            "argentina": "pepebendetomate",
+            "puerto_rico": "pepebendetomate"
+          }
+        }
       ],
       "complex_sentences": [
-        "Elena bebe leche mientras espera que empiece la clase.",
-        "El elefante se mueve lentamente entre los árboles verdes.",
-        "Pedro tiene que entregar el proyecto antes del viernes.",
-        "La maestra explica el ejercicio para que todos lo entiendan."
+        {
+          "text": "Elena bebe leche mientras espera que empiece la clase.",
+          "ipa": {
+            "latam_stressed": "elˈenabˈebelˈeʃemˈjentɾasespˈerakeempˈjeselaklˈase",
+            "latam": "elenabebeleʃemjentɾasespeɾakeempjeselaklase",
+            "spain": "elenabebeleʃemjentɾasespeɾakeempjeθelaklase",
+            "argentina": "elenabebeleʃemjentɾasepeɾakeempjeselaklase",
+            "puerto_rico": "elenabebeleʃemjentɾasepeɾakeempjeselaklase"
+          }
+        },
+        {
+          "text": "El elefante se mueve lentamente entre los árboles verdes.",
+          "ipa": {
+            "latam_stressed": "elelefˈantesemˈwebelentamˈenteˈentɾelosˈaɾbolesbˈeɾdes",
+            "latam": "elelefantesemwebelentamenteentɾelosaɾbolesbeɾdes",
+            "spain": "elelefantesemwebelentamenteentɾelosaɾbolesbeɾdes",
+            "argentina": "elelefantesemwebelentamenteentɾelosaɾbolebeɾde",
+            "puerto_rico": "elelefantesemwebelentamenteentɾelosalbolebelde"
+          }
+        },
+        {
+          "text": "Pedro tiene que entregar el proyecto antes del viernes.",
+          "ipa": {
+            "latam_stressed": "pˈedɾotˈjenekeentɾegˈaɾelpɾoˈjektoˈantesdelbˈjeɾnes",
+            "latam": "pedɾotjenekeentɾegaɾelpɾojektoantesdelbjeɾnes",
+            "spain": "pedɾotjenekeentɾegaɾelpɾojektoantesdelbjeɾnes",
+            "argentina": "pedɾotjenekeentɾegaɾelpɾoʃektoantedelbjeɾne",
+            "puerto_rico": "pedɾotjenekeentɾegaɾelpɾojektoantedelbjelne"
+          }
+        },
+        {
+          "text": "La maestra explica el ejercicio para que todos lo entiendan.",
+          "ipa": {
+            "latam_stressed": "lamaˈestɾaeksplˈikaelexeɾsˈisjopˈaraketˈodosloentˈjendan",
+            "latam": "lamaestɾaesplikaelexeɾsisjopaɾaketodosloentjendan",
+            "spain": "lamaestɾaesplikaelexeɾθiθjopaɾaketodosloentjendan",
+            "argentina": "lamaetɾaeplikaelexeɾsisjopaɾaketodoloentjendan",
+            "puerto_rico": "lamaetɾaeplikaelexelsisjopaɾaketooloentjendan"
+          }
+        }
       ]
     },
     "i": {
       "words": [
-        "vino",
-        "isla",
-        "libro",
-        "niño",
-        "camisa",
-        "familia",
-        "visita",
-        "difícil"
+        {
+          "text": "vino",
+          "ipa": {
+            "latam_stressed": "bˈino",
+            "latam": "bino",
+            "spain": "bino",
+            "argentina": "bino",
+            "puerto_rico": "bino"
+          }
+        },
+        {
+          "text": "isla",
+          "ipa": {
+            "latam_stressed": "ˈisla",
+            "latam": "izla",
+            "spain": "izla",
+            "argentina": "izla",
+            "puerto_rico": "izla"
+          }
+        },
+        {
+          "text": "libro",
+          "ipa": {
+            "latam_stressed": "lˈibɾo",
+            "latam": "libɾo",
+            "spain": "libɾo",
+            "argentina": "libɾo",
+            "puerto_rico": "libɾo"
+          }
+        },
+        {
+          "text": "niño",
+          "ipa": {
+            "latam_stressed": "nˈinjo",
+            "latam": "niɲo",
+            "spain": "niɲo",
+            "argentina": "niɲo",
+            "puerto_rico": "niɲo"
+          }
+        },
+        {
+          "text": "camisa",
+          "ipa": {
+            "latam_stressed": "kamˈisa",
+            "latam": "kamisa",
+            "spain": "kamisa",
+            "argentina": "kamisa",
+            "puerto_rico": "kamisa"
+          }
+        },
+        {
+          "text": "familia",
+          "ipa": {
+            "latam_stressed": "famˈilja",
+            "latam": "familja",
+            "spain": "familja",
+            "argentina": "familja",
+            "puerto_rico": "familja"
+          }
+        },
+        {
+          "text": "visita",
+          "ipa": {
+            "latam_stressed": "bisˈita",
+            "latam": "bisita",
+            "spain": "bisita",
+            "argentina": "bisita",
+            "puerto_rico": "bisita"
+          }
+        },
+        {
+          "text": "difícil",
+          "ipa": {
+            "latam_stressed": "difˈisil",
+            "latam": "difisil",
+            "spain": "difiθil",
+            "argentina": "difisil",
+            "puerto_rico": "difisil"
+          }
+        }
       ],
       "simple_sentences": [
-        "Mi prima vive aquí.",
-        "El niño mira el libro.",
-        "Isabel visita a su familia.",
-        "La camisa está limpia.",
-        "Luis dibuja un círculo.",
-        "La niña sonríe."
+        {
+          "text": "Mi prima vive aquí.",
+          "ipa": {
+            "latam_stressed": "mipɾˈimabˈibeakˈi",
+            "latam": "mipɾimabibeaki",
+            "spain": "mipɾimabibeaki",
+            "argentina": "mipɾimabibeaki",
+            "puerto_rico": "mipɾimabibeaki"
+          }
+        },
+        {
+          "text": "El niño mira el libro.",
+          "ipa": {
+            "latam_stressed": "elnˈinjomˈiraellˈibɾo",
+            "latam": "elniɲomiɾaellibɾo",
+            "spain": "elniɲomiɾaellibɾo",
+            "argentina": "elniɲomiɾaellibɾo",
+            "puerto_rico": "elniɲomiɾaellibɾo"
+          }
+        },
+        {
+          "text": "Isabel visita a su familia.",
+          "ipa": {
+            "latam_stressed": "isabˈelbisˈitaasufamˈilja",
+            "latam": "isabelbisitaasufamilja",
+            "spain": "isabelbisitaasufamilja",
+            "argentina": "isabelbisitaasufamilja",
+            "puerto_rico": "isabelbisitaasufamilja"
+          }
+        },
+        {
+          "text": "La camisa está limpia.",
+          "ipa": {
+            "latam_stressed": "lakamˈisaestˈalˈimpja",
+            "latam": "lakamisaestalimpja",
+            "spain": "lakamisaestalimpja",
+            "argentina": "lakamisaetalimpja",
+            "puerto_rico": "lakamisaetalimpja"
+          }
+        },
+        {
+          "text": "Luis dibuja un círculo.",
+          "ipa": {
+            "latam_stressed": "lˈuisdibˈuxaunsˈiɾkulo",
+            "latam": "lwisdibuxaunsiɾkulo",
+            "spain": "lwisdibuxaunθiɾkulo",
+            "argentina": "lwidibuxaunsiɾkulo",
+            "puerto_rico": "lwidibuxaunsilkulo"
+          }
+        },
+        {
+          "text": "La niña sonríe.",
+          "ipa": {
+            "latam_stressed": "lanˈinjasonrˈie",
+            "latam": "laniɲasonrje",
+            "spain": "laniɲasonrje",
+            "argentina": "laniɲasonrje",
+            "puerto_rico": "laniɲasonrje"
+          }
+        }
       ],
       "complex_sentences": [
-        "Mi prima visita la isla porque quiere vivir allí algún día.",
-        "El niño mira el libro mientras identifica las imágenes.",
-        "Isabel limpia la cocina antes de recibir a su familia.",
-        "Luis escribe una historia difícil, pero sigue intentándolo."
+        {
+          "text": "Mi prima visita la isla porque quiere vivir allí algún día.",
+          "ipa": {
+            "latam_stressed": "mipɾˈimabisˈitalaˈislapˈoɾkekˈjerebibˈiɾaˈjialgˈundˈia",
+            "latam": "mipɾimabisitalaizlapoɾkekjeɾebibiɾajialgundja",
+            "spain": "mipɾimabisitalaizlapoɾkekjeɾebibiɾajialgundja",
+            "argentina": "mipɾimabisitalaizlapoɾkekjeɾebibiɾaʃialgundja",
+            "puerto_rico": "mipɾimabisitalaizlapolkekjeɾebibiɾajialgundja"
+          }
+        },
+        {
+          "text": "El niño mira el libro mientras identifica las imágenes.",
+          "ipa": {
+            "latam_stressed": "elnˈinjomˈiraellˈibɾomˈjentɾasidentifˈikalasimˈaxenes",
+            "latam": "elniɲomiɾaellibɾomjentɾasidentifikalasimaxenes",
+            "spain": "elniɲomiɾaellibɾomjentɾasidentifikalasimaxenes",
+            "argentina": "elniɲomiɾaellibɾomjentɾasidentifikalasimaxene",
+            "puerto_rico": "elniɲomiɾaellibɾomjentɾasientifikalasimaxene"
+          }
+        },
+        {
+          "text": "Isabel limpia la cocina antes de recibir a su familia.",
+          "ipa": {
+            "latam_stressed": "isabˈellˈimpjalakosˈinaˈantesderesibˈiɾasufamˈilja",
+            "latam": "isabellimpjalakosinaantesderesibiɾasufamilja",
+            "spain": "isabellimpjalakoθinaantesdereθibiɾasufamilja",
+            "argentina": "isabellimpjalakosinaantederesibiɾasufamilja",
+            "puerto_rico": "isabellimpjalakosinaantederesibiɾasufamilja"
+          }
+        },
+        {
+          "text": "Luis escribe una historia difícil, pero sigue intentándolo.",
+          "ipa": {
+            "latam_stressed": "lˈuiseskɾˈibeˈunajstˈorjadifˈisilpˈerosˈigeintentˈandolo",
+            "latam": "lwiseskɾibeunajstoɾjadifisilpeɾosigeintentandolo",
+            "spain": "lwiseskɾibeunajstoɾjadifiθilpeɾosigeintentandolo",
+            "argentina": "lwisekɾibeunajtoɾjadifisilpeɾosigeintentandolo",
+            "puerto_rico": "lwisekɾibeunajtoɾjadifisilpeɾosigeintentandolo"
+          }
+        }
       ]
     },
     "o": {
       "words": [
-        "oso",
-        "lobo",
-        "rojo",
-        "boca",
-        "tomate",
-        "otoño",
-        "doctor",
-        "comedor"
+        {
+          "text": "oso",
+          "ipa": {
+            "latam_stressed": "ˈoso",
+            "latam": "oso",
+            "spain": "oso",
+            "argentina": "oso",
+            "puerto_rico": "oso"
+          }
+        },
+        {
+          "text": "lobo",
+          "ipa": {
+            "latam_stressed": "lˈobo",
+            "latam": "lobo",
+            "spain": "lobo",
+            "argentina": "lobo",
+            "puerto_rico": "lobo"
+          }
+        },
+        {
+          "text": "rojo",
+          "ipa": {
+            "latam_stressed": "rˈoxo",
+            "latam": "roxo",
+            "spain": "roxo",
+            "argentina": "roxo",
+            "puerto_rico": "roxo"
+          }
+        },
+        {
+          "text": "boca",
+          "ipa": {
+            "latam_stressed": "bˈoka",
+            "latam": "boka",
+            "spain": "boka",
+            "argentina": "boka",
+            "puerto_rico": "boka"
+          }
+        },
+        {
+          "text": "tomate",
+          "ipa": {
+            "latam_stressed": "tomˈate",
+            "latam": "tomate",
+            "spain": "tomate",
+            "argentina": "tomate",
+            "puerto_rico": "tomate"
+          }
+        },
+        {
+          "text": "otoño",
+          "ipa": {
+            "latam_stressed": "otˈonjo",
+            "latam": "otoɲo",
+            "spain": "otoɲo",
+            "argentina": "otoɲo",
+            "puerto_rico": "otoɲo"
+          }
+        },
+        {
+          "text": "doctor",
+          "ipa": {
+            "latam_stressed": "doktˈoɾ",
+            "latam": "doktoɾ",
+            "spain": "doktoɾ",
+            "argentina": "doktoɾ",
+            "puerto_rico": "doktoɾ"
+          }
+        },
+        {
+          "text": "comedor",
+          "ipa": {
+            "latam_stressed": "komedˈoɾ",
+            "latam": "komedoɾ",
+            "spain": "komedoɾ",
+            "argentina": "komedoɾ",
+            "puerto_rico": "komeoɾ"
+          }
+        }
       ],
       "simple_sentences": [
-        "El oso come.",
-        "El globo es rojo.",
-        "Rosa compra tomates.",
-        "El doctor abrió la boca.",
-        "El lobo corre solo.",
-        "Comemos en el comedor."
+        {
+          "text": "El oso come.",
+          "ipa": {
+            "latam_stressed": "elˈosokˈome",
+            "latam": "elosokome",
+            "spain": "elosokome",
+            "argentina": "elosokome",
+            "puerto_rico": "elosokome"
+          }
+        },
+        {
+          "text": "El globo es rojo.",
+          "ipa": {
+            "latam_stressed": "elglˈoboesrˈoxo",
+            "latam": "elgloboesroxo",
+            "spain": "elgloboesroxo",
+            "argentina": "elgloboeroxo",
+            "puerto_rico": "elgloboeroxo"
+          }
+        },
+        {
+          "text": "Rosa compra tomates.",
+          "ipa": {
+            "latam_stressed": "rˈosakˈompɾatomˈates",
+            "latam": "rosakompɾatomates",
+            "spain": "rosakompɾatomates",
+            "argentina": "rosakompɾatomate",
+            "puerto_rico": "rosakompɾatomate"
+          }
+        },
+        {
+          "text": "El doctor abrió la boca.",
+          "ipa": {
+            "latam_stressed": "eldoktˈoɾabɾˈjolabˈoka",
+            "latam": "eldoktoɾabɾjolaboka",
+            "spain": "eldoktoɾabɾjolaboka",
+            "argentina": "eldoktoɾabɾjolaboka",
+            "puerto_rico": "eldoktoɾabɾjolaboka"
+          }
+        },
+        {
+          "text": "El lobo corre solo.",
+          "ipa": {
+            "latam_stressed": "ellˈobokˈoresˈolo",
+            "latam": "ellobokoresolo",
+            "spain": "ellobokoresolo",
+            "argentina": "ellobokoresolo",
+            "puerto_rico": "ellobokoresolo"
+          }
+        },
+        {
+          "text": "Comemos en el comedor.",
+          "ipa": {
+            "latam_stressed": "komˈemosenelkomedˈoɾ",
+            "latam": "komemosenelkomedoɾ",
+            "spain": "komemosenelkomedoɾ",
+            "argentina": "komemosenelkomedoɾ",
+            "puerto_rico": "komemosenelkomeoɾ"
+          }
+        }
       ],
       "complex_sentences": [
-        "El oso come tomates mientras el lobo observa desde el bosque.",
-        "Rosa compró un globo rojo porque hoy celebra su cumpleaños.",
-        "El doctor recomendó reposo después de observar los síntomas.",
-        "Cuando llega el otoño, los colores del bosque cambian poco a poco."
+        {
+          "text": "El oso come tomates mientras el lobo observa desde el bosque.",
+          "ipa": {
+            "latam_stressed": "elˈosokˈometomˈatesmˈjentɾasellˈoboobsˈeɾbadˈesdeelbˈoske",
+            "latam": "elosokometomatesmjentɾaselloboobseɾbadezdeelboske",
+            "spain": "elosokometomatesmjentɾaselloboobseɾbadezdeelboske",
+            "argentina": "elosokometomatemjentɾaselloboobseɾbadezdeelboke",
+            "puerto_rico": "elosokometomatemjentɾaselloboobselbadezdeelboke"
+          }
+        },
+        {
+          "text": "Rosa compró un globo rojo porque hoy celebra su cumpleaños.",
+          "ipa": {
+            "latam_stressed": "rˈosakompɾˈounglˈoborˈoxopˈoɾkeojselˈebɾasukumpleˈanjos",
+            "latam": "rosakompɾoungloboroxopoɾkeojselebɾasukumpleaɲos",
+            "spain": "rosakompɾoungloboroxopoɾkeojθelebɾasukumpleaɲos",
+            "argentina": "rosakompɾoungloboroxopoɾkeojselebɾasukumpleaɲo",
+            "puerto_rico": "rosakompɾoungloboroxopolkeojselebɾasukumpleaɲo"
+          }
+        },
+        {
+          "text": "El doctor recomendó reposo después de observar los síntomas.",
+          "ipa": {
+            "latam_stressed": "eldoktˈoɾrekomendˈorepˈosodespˈwesdeobseɾbˈaɾlossˈintomas",
+            "latam": "eldoktoɾrekomendoreposodespwesdeobseɾbaɾlossintomas",
+            "spain": "eldoktoɾrekomendoreposodespwesdeobseɾbaɾlossintomas",
+            "argentina": "eldoktoɾrekomendoreposodepwedeobseɾbaɾlosintoma",
+            "puerto_rico": "eldoktoɾrekomendoreposodepwedeobselbaɾlosintoma"
+          }
+        },
+        {
+          "text": "Cuando llega el otoño, los colores del bosque cambian poco a poco.",
+          "ipa": {
+            "latam_stressed": "kˈwandoˈjegaelotˈonjoloskolˈoresdelbˈoskekˈambjanpˈokoapˈoko",
+            "latam": "kwandojegaelotoɲoloskoloɾesdelboskekambjanpokoapoko",
+            "spain": "kwandojegaelotoɲoloskoloɾesdelboskekambjanpokoapoko",
+            "argentina": "kwandoʃegaelotoɲolokoloɾedelbokekambjanpokoapoko",
+            "puerto_rico": "kwandojegaelotoɲolokoloɾedelbokekambjanpokoapoko"
+          }
+        }
       ]
     },
     "u": {
       "words": [
-        "uva",
-        "uno",
-        "luna",
-        "tubo",
-        "música",
-        "mucho",
-        "universo",
-        "futuro"
+        {
+          "text": "uva",
+          "ipa": {
+            "latam_stressed": "ˈuba",
+            "latam": "uba",
+            "spain": "uba",
+            "argentina": "uba",
+            "puerto_rico": "uba"
+          }
+        },
+        {
+          "text": "uno",
+          "ipa": {
+            "latam_stressed": "ˈuno",
+            "latam": "uno",
+            "spain": "uno",
+            "argentina": "uno",
+            "puerto_rico": "uno"
+          }
+        },
+        {
+          "text": "luna",
+          "ipa": {
+            "latam_stressed": "lˈuna",
+            "latam": "luna",
+            "spain": "luna",
+            "argentina": "luna",
+            "puerto_rico": "luna"
+          }
+        },
+        {
+          "text": "tubo",
+          "ipa": {
+            "latam_stressed": "tˈubo",
+            "latam": "tubo",
+            "spain": "tubo",
+            "argentina": "tubo",
+            "puerto_rico": "tubo"
+          }
+        },
+        {
+          "text": "música",
+          "ipa": {
+            "latam_stressed": "mˈusika",
+            "latam": "musika",
+            "spain": "musika",
+            "argentina": "musika",
+            "puerto_rico": "musika"
+          }
+        },
+        {
+          "text": "mucho",
+          "ipa": {
+            "latam_stressed": "mˈuʃo",
+            "latam": "muʃo",
+            "spain": "muʃo",
+            "argentina": "muʃo",
+            "puerto_rico": "muʃo"
+          }
+        },
+        {
+          "text": "universo",
+          "ipa": {
+            "latam_stressed": "unibˈeɾso",
+            "latam": "unibeɾso",
+            "spain": "unibeɾso",
+            "argentina": "unibeɾso",
+            "puerto_rico": "unibelso"
+          }
+        },
+        {
+          "text": "futuro",
+          "ipa": {
+            "latam_stressed": "futˈuro",
+            "latam": "futuɾo",
+            "spain": "futuɾo",
+            "argentina": "futuɾo",
+            "puerto_rico": "futuɾo"
+          }
+        }
       ],
       "simple_sentences": [
-        "Una uva cayó.",
-        "La luna luce mucho.",
-        "Julia escucha música.",
-        "Tu futuro es único.",
-        "Bruno usa un tubo.",
-        "Luz sube la escalera."
+        {
+          "text": "Una uva cayó.",
+          "ipa": {
+            "latam_stressed": "ˈunaˈubakaˈjo",
+            "latam": "unaubakajo",
+            "spain": "unaubakajo",
+            "argentina": "unaubakaʃo",
+            "puerto_rico": "unaubakajo"
+          }
+        },
+        {
+          "text": "La luna luce mucho.",
+          "ipa": {
+            "latam_stressed": "lalˈunalˈusemˈuʃo",
+            "latam": "lalunalusemuʃo",
+            "spain": "lalunaluθemuʃo",
+            "argentina": "lalunalusemuʃo",
+            "puerto_rico": "lalunalusemuʃo"
+          }
+        },
+        {
+          "text": "Julia escucha música.",
+          "ipa": {
+            "latam_stressed": "xˈuljaeskˈuʃamˈusika",
+            "latam": "xuljaeskuʃamusika",
+            "spain": "xuljaeskuʃamusika",
+            "argentina": "xuljaekuʃamusika",
+            "puerto_rico": "xuljaekuʃamusika"
+          }
+        },
+        {
+          "text": "Tu futuro es único.",
+          "ipa": {
+            "latam_stressed": "tufutˈuroesˈuniko",
+            "latam": "tufutuɾoesuniko",
+            "spain": "tufutuɾoesuniko",
+            "argentina": "tufutuɾoesuniko",
+            "puerto_rico": "tufutuɾoesuniko"
+          }
+        },
+        {
+          "text": "Bruno usa un tubo.",
+          "ipa": {
+            "latam_stressed": "bɾˈunoˈusauntˈubo",
+            "latam": "bɾunousauntubo",
+            "spain": "bɾunousauntubo",
+            "argentina": "bɾunousauntubo",
+            "puerto_rico": "bɾunousauntubo"
+          }
+        },
+        {
+          "text": "Luz sube la escalera.",
+          "ipa": {
+            "latam_stressed": "lussˈubelaeskalˈera",
+            "latam": "lussubelaeskaleɾa",
+            "spain": "luθsubelaeskaleɾa",
+            "argentina": "lusubelaekaleɾa",
+            "puerto_rico": "lusubelaekaleɾa"
+          }
+        }
       ],
       "complex_sentences": [
-        "Julia escucha música mientras dibuja la luna sobre un fondo azul.",
-        "Bruno usa un tubo nuevo para construir una fuente pequeña.",
-        "Aunque tuvo dudas, Luz buscó una solución útil para el grupo.",
-        "Tu futuro puede cambiar cuando descubres nuevas oportunidades."
+        {
+          "text": "Julia escucha música mientras dibuja la luna sobre un fondo azul.",
+          "ipa": {
+            "latam_stressed": "xˈuljaeskˈuʃamˈusikamˈjentɾasdibˈuxalalˈunasˈobɾeunfˈondoasˈul",
+            "latam": "xuljaeskuʃamusikamjentɾasdibuxalalunasobɾeunfondoasul",
+            "spain": "xuljaeskuʃamusikamjentɾasdibuxalalunasobɾeunfondoaθul",
+            "argentina": "xuljaekuʃamusikamjentɾadibuxalalunasobɾeunfondoasul",
+            "puerto_rico": "xuljaekuʃamusikamjentɾadibuxalalunasobɾeunfondoasul"
+          }
+        },
+        {
+          "text": "Bruno usa un tubo nuevo para construir una fuente pequeña.",
+          "ipa": {
+            "latam_stressed": "bɾˈunoˈusauntˈubonˈwebopˈarakonstɾuˈiɾˈunafˈwentepekˈenja",
+            "latam": "bɾunousauntubonwebopaɾakonstɾwiɾunafwentepekeɲa",
+            "spain": "bɾunousauntubonwebopaɾakonstɾwiɾunafwentepekeɲa",
+            "argentina": "bɾunousauntubonwebopaɾakontɾwiɾunafwentepekeɲa",
+            "puerto_rico": "bɾunousauntubonwebopaɾakontɾwiɾunafwentepekeɲa"
+          }
+        },
+        {
+          "text": "Aunque tuvo dudas, Luz buscó una solución útil para el grupo.",
+          "ipa": {
+            "latam_stressed": "ˈaunketˈubodˈudaslusbuskˈoˈunasolusˈjonˈutilpˈaraelgɾˈupo",
+            "latam": "aunketubodudaslusbuskounasolusjonutilpaɾaelgɾupo",
+            "spain": "aunketubodudasluθbuskounasoluθjonutilpaɾaelgɾupo",
+            "argentina": "aunketubodudalubukounasolusjonutilpaɾaelgɾupo",
+            "puerto_rico": "aunketubodualubukounasolusjonutilpaɾaelgɾupo"
+          }
+        },
+        {
+          "text": "Tu futuro puede cambiar cuando descubres nuevas oportunidades.",
+          "ipa": {
+            "latam_stressed": "tufutˈuropˈwedekambˈjaɾkˈwandodeskˈubɾesnˈwebasopoɾtunidˈades",
+            "latam": "tufutuɾopwedekambjaɾkwandodeskubɾesnwebasopoɾtunidades",
+            "spain": "tufutuɾopwedekambjaɾkwandodeskubɾesnwebasopoɾtunidades",
+            "argentina": "tufutuɾopwedekambjaɾkwandodekubɾenwebasopoɾtunidade",
+            "puerto_rico": "tufutuɾopweekambjaɾkwandodekubɾenwebasopoltuniae"
+          }
+        }
       ]
     }
   },
   "consonants": {
     "soft_consonants": {
       "words": [
-        "cena",
-        "cielo",
-        "cine",
-        "cereza",
-        "gente",
-        "girasol",
-        "gigante",
-        "gelatina"
+        {
+          "text": "cena",
+          "ipa": {
+            "latam_stressed": "sˈena",
+            "latam": "sena",
+            "spain": "θena",
+            "argentina": "sena",
+            "puerto_rico": "sena"
+          }
+        },
+        {
+          "text": "cielo",
+          "ipa": {
+            "latam_stressed": "sˈjelo",
+            "latam": "sjelo",
+            "spain": "θjelo",
+            "argentina": "sjelo",
+            "puerto_rico": "sjelo"
+          }
+        },
+        {
+          "text": "cine",
+          "ipa": {
+            "latam_stressed": "sˈine",
+            "latam": "sine",
+            "spain": "θine",
+            "argentina": "sine",
+            "puerto_rico": "sine"
+          }
+        },
+        {
+          "text": "cereza",
+          "ipa": {
+            "latam_stressed": "serˈesa",
+            "latam": "seɾesa",
+            "spain": "θeɾeθa",
+            "argentina": "seɾesa",
+            "puerto_rico": "seɾesa"
+          }
+        },
+        {
+          "text": "gente",
+          "ipa": {
+            "latam_stressed": "xˈente",
+            "latam": "xente",
+            "spain": "xente",
+            "argentina": "xente",
+            "puerto_rico": "xente"
+          }
+        },
+        {
+          "text": "girasol",
+          "ipa": {
+            "latam_stressed": "xirasˈol",
+            "latam": "xiɾasol",
+            "spain": "xiɾasol",
+            "argentina": "xiɾasol",
+            "puerto_rico": "xiɾasol"
+          }
+        },
+        {
+          "text": "gigante",
+          "ipa": {
+            "latam_stressed": "xigˈante",
+            "latam": "xigante",
+            "spain": "xigante",
+            "argentina": "xigante",
+            "puerto_rico": "xigante"
+          }
+        },
+        {
+          "text": "gelatina",
+          "ipa": {
+            "latam_stressed": "xelatˈina",
+            "latam": "xelatina",
+            "spain": "xelatina",
+            "argentina": "xelatina",
+            "puerto_rico": "xelatina"
+          }
+        }
       ],
       "sentences": [
-        "La cena está preparada.",
-        "El cielo está despejado.",
-        "La gente visita el cine.",
-        "El girasol crece en el jardín.",
-        "Cecilia sirve gelatina de cereza.",
-        "El gigante camina lentamente."
+        {
+          "text": "La cena está preparada.",
+          "ipa": {
+            "latam_stressed": "lasˈenaestˈapɾeparˈada",
+            "latam": "lasenaestapɾepaɾada",
+            "spain": "laθenaestapɾepaɾada",
+            "argentina": "lasenaetapɾepaɾada",
+            "puerto_rico": "lasenaetapɾepaɾaa"
+          }
+        },
+        {
+          "text": "El cielo está despejado.",
+          "ipa": {
+            "latam_stressed": "elsˈjeloestˈadespexˈado",
+            "latam": "elsjeloestadespexado",
+            "spain": "elθjeloestadespexado",
+            "argentina": "elsjeloetadepexado",
+            "puerto_rico": "elsjeloetadepexao"
+          }
+        },
+        {
+          "text": "La gente visita el cine.",
+          "ipa": {
+            "latam_stressed": "laxˈentebisˈitaelsˈine",
+            "latam": "laxentebisitaelsine",
+            "spain": "laxentebisitaelθine",
+            "argentina": "laxentebisitaelsine",
+            "puerto_rico": "laxentebisitaelsine"
+          }
+        },
+        {
+          "text": "El girasol crece en el jardín.",
+          "ipa": {
+            "latam_stressed": "elxirasˈolkɾˈeseenelxaɾdˈin",
+            "latam": "elxiɾasolkɾeseenelxaɾdin",
+            "spain": "elxiɾasolkɾeθeenelxaɾdin",
+            "argentina": "elxiɾasolkɾeseenelxaɾdin",
+            "puerto_rico": "elxiɾasolkɾeseenelxaldin"
+          }
+        },
+        {
+          "text": "Cecilia sirve gelatina de cereza.",
+          "ipa": {
+            "latam_stressed": "sesˈiljasˈiɾbexelatˈinadeserˈesa",
+            "latam": "sesiljasiɾbexelatinadeseɾesa",
+            "spain": "θeθiljasiɾbexelatinadeθeɾeθa",
+            "argentina": "sesiljasiɾbexelatinadeseɾesa",
+            "puerto_rico": "sesiljasilbexelatinadeseɾesa"
+          }
+        },
+        {
+          "text": "El gigante camina lentamente.",
+          "ipa": {
+            "latam_stressed": "elxigˈantekamˈinalentamˈente",
+            "latam": "elxigantekaminalentamente",
+            "spain": "elxigantekaminalentamente",
+            "argentina": "elxigantekaminalentamente",
+            "puerto_rico": "elxigantekaminalentamente"
+          }
+        }
       ]
     },
     "hard_consonants": {
       "words": [
-        "casa",
-        "copa",
-        "cuna",
-        "gato",
-        "goma",
-        "gusano",
-        "queso",
-        "guerra"
+        {
+          "text": "casa",
+          "ipa": {
+            "latam_stressed": "kˈasa",
+            "latam": "kasa",
+            "spain": "kasa",
+            "argentina": "kasa",
+            "puerto_rico": "kasa"
+          }
+        },
+        {
+          "text": "copa",
+          "ipa": {
+            "latam_stressed": "kˈopa",
+            "latam": "kopa",
+            "spain": "kopa",
+            "argentina": "kopa",
+            "puerto_rico": "kopa"
+          }
+        },
+        {
+          "text": "cuna",
+          "ipa": {
+            "latam_stressed": "kˈuna",
+            "latam": "kuna",
+            "spain": "kuna",
+            "argentina": "kuna",
+            "puerto_rico": "kuna"
+          }
+        },
+        {
+          "text": "gato",
+          "ipa": {
+            "latam_stressed": "gˈato",
+            "latam": "gato",
+            "spain": "gato",
+            "argentina": "gato",
+            "puerto_rico": "gato"
+          }
+        },
+        {
+          "text": "goma",
+          "ipa": {
+            "latam_stressed": "gˈoma",
+            "latam": "goma",
+            "spain": "goma",
+            "argentina": "goma",
+            "puerto_rico": "goma"
+          }
+        },
+        {
+          "text": "gusano",
+          "ipa": {
+            "latam_stressed": "gusˈano",
+            "latam": "gusano",
+            "spain": "gusano",
+            "argentina": "gusano",
+            "puerto_rico": "gusano"
+          }
+        },
+        {
+          "text": "queso",
+          "ipa": {
+            "latam_stressed": "kˈeso",
+            "latam": "keso",
+            "spain": "keso",
+            "argentina": "keso",
+            "puerto_rico": "keso"
+          }
+        },
+        {
+          "text": "guerra",
+          "ipa": {
+            "latam_stressed": "gˈera",
+            "latam": "gera",
+            "spain": "gera",
+            "argentina": "gera",
+            "puerto_rico": "gera"
+          }
+        }
       ],
       "sentences": [
-        "Carlos compra una copa.",
-        "El gato juega con la cuerda.",
-        "Gustavo guarda el queso.",
-        "La casa queda junto al lago.",
-        "El gusano cruza la cuna de hojas.",
-        "La guerra terminó hace muchos años."
+        {
+          "text": "Carlos compra una copa.",
+          "ipa": {
+            "latam_stressed": "kˈaɾloskˈompɾaˈunakˈopa",
+            "latam": "kaɾloskompɾaunakopa",
+            "spain": "kaɾloskompɾaunakopa",
+            "argentina": "kaɾlokompɾaunakopa",
+            "puerto_rico": "kallokompɾaunakopa"
+          }
+        },
+        {
+          "text": "El gato juega con la cuerda.",
+          "ipa": {
+            "latam_stressed": "elgˈatoxˈwegakonlakˈweɾda",
+            "latam": "elgatoxwegakonlakweɾda",
+            "spain": "elgatoxwegakonlakweɾda",
+            "argentina": "elgatoxwegakonlakweɾda",
+            "puerto_rico": "elgatoxwegakonlakwelda"
+          }
+        },
+        {
+          "text": "Gustavo guarda el queso.",
+          "ipa": {
+            "latam_stressed": "gustˈabogˈwaɾdaelkˈeso",
+            "latam": "gustabogwaɾdaelkeso",
+            "spain": "gustabogwaɾdaelkeso",
+            "argentina": "gutabogwaɾdaelkeso",
+            "puerto_rico": "gutabogwaldaelkeso"
+          }
+        },
+        {
+          "text": "La casa queda junto al lago.",
+          "ipa": {
+            "latam_stressed": "lakˈasakˈedaxˈuntoallˈago",
+            "latam": "lakasakedaxuntoallago",
+            "spain": "lakasakedaxuntoallago",
+            "argentina": "lakasakedaxuntoallago",
+            "puerto_rico": "lakasakeaxuntoallago"
+          }
+        },
+        {
+          "text": "El gusano cruza la cuna de hojas.",
+          "ipa": {
+            "latam_stressed": "elgusˈanokɾˈusalakˈunadeˈoxas",
+            "latam": "elgusanokɾusalakunadeoxas",
+            "spain": "elgusanokɾuθalakunadeoxas",
+            "argentina": "elgusanokɾusalakunadeoxa",
+            "puerto_rico": "elgusanokɾusalakunadeoxa"
+          }
+        },
+        {
+          "text": "La guerra terminó hace muchos años.",
+          "ipa": {
+            "latam_stressed": "lagˈerateɾminˈoˈasemˈuʃosˈanjos",
+            "latam": "lagerateɾminoasemuʃosaɲos",
+            "spain": "lagerateɾminoaθemuʃosaɲos",
+            "argentina": "lagerateɾminoasemuʃosaɲo",
+            "puerto_rico": "lageratelminoasemuʃosaɲo"
+          }
+        }
       ]
     },
     "vowel_consonant_combos": {
       "words": [
-        "mapa",
-        "mesa",
-        "mimo",
-        "moto",
-        "mula",
-        "pato",
-        "tela",
-        "vino"
+        {
+          "text": "mapa",
+          "ipa": {
+            "latam_stressed": "mˈapa",
+            "latam": "mapa",
+            "spain": "mapa",
+            "argentina": "mapa",
+            "puerto_rico": "mapa"
+          }
+        },
+        {
+          "text": "mesa",
+          "ipa": {
+            "latam_stressed": "mˈesa",
+            "latam": "mesa",
+            "spain": "mesa",
+            "argentina": "mesa",
+            "puerto_rico": "mesa"
+          }
+        },
+        {
+          "text": "mimo",
+          "ipa": {
+            "latam_stressed": "mˈimo",
+            "latam": "mimo",
+            "spain": "mimo",
+            "argentina": "mimo",
+            "puerto_rico": "mimo"
+          }
+        },
+        {
+          "text": "moto",
+          "ipa": {
+            "latam_stressed": "mˈoto",
+            "latam": "moto",
+            "spain": "moto",
+            "argentina": "moto",
+            "puerto_rico": "moto"
+          }
+        },
+        {
+          "text": "mula",
+          "ipa": {
+            "latam_stressed": "mˈula",
+            "latam": "mula",
+            "spain": "mula",
+            "argentina": "mula",
+            "puerto_rico": "mula"
+          }
+        },
+        {
+          "text": "pato",
+          "ipa": {
+            "latam_stressed": "pˈato",
+            "latam": "pato",
+            "spain": "pato",
+            "argentina": "pato",
+            "puerto_rico": "pato"
+          }
+        },
+        {
+          "text": "tela",
+          "ipa": {
+            "latam_stressed": "tˈela",
+            "latam": "tela",
+            "spain": "tela",
+            "argentina": "tela",
+            "puerto_rico": "tela"
+          }
+        },
+        {
+          "text": "vino",
+          "ipa": {
+            "latam_stressed": "bˈino",
+            "latam": "bino",
+            "spain": "bino",
+            "argentina": "bino",
+            "puerto_rico": "bino"
+          }
+        }
       ],
       "sentences": [
-        "Marta mira el mapa.",
-        "Pepe pone pan en la mesa.",
-        "Mi moto tiene una rueda nueva.",
-        "La mula camina por el campo.",
-        "El pato nada en el lago.",
-        "Violeta vende vino y queso."
+        {
+          "text": "Marta mira el mapa.",
+          "ipa": {
+            "latam_stressed": "mˈaɾtamˈiraelmˈapa",
+            "latam": "maɾtamiɾaelmapa",
+            "spain": "maɾtamiɾaelmapa",
+            "argentina": "maɾtamiɾaelmapa",
+            "puerto_rico": "maltamiɾaelmapa"
+          }
+        },
+        {
+          "text": "Pepe pone pan en la mesa.",
+          "ipa": {
+            "latam_stressed": "pˈepepˈonepanenlamˈesa",
+            "latam": "pepeponepanenlamesa",
+            "spain": "pepeponepanenlamesa",
+            "argentina": "pepeponepanenlamesa",
+            "puerto_rico": "pepeponepanenlamesa"
+          }
+        },
+        {
+          "text": "Mi moto tiene una rueda nueva.",
+          "ipa": {
+            "latam_stressed": "mimˈototˈjeneˈunarˈwedanˈweba",
+            "latam": "mimototjeneunarwedanweba",
+            "spain": "mimototjeneunarwedanweba",
+            "argentina": "mimototjeneunarwedanweba",
+            "puerto_rico": "mimototjeneunarweanweba"
+          }
+        },
+        {
+          "text": "La mula camina por el campo.",
+          "ipa": {
+            "latam_stressed": "lamˈulakamˈinapoɾelkˈampo",
+            "latam": "lamulakaminapoɾelkampo",
+            "spain": "lamulakaminapoɾelkampo",
+            "argentina": "lamulakaminapoɾelkampo",
+            "puerto_rico": "lamulakaminapoɾelkampo"
+          }
+        },
+        {
+          "text": "El pato nada en el lago.",
+          "ipa": {
+            "latam_stressed": "elpˈatonˈadaenellˈago",
+            "latam": "elpatonadaenellago",
+            "spain": "elpatonadaenellago",
+            "argentina": "elpatonadaenellago",
+            "puerto_rico": "elpatonaaenellago"
+          }
+        },
+        {
+          "text": "Violeta vende vino y queso.",
+          "ipa": {
+            "latam_stressed": "bjolˈetabˈendebˈinoikˈeso",
+            "latam": "bjoletabendebinoikeso",
+            "spain": "bjoletabendebinoikeso",
+            "argentina": "bjoletabendebinoikeso",
+            "puerto_rico": "bjoletabendebinoikeso"
+          }
+        }
       ]
     }
   },
   "unique_sounds": {
     "ñ": {
       "words": [
-        "niño",
-        "mañana",
-        "año",
-        "señor",
-        "piña",
-        "baño",
-        "español",
-        "otoño"
+        {
+          "text": "niño",
+          "ipa": {
+            "latam_stressed": "nˈinjo",
+            "latam": "niɲo",
+            "spain": "niɲo",
+            "argentina": "niɲo",
+            "puerto_rico": "niɲo"
+          }
+        },
+        {
+          "text": "mañana",
+          "ipa": {
+            "latam_stressed": "manjˈana",
+            "latam": "maɲana",
+            "spain": "maɲana",
+            "argentina": "maɲana",
+            "puerto_rico": "maɲana"
+          }
+        },
+        {
+          "text": "año",
+          "ipa": {
+            "latam_stressed": "ˈanjo",
+            "latam": "aɲo",
+            "spain": "aɲo",
+            "argentina": "aɲo",
+            "puerto_rico": "aɲo"
+          }
+        },
+        {
+          "text": "señor",
+          "ipa": {
+            "latam_stressed": "senjˈoɾ",
+            "latam": "seɲoɾ",
+            "spain": "seɲoɾ",
+            "argentina": "seɲoɾ",
+            "puerto_rico": "seɲoɾ"
+          }
+        },
+        {
+          "text": "piña",
+          "ipa": {
+            "latam_stressed": "pˈinja",
+            "latam": "piɲa",
+            "spain": "piɲa",
+            "argentina": "piɲa",
+            "puerto_rico": "piɲa"
+          }
+        },
+        {
+          "text": "baño",
+          "ipa": {
+            "latam_stressed": "bˈanjo",
+            "latam": "baɲo",
+            "spain": "baɲo",
+            "argentina": "baɲo",
+            "puerto_rico": "baɲo"
+          }
+        },
+        {
+          "text": "español",
+          "ipa": {
+            "latam_stressed": "espanjˈol",
+            "latam": "espaɲol",
+            "spain": "espaɲol",
+            "argentina": "epaɲol",
+            "puerto_rico": "epaɲol"
+          }
+        },
+        {
+          "text": "otoño",
+          "ipa": {
+            "latam_stressed": "otˈonjo",
+            "latam": "otoɲo",
+            "spain": "otoɲo",
+            "argentina": "otoɲo",
+            "puerto_rico": "otoɲo"
+          }
+        }
       ],
       "sentences": [
-        "El niño come piña.",
-        "Mañana es mi cumpleaños.",
-        "El señor habla español.",
-        "En otoño hace frío.",
-        "La niña entra al baño.",
-        "Este año viajamos a España."
+        {
+          "text": "El niño come piña.",
+          "ipa": {
+            "latam_stressed": "elnˈinjokˈomepˈinja",
+            "latam": "elniɲokomepiɲa",
+            "spain": "elniɲokomepiɲa",
+            "argentina": "elniɲokomepiɲa",
+            "puerto_rico": "elniɲokomepiɲa"
+          }
+        },
+        {
+          "text": "Mañana es mi cumpleaños.",
+          "ipa": {
+            "latam_stressed": "manjˈanaesmikumpleˈanjos",
+            "latam": "maɲanaesmikumpleaɲos",
+            "spain": "maɲanaesmikumpleaɲos",
+            "argentina": "maɲanaemikumpleaɲo",
+            "puerto_rico": "maɲanaemikumpleaɲo"
+          }
+        },
+        {
+          "text": "El señor habla español.",
+          "ipa": {
+            "latam_stressed": "elsenjˈoɾˈablaespanjˈol",
+            "latam": "elseɲoɾablaespaɲol",
+            "spain": "elseɲoɾablaespaɲol",
+            "argentina": "elseɲoɾablaepaɲol",
+            "puerto_rico": "elseɲoɾablaepaɲol"
+          }
+        },
+        {
+          "text": "En otoño hace frío.",
+          "ipa": {
+            "latam_stressed": "enotˈonjoˈasefɾˈio",
+            "latam": "enotoɲoasefɾjo",
+            "spain": "enotoɲoaθefɾjo",
+            "argentina": "enotoɲoasefɾjo",
+            "puerto_rico": "enotoɲoasefɾjo"
+          }
+        },
+        {
+          "text": "La niña entra al baño.",
+          "ipa": {
+            "latam_stressed": "lanˈinjaˈentɾaalbˈanjo",
+            "latam": "laniɲaentɾaalbaɲo",
+            "spain": "laniɲaentɾaalbaɲo",
+            "argentina": "laniɲaentɾaalbaɲo",
+            "puerto_rico": "laniɲaentɾaalbaɲo"
+          }
+        },
+        {
+          "text": "Este año viajamos a España.",
+          "ipa": {
+            "latam_stressed": "ˈesteˈanjobjaxˈamosaespˈanja",
+            "latam": "esteaɲobjaxamosaespaɲa",
+            "spain": "esteaɲobjaxamosaespaɲa",
+            "argentina": "eteaɲobjaxamosaepaɲa",
+            "puerto_rico": "eteaɲobjaxamosaepaɲa"
+          }
+        }
       ]
     },
     "rr": {
       "words": [
-        "perro",
-        "carro",
-        "tierra",
-        "correr",
-        "barrio",
-        "torre",
-        "arroz",
-        "guitarra"
+        {
+          "text": "perro",
+          "ipa": {
+            "latam_stressed": "pˈero",
+            "latam": "pero",
+            "spain": "pero",
+            "argentina": "pero",
+            "puerto_rico": "pero"
+          }
+        },
+        {
+          "text": "carro",
+          "ipa": {
+            "latam_stressed": "kˈaro",
+            "latam": "karo",
+            "spain": "karo",
+            "argentina": "karo",
+            "puerto_rico": "karo"
+          }
+        },
+        {
+          "text": "tierra",
+          "ipa": {
+            "latam_stressed": "tˈjera",
+            "latam": "tjera",
+            "spain": "tjera",
+            "argentina": "tjera",
+            "puerto_rico": "tjera"
+          }
+        },
+        {
+          "text": "correr",
+          "ipa": {
+            "latam_stressed": "korˈeɾ",
+            "latam": "koreɾ",
+            "spain": "koreɾ",
+            "argentina": "koreɾ",
+            "puerto_rico": "koreɾ"
+          }
+        },
+        {
+          "text": "barrio",
+          "ipa": {
+            "latam_stressed": "bˈarjo",
+            "latam": "barjo",
+            "spain": "barjo",
+            "argentina": "barjo",
+            "puerto_rico": "barjo"
+          }
+        },
+        {
+          "text": "torre",
+          "ipa": {
+            "latam_stressed": "tˈore",
+            "latam": "tore",
+            "spain": "tore",
+            "argentina": "tore",
+            "puerto_rico": "tore"
+          }
+        },
+        {
+          "text": "arroz",
+          "ipa": {
+            "latam_stressed": "arˈos",
+            "latam": "aros",
+            "spain": "aroθ",
+            "argentina": "aro",
+            "puerto_rico": "aro"
+          }
+        },
+        {
+          "text": "guitarra",
+          "ipa": {
+            "latam_stressed": "gwitˈara",
+            "latam": "gwitara",
+            "spain": "gwitara",
+            "argentina": "gwitara",
+            "puerto_rico": "gwitara"
+          }
+        }
       ],
       "sentences": [
-        "El perro corre por el barrio.",
-        "El carro está junto a la torre.",
-        "Rosa prepara arroz.",
-        "La guitarra suena fuerte.",
-        "El ferrocarril cruza la tierra.",
-        "Quiero correr alrededor del parque."
+        {
+          "text": "El perro corre por el barrio.",
+          "ipa": {
+            "latam_stressed": "elpˈerokˈorepoɾelbˈarjo",
+            "latam": "elperokorepoɾelbarjo",
+            "spain": "elperokorepoɾelbarjo",
+            "argentina": "elperokorepoɾelbarjo",
+            "puerto_rico": "elperokorepoɾelbarjo"
+          }
+        },
+        {
+          "text": "El carro está junto a la torre.",
+          "ipa": {
+            "latam_stressed": "elkˈaroestˈaxˈuntoalatˈore",
+            "latam": "elkaroestaxuntoalatore",
+            "spain": "elkaroestaxuntoalatore",
+            "argentina": "elkaroetaxuntoalatore",
+            "puerto_rico": "elkaroetaxuntoalatore"
+          }
+        },
+        {
+          "text": "Rosa prepara arroz.",
+          "ipa": {
+            "latam_stressed": "rˈosapɾepˈaraarˈos",
+            "latam": "rosapɾepaɾaaros",
+            "spain": "rosapɾepaɾaaroθ",
+            "argentina": "rosapɾepaɾaaro",
+            "puerto_rico": "rosapɾepaɾaaro"
+          }
+        },
+        {
+          "text": "La guitarra suena fuerte.",
+          "ipa": {
+            "latam_stressed": "lagwitˈarasˈwenafˈweɾte",
+            "latam": "lagwitaraswenafweɾte",
+            "spain": "lagwitaraswenafweɾte",
+            "argentina": "lagwitaraswenafweɾte",
+            "puerto_rico": "lagwitaraswenafwelte"
+          }
+        },
+        {
+          "text": "El ferrocarril cruza la tierra.",
+          "ipa": {
+            "latam_stressed": "elferokarˈilkɾˈusalatˈjera",
+            "latam": "elferokarilkɾusalatjera",
+            "spain": "elferokarilkɾuθalatjera",
+            "argentina": "elferokarilkɾusalatjera",
+            "puerto_rico": "elferokarilkɾusalatjera"
+          }
+        },
+        {
+          "text": "Quiero correr alrededor del parque.",
+          "ipa": {
+            "latam_stressed": "kˈjerokorˈeɾalrededˈoɾdelpˈaɾke",
+            "latam": "kjeɾokoreɾalrededoɾdelpaɾke",
+            "spain": "kjeɾokoreɾalrededoɾdelpaɾke",
+            "argentina": "kjeɾokoreɾalrededoɾdelpaɾke",
+            "puerto_rico": "kjeɾokoreɾalreeoɾdelpalke"
+          }
+        }
       ]
     },
     "ll": {
       "words": [
-        "llave",
-        "lluvia",
-        "amarillo",
-        "calle",
-        "pollo",
-        "caballo",
-        "silla",
-        "botella"
+        {
+          "text": "llave",
+          "ipa": {
+            "latam_stressed": "ˈjabe",
+            "latam": "jabe",
+            "spain": "jabe",
+            "argentina": "ʃabe",
+            "puerto_rico": "jabe"
+          }
+        },
+        {
+          "text": "lluvia",
+          "ipa": {
+            "latam_stressed": "ˈjubja",
+            "latam": "jubja",
+            "spain": "jubja",
+            "argentina": "ʃubja",
+            "puerto_rico": "jubja"
+          }
+        },
+        {
+          "text": "amarillo",
+          "ipa": {
+            "latam_stressed": "amarˈijo",
+            "latam": "amaɾijo",
+            "spain": "amaɾijo",
+            "argentina": "amaɾiʃo",
+            "puerto_rico": "amaɾijo"
+          }
+        },
+        {
+          "text": "calle",
+          "ipa": {
+            "latam_stressed": "kˈaje",
+            "latam": "kaje",
+            "spain": "kaje",
+            "argentina": "kaʃe",
+            "puerto_rico": "kaje"
+          }
+        },
+        {
+          "text": "pollo",
+          "ipa": {
+            "latam_stressed": "pˈojo",
+            "latam": "pojo",
+            "spain": "pojo",
+            "argentina": "poʃo",
+            "puerto_rico": "pojo"
+          }
+        },
+        {
+          "text": "caballo",
+          "ipa": {
+            "latam_stressed": "kabˈajo",
+            "latam": "kabajo",
+            "spain": "kabajo",
+            "argentina": "kabaʃo",
+            "puerto_rico": "kabajo"
+          }
+        },
+        {
+          "text": "silla",
+          "ipa": {
+            "latam_stressed": "sˈija",
+            "latam": "sija",
+            "spain": "sija",
+            "argentina": "siʃa",
+            "puerto_rico": "sija"
+          }
+        },
+        {
+          "text": "botella",
+          "ipa": {
+            "latam_stressed": "botˈeja",
+            "latam": "boteja",
+            "spain": "boteja",
+            "argentina": "boteʃa",
+            "puerto_rico": "boteja"
+          }
+        }
       ],
       "sentences": [
-        "La llave está en la silla.",
-        "La lluvia moja la calle.",
-        "El caballo amarillo corre.",
-        "El pollo está junto a la botella.",
-        "Ella lleva una chaqueta amarilla.",
-        "La calle está llena de hojas."
+        {
+          "text": "La llave está en la silla.",
+          "ipa": {
+            "latam_stressed": "laˈjabeestˈaenlasˈija",
+            "latam": "lajabeestaenlasija",
+            "spain": "lajabeestaenlasija",
+            "argentina": "laʃabeetaenlasiʃa",
+            "puerto_rico": "lajabeetaenlasija"
+          }
+        },
+        {
+          "text": "La lluvia moja la calle.",
+          "ipa": {
+            "latam_stressed": "laˈjubjamˈoxalakˈaje",
+            "latam": "lajubjamoxalakaje",
+            "spain": "lajubjamoxalakaje",
+            "argentina": "laʃubjamoxalakaʃe",
+            "puerto_rico": "lajubjamoxalakaje"
+          }
+        },
+        {
+          "text": "El caballo amarillo corre.",
+          "ipa": {
+            "latam_stressed": "elkabˈajoamarˈijokˈore",
+            "latam": "elkabajoamaɾijokore",
+            "spain": "elkabajoamaɾijokore",
+            "argentina": "elkabaʃoamaɾiʃokore",
+            "puerto_rico": "elkabajoamaɾijokore"
+          }
+        },
+        {
+          "text": "El pollo está junto a la botella.",
+          "ipa": {
+            "latam_stressed": "elpˈojoestˈaxˈuntoalabotˈeja",
+            "latam": "elpojoestaxuntoalaboteja",
+            "spain": "elpojoestaxuntoalaboteja",
+            "argentina": "elpoʃoetaxuntoalaboteʃa",
+            "puerto_rico": "elpojoetaxuntoalaboteja"
+          }
+        },
+        {
+          "text": "Ella lleva una chaqueta amarilla.",
+          "ipa": {
+            "latam_stressed": "ˈejaˈjebaˈunaʃakˈetaamarˈija",
+            "latam": "ejajebaunaʃaketaamaɾija",
+            "spain": "ejajebaunaʃaketaamaɾija",
+            "argentina": "eʃaʃebaunaʃaketaamaɾiʃa",
+            "puerto_rico": "ejajebaunaʃaketaamaɾija"
+          }
+        },
+        {
+          "text": "La calle está llena de hojas.",
+          "ipa": {
+            "latam_stressed": "lakˈajeestˈaˈjenadeˈoxas",
+            "latam": "lakajeestajenadeoxas",
+            "spain": "lakajeestajenadeoxas",
+            "argentina": "lakaʃeetaʃenadeoxa",
+            "puerto_rico": "lakajeetajenadeoxa"
+          }
+        }
       ]
     },
     "ch": {
       "words": [
-        "chico",
-        "chica",
-        "leche",
-        "noche",
-        "mucho",
-        "cuchara",
-        "chocolate",
-        "derecha"
+        {
+          "text": "chico",
+          "ipa": {
+            "latam_stressed": "ʃˈiko",
+            "latam": "ʃiko",
+            "spain": "ʃiko",
+            "argentina": "ʃiko",
+            "puerto_rico": "ʃiko"
+          }
+        },
+        {
+          "text": "chica",
+          "ipa": {
+            "latam_stressed": "ʃˈika",
+            "latam": "ʃika",
+            "spain": "ʃika",
+            "argentina": "ʃika",
+            "puerto_rico": "ʃika"
+          }
+        },
+        {
+          "text": "leche",
+          "ipa": {
+            "latam_stressed": "lˈeʃe",
+            "latam": "leʃe",
+            "spain": "leʃe",
+            "argentina": "leʃe",
+            "puerto_rico": "leʃe"
+          }
+        },
+        {
+          "text": "noche",
+          "ipa": {
+            "latam_stressed": "nˈoʃe",
+            "latam": "noʃe",
+            "spain": "noʃe",
+            "argentina": "noʃe",
+            "puerto_rico": "noʃe"
+          }
+        },
+        {
+          "text": "mucho",
+          "ipa": {
+            "latam_stressed": "mˈuʃo",
+            "latam": "muʃo",
+            "spain": "muʃo",
+            "argentina": "muʃo",
+            "puerto_rico": "muʃo"
+          }
+        },
+        {
+          "text": "cuchara",
+          "ipa": {
+            "latam_stressed": "kuʃˈara",
+            "latam": "kuʃaɾa",
+            "spain": "kuʃaɾa",
+            "argentina": "kuʃaɾa",
+            "puerto_rico": "kuʃaɾa"
+          }
+        },
+        {
+          "text": "chocolate",
+          "ipa": {
+            "latam_stressed": "ʃokolˈate",
+            "latam": "ʃokolate",
+            "spain": "ʃokolate",
+            "argentina": "ʃokolate",
+            "puerto_rico": "ʃokolate"
+          }
+        },
+        {
+          "text": "derecha",
+          "ipa": {
+            "latam_stressed": "derˈeʃa",
+            "latam": "deɾeʃa",
+            "spain": "deɾeʃa",
+            "argentina": "deɾeʃa",
+            "puerto_rico": "deɾeʃa"
+          }
+        }
       ],
       "sentences": [
-        "La chica toma leche.",
-        "El chico come chocolate.",
-        "Esta noche hace mucho frío.",
-        "La cuchara está a la derecha.",
-        "Nacho escucha una canción.",
-        "El cachorro duerme mucho."
+        {
+          "text": "La chica toma leche.",
+          "ipa": {
+            "latam_stressed": "laʃˈikatˈomalˈeʃe",
+            "latam": "laʃikatomaleʃe",
+            "spain": "laʃikatomaleʃe",
+            "argentina": "laʃikatomaleʃe",
+            "puerto_rico": "laʃikatomaleʃe"
+          }
+        },
+        {
+          "text": "El chico come chocolate.",
+          "ipa": {
+            "latam_stressed": "elʃˈikokˈomeʃokolˈate",
+            "latam": "elʃikokomeʃokolate",
+            "spain": "elʃikokomeʃokolate",
+            "argentina": "elʃikokomeʃokolate",
+            "puerto_rico": "elʃikokomeʃokolate"
+          }
+        },
+        {
+          "text": "Esta noche hace mucho frío.",
+          "ipa": {
+            "latam_stressed": "ˈestanˈoʃeˈasemˈuʃofɾˈio",
+            "latam": "estanoʃeasemuʃofɾjo",
+            "spain": "estanoʃeaθemuʃofɾjo",
+            "argentina": "etanoʃeasemuʃofɾjo",
+            "puerto_rico": "etanoʃeasemuʃofɾjo"
+          }
+        },
+        {
+          "text": "La cuchara está a la derecha.",
+          "ipa": {
+            "latam_stressed": "lakuʃˈaraestˈaaladerˈeʃa",
+            "latam": "lakuʃaɾaestaaladeɾeʃa",
+            "spain": "lakuʃaɾaestaaladeɾeʃa",
+            "argentina": "lakuʃaɾaetaaladeɾeʃa",
+            "puerto_rico": "lakuʃaɾaetaaladeɾeʃa"
+          }
+        },
+        {
+          "text": "Nacho escucha una canción.",
+          "ipa": {
+            "latam_stressed": "nˈaʃoeskˈuʃaˈunakansˈjon",
+            "latam": "naʃoeskuʃaunakansjon",
+            "spain": "naʃoeskuʃaunakanθjon",
+            "argentina": "naʃoekuʃaunakansjon",
+            "puerto_rico": "naʃoekuʃaunakansjon"
+          }
+        },
+        {
+          "text": "El cachorro duerme mucho.",
+          "ipa": {
+            "latam_stressed": "elkaʃˈorodˈweɾmemˈuʃo",
+            "latam": "elkaʃorodweɾmemuʃo",
+            "spain": "elkaʃorodweɾmemuʃo",
+            "argentina": "elkaʃorodweɾmemuʃo",
+            "puerto_rico": "elkaʃorodwelmemuʃo"
+          }
+        }
       ]
     },
     "qu": {
       "words": [
-        "queso",
-        "quince",
-        "querer",
-        "pequeño",
-        "parque",
-        "equipo",
-        "quemar",
-        "quizá"
+        {
+          "text": "queso",
+          "ipa": {
+            "latam_stressed": "kˈeso",
+            "latam": "keso",
+            "spain": "keso",
+            "argentina": "keso",
+            "puerto_rico": "keso"
+          }
+        },
+        {
+          "text": "quince",
+          "ipa": {
+            "latam_stressed": "kˈinse",
+            "latam": "kinse",
+            "spain": "kinθe",
+            "argentina": "kinse",
+            "puerto_rico": "kinse"
+          }
+        },
+        {
+          "text": "querer",
+          "ipa": {
+            "latam_stressed": "kerˈeɾ",
+            "latam": "keɾeɾ",
+            "spain": "keɾeɾ",
+            "argentina": "keɾeɾ",
+            "puerto_rico": "keɾeɾ"
+          }
+        },
+        {
+          "text": "pequeño",
+          "ipa": {
+            "latam_stressed": "pekˈenjo",
+            "latam": "pekeɲo",
+            "spain": "pekeɲo",
+            "argentina": "pekeɲo",
+            "puerto_rico": "pekeɲo"
+          }
+        },
+        {
+          "text": "parque",
+          "ipa": {
+            "latam_stressed": "pˈaɾke",
+            "latam": "paɾke",
+            "spain": "paɾke",
+            "argentina": "paɾke",
+            "puerto_rico": "palke"
+          }
+        },
+        {
+          "text": "equipo",
+          "ipa": {
+            "latam_stressed": "ekˈipo",
+            "latam": "ekipo",
+            "spain": "ekipo",
+            "argentina": "ekipo",
+            "puerto_rico": "ekipo"
+          }
+        },
+        {
+          "text": "quemar",
+          "ipa": {
+            "latam_stressed": "kemˈaɾ",
+            "latam": "kemaɾ",
+            "spain": "kemaɾ",
+            "argentina": "kemaɾ",
+            "puerto_rico": "kemaɾ"
+          }
+        },
+        {
+          "text": "quizá",
+          "ipa": {
+            "latam_stressed": "kisˈa",
+            "latam": "kisa",
+            "spain": "kiθa",
+            "argentina": "kisa",
+            "puerto_rico": "kisa"
+          }
+        }
       ],
       "sentences": [
-        "Quiero comer queso.",
-        "El equipo juega en el parque.",
-        "Quizá lleguemos a las quince.",
-        "El perro pequeño quiere correr.",
-        "No debes quemar el papel.",
-        "Queta compró quince paquetes."
+        {
+          "text": "Quiero comer queso.",
+          "ipa": {
+            "latam_stressed": "kˈjerokomˈeɾkˈeso",
+            "latam": "kjeɾokomeɾkeso",
+            "spain": "kjeɾokomeɾkeso",
+            "argentina": "kjeɾokomeɾkeso",
+            "puerto_rico": "kjeɾokomeɾkeso"
+          }
+        },
+        {
+          "text": "El equipo juega en el parque.",
+          "ipa": {
+            "latam_stressed": "elekˈipoxˈwegaenelpˈaɾke",
+            "latam": "elekipoxwegaenelpaɾke",
+            "spain": "elekipoxwegaenelpaɾke",
+            "argentina": "elekipoxwegaenelpaɾke",
+            "puerto_rico": "elekipoxwegaenelpalke"
+          }
+        },
+        {
+          "text": "Quizá lleguemos a las quince.",
+          "ipa": {
+            "latam_stressed": "kisˈajegˈemosalaskˈinse",
+            "latam": "kisajegemosalaskinse",
+            "spain": "kiθajegemosalaskinθe",
+            "argentina": "kisaʃegemosalakinse",
+            "puerto_rico": "kisajegemosalakinse"
+          }
+        },
+        {
+          "text": "El perro pequeño quiere correr.",
+          "ipa": {
+            "latam_stressed": "elpˈeropekˈenjokˈjerekorˈeɾ",
+            "latam": "elperopekeɲokjeɾekoreɾ",
+            "spain": "elperopekeɲokjeɾekoreɾ",
+            "argentina": "elperopekeɲokjeɾekoreɾ",
+            "puerto_rico": "elperopekeɲokjeɾekoreɾ"
+          }
+        },
+        {
+          "text": "No debes quemar el papel.",
+          "ipa": {
+            "latam_stressed": "nodˈebeskemˈaɾelpapˈel",
+            "latam": "nodebeskemaɾelpapel",
+            "spain": "nodebeskemaɾelpapel",
+            "argentina": "nodebekemaɾelpapel",
+            "puerto_rico": "nodebekemaɾelpapel"
+          }
+        },
+        {
+          "text": "Queta compró quince paquetes.",
+          "ipa": {
+            "latam_stressed": "kˈetakompɾˈokˈinsepakˈetes",
+            "latam": "ketakompɾokinsepaketes",
+            "spain": "ketakompɾokinθepaketes",
+            "argentina": "ketakompɾokinsepakete",
+            "puerto_rico": "ketakompɾokinsepakete"
+          }
+        }
       ]
     }
   },
   "special_vowel_combinations": {
     "ai": {
       "words": [
-        "aire",
-        "baile",
-        "paisaje",
-        "caimán",
-        "traigo",
-        "vainilla",
-        "fraile",
-        "gaita"
+        {
+          "text": "aire",
+          "ipa": {
+            "latam_stressed": "ˈaire",
+            "latam": "aiɾe",
+            "spain": "aiɾe",
+            "argentina": "aiɾe",
+            "puerto_rico": "aiɾe"
+          }
+        },
+        {
+          "text": "baile",
+          "ipa": {
+            "latam_stressed": "bˈaile",
+            "latam": "baile",
+            "spain": "baile",
+            "argentina": "baile",
+            "puerto_rico": "baile"
+          }
+        },
+        {
+          "text": "paisaje",
+          "ipa": {
+            "latam_stressed": "paisˈaxe",
+            "latam": "paisaxe",
+            "spain": "paisaxe",
+            "argentina": "paisaxe",
+            "puerto_rico": "paisaxe"
+          }
+        },
+        {
+          "text": "caimán",
+          "ipa": {
+            "latam_stressed": "kaimˈan",
+            "latam": "kaiman",
+            "spain": "kaiman",
+            "argentina": "kaiman",
+            "puerto_rico": "kaiman"
+          }
+        },
+        {
+          "text": "traigo",
+          "ipa": {
+            "latam_stressed": "tɾˈaigo",
+            "latam": "tɾaigo",
+            "spain": "tɾaigo",
+            "argentina": "tɾaigo",
+            "puerto_rico": "tɾaigo"
+          }
+        },
+        {
+          "text": "vainilla",
+          "ipa": {
+            "latam_stressed": "bainˈija",
+            "latam": "bainija",
+            "spain": "bainija",
+            "argentina": "bainiʃa",
+            "puerto_rico": "bainija"
+          }
+        },
+        {
+          "text": "fraile",
+          "ipa": {
+            "latam_stressed": "fɾˈaile",
+            "latam": "fɾaile",
+            "spain": "fɾaile",
+            "argentina": "fɾaile",
+            "puerto_rico": "fɾaile"
+          }
+        },
+        {
+          "text": "gaita",
+          "ipa": {
+            "latam_stressed": "gˈaita",
+            "latam": "gaita",
+            "spain": "gaita",
+            "argentina": "gaita",
+            "puerto_rico": "gaita"
+          }
+        }
       ],
       "sentences": [
-        "El aire está fresco.",
-        "Vamos al baile esta noche.",
-        "El paisaje es muy bonito.",
-        "Traigo vainilla para el postre.",
-        "El caimán nada lentamente.",
-        "El fraile escucha una gaita."
+        {
+          "text": "El aire está fresco.",
+          "ipa": {
+            "latam_stressed": "elˈaireestˈafɾˈesko",
+            "latam": "elaiɾeestafɾesko",
+            "spain": "elaiɾeestafɾesko",
+            "argentina": "elaiɾeetafɾeko",
+            "puerto_rico": "elaiɾeetafɾeko"
+          }
+        },
+        {
+          "text": "Vamos al baile esta noche.",
+          "ipa": {
+            "latam_stressed": "bˈamosalbˈaileˈestanˈoʃe",
+            "latam": "bamosalbaileestanoʃe",
+            "spain": "bamosalbaileestanoʃe",
+            "argentina": "bamosalbaileetanoʃe",
+            "puerto_rico": "bamosalbaileetanoʃe"
+          }
+        },
+        {
+          "text": "El paisaje es muy bonito.",
+          "ipa": {
+            "latam_stressed": "elpaisˈaxeesmujbonˈito",
+            "latam": "elpaisaxeesmujbonito",
+            "spain": "elpaisaxeesmujbonito",
+            "argentina": "elpaisaxeemujbonito",
+            "puerto_rico": "elpaisaxeemujbonito"
+          }
+        },
+        {
+          "text": "Traigo vainilla para el postre.",
+          "ipa": {
+            "latam_stressed": "tɾˈaigobainˈijapˈaraelpˈostɾe",
+            "latam": "tɾaigobainijapaɾaelpostɾe",
+            "spain": "tɾaigobainijapaɾaelpostɾe",
+            "argentina": "tɾaigobainiʃapaɾaelpotɾe",
+            "puerto_rico": "tɾaigobainijapaɾaelpotɾe"
+          }
+        },
+        {
+          "text": "El caimán nada lentamente.",
+          "ipa": {
+            "latam_stressed": "elkaimˈannˈadalentamˈente",
+            "latam": "elkaimannadalentamente",
+            "spain": "elkaimannadalentamente",
+            "argentina": "elkaimannadalentamente",
+            "puerto_rico": "elkaimannaalentamente"
+          }
+        },
+        {
+          "text": "El fraile escucha una gaita.",
+          "ipa": {
+            "latam_stressed": "elfɾˈaileeskˈuʃaˈunagˈaita",
+            "latam": "elfɾaileeskuʃaunagaita",
+            "spain": "elfɾaileeskuʃaunagaita",
+            "argentina": "elfɾaileekuʃaunagaita",
+            "puerto_rico": "elfɾaileekuʃaunagaita"
+          }
+        }
       ]
     },
     "ue": {
       "words": [
-        "fuego",
-        "puerta",
-        "huevo",
-        "nuevo",
-        "escuela",
-        "sueño",
-        "puente",
-        "luego"
+        {
+          "text": "fuego",
+          "ipa": {
+            "latam_stressed": "fˈwego",
+            "latam": "fwego",
+            "spain": "fwego",
+            "argentina": "fwego",
+            "puerto_rico": "fwego"
+          }
+        },
+        {
+          "text": "puerta",
+          "ipa": {
+            "latam_stressed": "pˈweɾta",
+            "latam": "pweɾta",
+            "spain": "pweɾta",
+            "argentina": "pweɾta",
+            "puerto_rico": "pwelta"
+          }
+        },
+        {
+          "text": "huevo",
+          "ipa": {
+            "latam_stressed": "ˈwebo",
+            "latam": "webo",
+            "spain": "webo",
+            "argentina": "webo",
+            "puerto_rico": "webo"
+          }
+        },
+        {
+          "text": "nuevo",
+          "ipa": {
+            "latam_stressed": "nˈwebo",
+            "latam": "nwebo",
+            "spain": "nwebo",
+            "argentina": "nwebo",
+            "puerto_rico": "nwebo"
+          }
+        },
+        {
+          "text": "escuela",
+          "ipa": {
+            "latam_stressed": "eskˈwela",
+            "latam": "eskwela",
+            "spain": "eskwela",
+            "argentina": "ekwela",
+            "puerto_rico": "ekwela"
+          }
+        },
+        {
+          "text": "sueño",
+          "ipa": {
+            "latam_stressed": "sˈwenjo",
+            "latam": "sweɲo",
+            "spain": "sweɲo",
+            "argentina": "sweɲo",
+            "puerto_rico": "sweɲo"
+          }
+        },
+        {
+          "text": "puente",
+          "ipa": {
+            "latam_stressed": "pˈwente",
+            "latam": "pwente",
+            "spain": "pwente",
+            "argentina": "pwente",
+            "puerto_rico": "pwente"
+          }
+        },
+        {
+          "text": "luego",
+          "ipa": {
+            "latam_stressed": "lˈwego",
+            "latam": "lwego",
+            "spain": "lwego",
+            "argentina": "lwego",
+            "puerto_rico": "lwego"
+          }
+        }
       ],
       "sentences": [
-        "El fuego está encendido.",
-        "Cierra la puerta, por favor.",
-        "El huevo está en la mesa.",
-        "La escuela tiene un puente nuevo.",
-        "Tengo sueño luego de estudiar.",
-        "Puedes volver después."
+        {
+          "text": "El fuego está encendido.",
+          "ipa": {
+            "latam_stressed": "elfˈwegoestˈaensendˈido",
+            "latam": "elfwegoestaensendido",
+            "spain": "elfwegoestaenθendido",
+            "argentina": "elfwegoetaensendido",
+            "puerto_rico": "elfwegoetaensendio"
+          }
+        },
+        {
+          "text": "Cierra la puerta, por favor.",
+          "ipa": {
+            "latam_stressed": "sˈjeralapˈweɾtapoɾfabˈoɾ",
+            "latam": "sjeralapweɾtapoɾfaboɾ",
+            "spain": "θjeralapweɾtapoɾfaboɾ",
+            "argentina": "sjeralapweɾtapoɾfaboɾ",
+            "puerto_rico": "sjeralapweltapoɾfaboɾ"
+          }
+        },
+        {
+          "text": "El huevo está en la mesa.",
+          "ipa": {
+            "latam_stressed": "elˈweboestˈaenlamˈesa",
+            "latam": "elweboestaenlamesa",
+            "spain": "elweboestaenlamesa",
+            "argentina": "elweboetaenlamesa",
+            "puerto_rico": "elweboetaenlamesa"
+          }
+        },
+        {
+          "text": "La escuela tiene un puente nuevo.",
+          "ipa": {
+            "latam_stressed": "laeskˈwelatˈjeneunpˈwentenˈwebo",
+            "latam": "laeskwelatjeneunpwentenwebo",
+            "spain": "laeskwelatjeneunpwentenwebo",
+            "argentina": "laekwelatjeneunpwentenwebo",
+            "puerto_rico": "laekwelatjeneunpwentenwebo"
+          }
+        },
+        {
+          "text": "Tengo sueño luego de estudiar.",
+          "ipa": {
+            "latam_stressed": "tˈengosˈwenjolˈwegodeestudˈjaɾ",
+            "latam": "tengosweɲolwegodeestudjaɾ",
+            "spain": "tengosweɲolwegodeestudjaɾ",
+            "argentina": "tengosweɲolwegodeetudjaɾ",
+            "puerto_rico": "tengosweɲolwegodeetujaɾ"
+          }
+        },
+        {
+          "text": "Puedes volver después.",
+          "ipa": {
+            "latam_stressed": "pˈwedesbolbˈeɾdespˈwes",
+            "latam": "pwedesbolbeɾdespwes",
+            "spain": "pwedesbolbeɾdespwes",
+            "argentina": "pwedebolbeɾdepwe",
+            "puerto_rico": "pweebolbeɾdepwe"
+          }
+        }
       ]
     },
     "eu": {
       "words": [
-        "Europa",
-        "eucalipto",
-        "deuda",
-        "neumático",
-        "reunión",
-        "neutral",
-        "seudónimo",
-        "feudal"
+        {
+          "text": "Europa",
+          "ipa": {
+            "latam_stressed": "eurˈopa",
+            "latam": "euɾopa",
+            "spain": "euɾopa",
+            "argentina": "euɾopa",
+            "puerto_rico": "euɾopa"
+          }
+        },
+        {
+          "text": "eucalipto",
+          "ipa": {
+            "latam_stressed": "eukalˈipto",
+            "latam": "eukalipto",
+            "spain": "eukalipto",
+            "argentina": "eukalipto",
+            "puerto_rico": "eukalipto"
+          }
+        },
+        {
+          "text": "deuda",
+          "ipa": {
+            "latam_stressed": "dˈeuda",
+            "latam": "deuda",
+            "spain": "deuda",
+            "argentina": "deuda",
+            "puerto_rico": "deua"
+          }
+        },
+        {
+          "text": "neumático",
+          "ipa": {
+            "latam_stressed": "neumˈatiko",
+            "latam": "neumatiko",
+            "spain": "neumatiko",
+            "argentina": "neumatiko",
+            "puerto_rico": "neumatiko"
+          }
+        },
+        {
+          "text": "reunión",
+          "ipa": {
+            "latam_stressed": "reunˈjon",
+            "latam": "reunjon",
+            "spain": "reunjon",
+            "argentina": "reunjon",
+            "puerto_rico": "reunjon"
+          }
+        },
+        {
+          "text": "neutral",
+          "ipa": {
+            "latam_stressed": "neutɾˈal",
+            "latam": "neutɾal",
+            "spain": "neutɾal",
+            "argentina": "neutɾal",
+            "puerto_rico": "neutɾal"
+          }
+        },
+        {
+          "text": "seudónimo",
+          "ipa": {
+            "latam_stressed": "seudˈonimo",
+            "latam": "seudonimo",
+            "spain": "seudonimo",
+            "argentina": "seudonimo",
+            "puerto_rico": "seuonimo"
+          }
+        },
+        {
+          "text": "feudal",
+          "ipa": {
+            "latam_stressed": "feudˈal",
+            "latam": "feudal",
+            "spain": "feudal",
+            "argentina": "feudal",
+            "puerto_rico": "feual"
+          }
+        }
       ],
       "sentences": [
-        "Europa tiene muchos idiomas.",
-        "El eucalipto crece rápido.",
-        "La deuda quedó pagada.",
-        "El neumático está nuevo.",
-        "La reunión fue neutral.",
-        "El autor usa un seudónimo."
+        {
+          "text": "Europa tiene muchos idiomas.",
+          "ipa": {
+            "latam_stressed": "eurˈopatˈjenemˈuʃosidˈjomas",
+            "latam": "euɾopatjenemuʃosidjomas",
+            "spain": "euɾopatjenemuʃosidjomas",
+            "argentina": "euɾopatjenemuʃosidjoma",
+            "puerto_rico": "euɾopatjenemuʃosijoma"
+          }
+        },
+        {
+          "text": "El eucalipto crece rápido.",
+          "ipa": {
+            "latam_stressed": "eleukalˈiptokɾˈeserˈapido",
+            "latam": "eleukaliptokɾeserapido",
+            "spain": "eleukaliptokɾeθerapido",
+            "argentina": "eleukaliptokɾeserapido",
+            "puerto_rico": "eleukaliptokɾeserapio"
+          }
+        },
+        {
+          "text": "La deuda quedó pagada.",
+          "ipa": {
+            "latam_stressed": "ladˈeudakedˈopagˈada",
+            "latam": "ladeudakedopagada",
+            "spain": "ladeudakedopagada",
+            "argentina": "ladeudakedopagada",
+            "puerto_rico": "ladeuakeopagaa"
+          }
+        },
+        {
+          "text": "El neumático está nuevo.",
+          "ipa": {
+            "latam_stressed": "elneumˈatikoestˈanˈwebo",
+            "latam": "elneumatikoestanwebo",
+            "spain": "elneumatikoestanwebo",
+            "argentina": "elneumatikoetanwebo",
+            "puerto_rico": "elneumatikoetanwebo"
+          }
+        },
+        {
+          "text": "La reunión fue neutral.",
+          "ipa": {
+            "latam_stressed": "lareunˈjonfweneutɾˈal",
+            "latam": "lareunjonfweneutɾal",
+            "spain": "lareunjonfweneutɾal",
+            "argentina": "lareunjonfweneutɾal",
+            "puerto_rico": "lareunjonfweneutɾal"
+          }
+        },
+        {
+          "text": "El autor usa un seudónimo.",
+          "ipa": {
+            "latam_stressed": "elautˈoɾˈusaunseudˈonimo",
+            "latam": "elautoɾusaunseudonimo",
+            "spain": "elautoɾusaunseudonimo",
+            "argentina": "elautoɾusaunseudonimo",
+            "puerto_rico": "elautoɾusaunseuonimo"
+          }
+        }
       ]
     },
     "au": {
       "words": [
-        "auto",
-        "aula",
-        "pausa",
-        "causa",
-        "autor",
-        "aplauso",
-        "aurora",
-        "restaurante"
+        {
+          "text": "auto",
+          "ipa": {
+            "latam_stressed": "ˈauto",
+            "latam": "auto",
+            "spain": "auto",
+            "argentina": "auto",
+            "puerto_rico": "auto"
+          }
+        },
+        {
+          "text": "aula",
+          "ipa": {
+            "latam_stressed": "ˈaula",
+            "latam": "aula",
+            "spain": "aula",
+            "argentina": "aula",
+            "puerto_rico": "aula"
+          }
+        },
+        {
+          "text": "pausa",
+          "ipa": {
+            "latam_stressed": "pˈausa",
+            "latam": "pausa",
+            "spain": "pausa",
+            "argentina": "pausa",
+            "puerto_rico": "pausa"
+          }
+        },
+        {
+          "text": "causa",
+          "ipa": {
+            "latam_stressed": "kˈausa",
+            "latam": "kausa",
+            "spain": "kausa",
+            "argentina": "kausa",
+            "puerto_rico": "kausa"
+          }
+        },
+        {
+          "text": "autor",
+          "ipa": {
+            "latam_stressed": "autˈoɾ",
+            "latam": "autoɾ",
+            "spain": "autoɾ",
+            "argentina": "autoɾ",
+            "puerto_rico": "autoɾ"
+          }
+        },
+        {
+          "text": "aplauso",
+          "ipa": {
+            "latam_stressed": "aplˈauso",
+            "latam": "aplauso",
+            "spain": "aplauso",
+            "argentina": "aplauso",
+            "puerto_rico": "aplauso"
+          }
+        },
+        {
+          "text": "aurora",
+          "ipa": {
+            "latam_stressed": "aurˈora",
+            "latam": "auɾoɾa",
+            "spain": "auɾoɾa",
+            "argentina": "auɾoɾa",
+            "puerto_rico": "auɾoɾa"
+          }
+        },
+        {
+          "text": "restaurante",
+          "ipa": {
+            "latam_stressed": "restaurˈante",
+            "latam": "restauɾante",
+            "spain": "restauɾante",
+            "argentina": "retauɾante",
+            "puerto_rico": "retauɾante"
+          }
+        }
       ],
       "sentences": [
-        "El auto está afuera.",
-        "Entramos al aula.",
-        "Hagamos una pausa.",
-        "El autor recibió un aplauso.",
-        "La aurora iluminó el cielo.",
-        "Cenamos en un restaurante."
+        {
+          "text": "El auto está afuera.",
+          "ipa": {
+            "latam_stressed": "elˈautoestˈaafˈwera",
+            "latam": "elautoestaafweɾa",
+            "spain": "elautoestaafweɾa",
+            "argentina": "elautoetaafweɾa",
+            "puerto_rico": "elautoetaafweɾa"
+          }
+        },
+        {
+          "text": "Entramos al aula.",
+          "ipa": {
+            "latam_stressed": "entɾˈamosalˈaula",
+            "latam": "entɾamosalaula",
+            "spain": "entɾamosalaula",
+            "argentina": "entɾamosalaula",
+            "puerto_rico": "entɾamosalaula"
+          }
+        },
+        {
+          "text": "Hagamos una pausa.",
+          "ipa": {
+            "latam_stressed": "agˈamosˈunapˈausa",
+            "latam": "agamosunapausa",
+            "spain": "agamosunapausa",
+            "argentina": "agamosunapausa",
+            "puerto_rico": "agamosunapausa"
+          }
+        },
+        {
+          "text": "El autor recibió un aplauso.",
+          "ipa": {
+            "latam_stressed": "elautˈoɾresibˈjounaplˈauso",
+            "latam": "elautoɾresibjounaplauso",
+            "spain": "elautoɾreθibjounaplauso",
+            "argentina": "elautoɾresibjounaplauso",
+            "puerto_rico": "elautoɾresibjounaplauso"
+          }
+        },
+        {
+          "text": "La aurora iluminó el cielo.",
+          "ipa": {
+            "latam_stressed": "laaurˈorailuminˈoelsˈjelo",
+            "latam": "laauɾoɾailuminoelsjelo",
+            "spain": "laauɾoɾailuminoelθjelo",
+            "argentina": "laauɾoɾailuminoelsjelo",
+            "puerto_rico": "laauɾoɾailuminoelsjelo"
+          }
+        },
+        {
+          "text": "Cenamos en un restaurante.",
+          "ipa": {
+            "latam_stressed": "senˈamosenunrestaurˈante",
+            "latam": "senamosenunrestauɾante",
+            "spain": "θenamosenunrestauɾante",
+            "argentina": "senamosenunretauɾante",
+            "puerto_rico": "senamosenunretauɾante"
+          }
+        }
       ]
     },
     "ei": {
       "words": [
-        "reina",
-        "peine",
-        "seis",
-        "veinte",
-        "aceite",
-        "afeitar",
-        "reino",
-        "reiniciar"
+        {
+          "text": "reina",
+          "ipa": {
+            "latam_stressed": "rˈeina",
+            "latam": "reina",
+            "spain": "reina",
+            "argentina": "reina",
+            "puerto_rico": "reina"
+          }
+        },
+        {
+          "text": "peine",
+          "ipa": {
+            "latam_stressed": "pˈeine",
+            "latam": "peine",
+            "spain": "peine",
+            "argentina": "peine",
+            "puerto_rico": "peine"
+          }
+        },
+        {
+          "text": "seis",
+          "ipa": {
+            "latam_stressed": "seis",
+            "latam": "seis",
+            "spain": "seis",
+            "argentina": "sei",
+            "puerto_rico": "sei"
+          }
+        },
+        {
+          "text": "veinte",
+          "ipa": {
+            "latam_stressed": "bˈeinte",
+            "latam": "beinte",
+            "spain": "beinte",
+            "argentina": "beinte",
+            "puerto_rico": "beinte"
+          }
+        },
+        {
+          "text": "aceite",
+          "ipa": {
+            "latam_stressed": "asˈeite",
+            "latam": "aseite",
+            "spain": "aθeite",
+            "argentina": "aseite",
+            "puerto_rico": "aseite"
+          }
+        },
+        {
+          "text": "afeitar",
+          "ipa": {
+            "latam_stressed": "afeitˈaɾ",
+            "latam": "afeitaɾ",
+            "spain": "afeitaɾ",
+            "argentina": "afeitaɾ",
+            "puerto_rico": "afeitaɾ"
+          }
+        },
+        {
+          "text": "reino",
+          "ipa": {
+            "latam_stressed": "rˈeino",
+            "latam": "reino",
+            "spain": "reino",
+            "argentina": "reino",
+            "puerto_rico": "reino"
+          }
+        },
+        {
+          "text": "reiniciar",
+          "ipa": {
+            "latam_stressed": "reinisˈjaɾ",
+            "latam": "reinisjaɾ",
+            "spain": "reiniθjaɾ",
+            "argentina": "reinisjaɾ",
+            "puerto_rico": "reinisjaɾ"
+          }
+        }
       ],
       "sentences": [
-        "La reina tiene un peine.",
-        "Tengo seis libros.",
-        "Hay aceite en la cocina.",
-        "Mi padre se va a afeitar.",
-        "El rey gobierna el reino.",
-        "Debemos reiniciar el equipo."
+        {
+          "text": "La reina tiene un peine.",
+          "ipa": {
+            "latam_stressed": "larˈeinatˈjeneunpˈeine",
+            "latam": "lareinatjeneunpeine",
+            "spain": "lareinatjeneunpeine",
+            "argentina": "lareinatjeneunpeine",
+            "puerto_rico": "lareinatjeneunpeine"
+          }
+        },
+        {
+          "text": "Tengo seis libros.",
+          "ipa": {
+            "latam_stressed": "tˈengoseislˈibɾos",
+            "latam": "tengoseislibɾos",
+            "spain": "tengoseislibɾos",
+            "argentina": "tengoseilibɾo",
+            "puerto_rico": "tengoseilibɾo"
+          }
+        },
+        {
+          "text": "Hay aceite en la cocina.",
+          "ipa": {
+            "latam_stressed": "ajasˈeiteenlakosˈina",
+            "latam": "ajaseiteenlakosina",
+            "spain": "ajaθeiteenlakoθina",
+            "argentina": "ajaseiteenlakosina",
+            "puerto_rico": "ajaseiteenlakosina"
+          }
+        },
+        {
+          "text": "Mi padre se va a afeitar.",
+          "ipa": {
+            "latam_stressed": "mipˈadɾesebaaafeitˈaɾ",
+            "latam": "mipadɾesebaaafeitaɾ",
+            "spain": "mipadɾesebaaafeitaɾ",
+            "argentina": "mipadɾesebaaafeitaɾ",
+            "puerto_rico": "mipadɾesebaaafeitaɾ"
+          }
+        },
+        {
+          "text": "El rey gobierna el reino.",
+          "ipa": {
+            "latam_stressed": "elrejgobˈjeɾnaelrˈeino",
+            "latam": "elrejgobjeɾnaelreino",
+            "spain": "elrejgobjeɾnaelreino",
+            "argentina": "elrejgobjeɾnaelreino",
+            "puerto_rico": "elrejgobjelnaelreino"
+          }
+        },
+        {
+          "text": "Debemos reiniciar el equipo.",
+          "ipa": {
+            "latam_stressed": "debˈemosreinisˈjaɾelekˈipo",
+            "latam": "debemosreinisjaɾelekipo",
+            "spain": "debemosreiniθjaɾelekipo",
+            "argentina": "debemoreinisjaɾelekipo",
+            "puerto_rico": "debemoreinisjaɾelekipo"
+          }
+        }
       ]
     },
     "ia": {
       "words": [
-        "familia",
-        "viaje",
-        "diario",
-        "piano",
-        "historia",
-        "farmacia",
-        "gracia",
-        "hacia"
+        {
+          "text": "familia",
+          "ipa": {
+            "latam_stressed": "famˈilja",
+            "latam": "familja",
+            "spain": "familja",
+            "argentina": "familja",
+            "puerto_rico": "familja"
+          }
+        },
+        {
+          "text": "viaje",
+          "ipa": {
+            "latam_stressed": "bˈjaxe",
+            "latam": "bjaxe",
+            "spain": "bjaxe",
+            "argentina": "bjaxe",
+            "puerto_rico": "bjaxe"
+          }
+        },
+        {
+          "text": "diario",
+          "ipa": {
+            "latam_stressed": "dˈjarjo",
+            "latam": "djaɾjo",
+            "spain": "djaɾjo",
+            "argentina": "djaɾjo",
+            "puerto_rico": "djaɾjo"
+          }
+        },
+        {
+          "text": "piano",
+          "ipa": {
+            "latam_stressed": "pˈjano",
+            "latam": "pjano",
+            "spain": "pjano",
+            "argentina": "pjano",
+            "puerto_rico": "pjano"
+          }
+        },
+        {
+          "text": "historia",
+          "ipa": {
+            "latam_stressed": "jstˈorja",
+            "latam": "jstoɾja",
+            "spain": "jstoɾja",
+            "argentina": "jtoɾja",
+            "puerto_rico": "jtoɾja"
+          }
+        },
+        {
+          "text": "farmacia",
+          "ipa": {
+            "latam_stressed": "faɾmˈasja",
+            "latam": "faɾmasja",
+            "spain": "faɾmaθja",
+            "argentina": "faɾmasja",
+            "puerto_rico": "falmasja"
+          }
+        },
+        {
+          "text": "gracia",
+          "ipa": {
+            "latam_stressed": "gɾˈasja",
+            "latam": "gɾasja",
+            "spain": "gɾaθja",
+            "argentina": "gɾasja",
+            "puerto_rico": "gɾasja"
+          }
+        },
+        {
+          "text": "hacia",
+          "ipa": {
+            "latam_stressed": "ˈasja",
+            "latam": "asja",
+            "spain": "aθja",
+            "argentina": "asja",
+            "puerto_rico": "asja"
+          }
+        }
       ],
       "sentences": [
-        "Mi familia sale de viaje.",
-        "Escribo en mi diario.",
-        "Lucía toca el piano.",
-        "La historia termina bien.",
-        "Camino hacia la farmacia.",
-        "María dio las gracias."
+        {
+          "text": "Mi familia sale de viaje.",
+          "ipa": {
+            "latam_stressed": "mifamˈiljasˈaledebˈjaxe",
+            "latam": "mifamiljasaledebjaxe",
+            "spain": "mifamiljasaledebjaxe",
+            "argentina": "mifamiljasaledebjaxe",
+            "puerto_rico": "mifamiljasaledebjaxe"
+          }
+        },
+        {
+          "text": "Escribo en mi diario.",
+          "ipa": {
+            "latam_stressed": "eskɾˈiboenmidˈjarjo",
+            "latam": "eskɾiboenmidjaɾjo",
+            "spain": "eskɾiboenmidjaɾjo",
+            "argentina": "ekɾiboenmidjaɾjo",
+            "puerto_rico": "ekɾiboenmidjaɾjo"
+          }
+        },
+        {
+          "text": "Lucía toca el piano.",
+          "ipa": {
+            "latam_stressed": "lusˈiatˈokaelpˈjano",
+            "latam": "lusjatokaelpjano",
+            "spain": "luθjatokaelpjano",
+            "argentina": "lusjatokaelpjano",
+            "puerto_rico": "lusjatokaelpjano"
+          }
+        },
+        {
+          "text": "La historia termina bien.",
+          "ipa": {
+            "latam_stressed": "lajstˈorjateɾmˈinabjen",
+            "latam": "lajstoɾjateɾminabjen",
+            "spain": "lajstoɾjateɾminabjen",
+            "argentina": "lajtoɾjateɾminabjen",
+            "puerto_rico": "lajtoɾjatelminabjen"
+          }
+        },
+        {
+          "text": "Camino hacia la farmacia.",
+          "ipa": {
+            "latam_stressed": "kamˈinoˈasjalafaɾmˈasja",
+            "latam": "kaminoasjalafaɾmasja",
+            "spain": "kaminoaθjalafaɾmaθja",
+            "argentina": "kaminoasjalafaɾmasja",
+            "puerto_rico": "kaminoasjalafalmasja"
+          }
+        },
+        {
+          "text": "María dio las gracias.",
+          "ipa": {
+            "latam_stressed": "marˈiadjolasgɾˈasjas",
+            "latam": "maɾjadjolasgɾasjas",
+            "spain": "maɾjadjolasgɾaθjas",
+            "argentina": "maɾjadjolagɾasja",
+            "puerto_rico": "maɾjadjolagɾasja"
+          }
+        }
       ]
     },
     "io": {
       "words": [
-        "radio",
-        "patio",
-        "limpio",
-        "novio",
-        "estudio",
-        "edificio",
-        "silencio",
-        "precio"
+        {
+          "text": "radio",
+          "ipa": {
+            "latam_stressed": "rˈadjo",
+            "latam": "radjo",
+            "spain": "radjo",
+            "argentina": "radjo",
+            "puerto_rico": "rajo"
+          }
+        },
+        {
+          "text": "patio",
+          "ipa": {
+            "latam_stressed": "pˈatjo",
+            "latam": "patjo",
+            "spain": "patjo",
+            "argentina": "patjo",
+            "puerto_rico": "patjo"
+          }
+        },
+        {
+          "text": "limpio",
+          "ipa": {
+            "latam_stressed": "lˈimpjo",
+            "latam": "limpjo",
+            "spain": "limpjo",
+            "argentina": "limpjo",
+            "puerto_rico": "limpjo"
+          }
+        },
+        {
+          "text": "novio",
+          "ipa": {
+            "latam_stressed": "nˈobjo",
+            "latam": "nobjo",
+            "spain": "nobjo",
+            "argentina": "nobjo",
+            "puerto_rico": "nobjo"
+          }
+        },
+        {
+          "text": "estudio",
+          "ipa": {
+            "latam_stressed": "estˈudjo",
+            "latam": "estudjo",
+            "spain": "estudjo",
+            "argentina": "etudjo",
+            "puerto_rico": "etujo"
+          }
+        },
+        {
+          "text": "edificio",
+          "ipa": {
+            "latam_stressed": "edifˈisjo",
+            "latam": "edifisjo",
+            "spain": "edifiθjo",
+            "argentina": "edifisjo",
+            "puerto_rico": "eifisjo"
+          }
+        },
+        {
+          "text": "silencio",
+          "ipa": {
+            "latam_stressed": "silˈensjo",
+            "latam": "silensjo",
+            "spain": "silenθjo",
+            "argentina": "silensjo",
+            "puerto_rico": "silensjo"
+          }
+        },
+        {
+          "text": "precio",
+          "ipa": {
+            "latam_stressed": "pɾˈesjo",
+            "latam": "pɾesjo",
+            "spain": "pɾeθjo",
+            "argentina": "pɾesjo",
+            "puerto_rico": "pɾesjo"
+          }
+        }
       ],
       "sentences": [
-        "La radio está en el patio.",
-        "El piso está limpio.",
-        "Mi novio estudia medicina.",
-        "El edificio está en silencio.",
-        "Conozco el precio del libro.",
-        "Estudio español todos los días."
+        {
+          "text": "La radio está en el patio.",
+          "ipa": {
+            "latam_stressed": "larˈadjoestˈaenelpˈatjo",
+            "latam": "laradjoestaenelpatjo",
+            "spain": "laradjoestaenelpatjo",
+            "argentina": "laradjoetaenelpatjo",
+            "puerto_rico": "larajoetaenelpatjo"
+          }
+        },
+        {
+          "text": "El piso está limpio.",
+          "ipa": {
+            "latam_stressed": "elpˈisoestˈalˈimpjo",
+            "latam": "elpisoestalimpjo",
+            "spain": "elpisoestalimpjo",
+            "argentina": "elpisoetalimpjo",
+            "puerto_rico": "elpisoetalimpjo"
+          }
+        },
+        {
+          "text": "Mi novio estudia medicina.",
+          "ipa": {
+            "latam_stressed": "minˈobjoestˈudjamedisˈina",
+            "latam": "minobjoestudjamedisina",
+            "spain": "minobjoestudjamediθina",
+            "argentina": "minobjoetudjamedisina",
+            "puerto_rico": "minobjoetujameisina"
+          }
+        },
+        {
+          "text": "El edificio está en silencio.",
+          "ipa": {
+            "latam_stressed": "eledifˈisjoestˈaensilˈensjo",
+            "latam": "eledifisjoestaensilensjo",
+            "spain": "eledifiθjoestaensilenθjo",
+            "argentina": "eledifisjoetaensilensjo",
+            "puerto_rico": "eleifisjoetaensilensjo"
+          }
+        },
+        {
+          "text": "Conozco el precio del libro.",
+          "ipa": {
+            "latam_stressed": "konˈoskoelpɾˈesjodellˈibɾo",
+            "latam": "konoskoelpɾesjodellibɾo",
+            "spain": "konoθkoelpɾeθjodellibɾo",
+            "argentina": "konokoelpɾesjodellibɾo",
+            "puerto_rico": "konokoelpɾesjodellibɾo"
+          }
+        },
+        {
+          "text": "Estudio español todos los días.",
+          "ipa": {
+            "latam_stressed": "estˈudjoespanjˈoltˈodoslosdˈias",
+            "latam": "estudjoespaɲoltodoslosdjas",
+            "spain": "estudjoespaɲoltodoslosdjas",
+            "argentina": "etudjoepaɲoltodolodja",
+            "puerto_rico": "etujoepaɲoltoolodja"
+          }
+        }
       ]
     },
     "oi": {
       "words": [
-        "oigo",
-        "boina",
-        "heroico",
-        "coincidir",
-        "androide",
-        "estoico",
-        "boicot",
-        "coincidencia"
+        {
+          "text": "oigo",
+          "ipa": {
+            "latam_stressed": "ˈoigo",
+            "latam": "oigo",
+            "spain": "oigo",
+            "argentina": "oigo",
+            "puerto_rico": "oigo"
+          }
+        },
+        {
+          "text": "boina",
+          "ipa": {
+            "latam_stressed": "bˈoina",
+            "latam": "boina",
+            "spain": "boina",
+            "argentina": "boina",
+            "puerto_rico": "boina"
+          }
+        },
+        {
+          "text": "heroico",
+          "ipa": {
+            "latam_stressed": "erˈoiko",
+            "latam": "eɾoiko",
+            "spain": "eɾoiko",
+            "argentina": "eɾoiko",
+            "puerto_rico": "eɾoiko"
+          }
+        },
+        {
+          "text": "coincidir",
+          "ipa": {
+            "latam_stressed": "koinsidˈiɾ",
+            "latam": "koinsidiɾ",
+            "spain": "koinθidiɾ",
+            "argentina": "koinsidiɾ",
+            "puerto_rico": "koinsiiɾ"
+          }
+        },
+        {
+          "text": "androide",
+          "ipa": {
+            "latam_stressed": "andɾˈoide",
+            "latam": "andɾoide",
+            "spain": "andɾoide",
+            "argentina": "andɾoide",
+            "puerto_rico": "andɾoie"
+          }
+        },
+        {
+          "text": "estoico",
+          "ipa": {
+            "latam_stressed": "estˈoiko",
+            "latam": "estoiko",
+            "spain": "estoiko",
+            "argentina": "etoiko",
+            "puerto_rico": "etoiko"
+          }
+        },
+        {
+          "text": "boicot",
+          "ipa": {
+            "latam_stressed": "boikˈot",
+            "latam": "boikot",
+            "spain": "boikot",
+            "argentina": "boikot",
+            "puerto_rico": "boikot"
+          }
+        },
+        {
+          "text": "coincidencia",
+          "ipa": {
+            "latam_stressed": "koinsidˈensja",
+            "latam": "koinsidensja",
+            "spain": "koinθidenθja",
+            "argentina": "koinsidensja",
+            "puerto_rico": "koinsiensja"
+          }
+        }
       ],
       "sentences": [
-        "Oigo música desde aquí.",
-        "La boina es negra.",
-        "Su esfuerzo fue heroico.",
-        "No quiero coincidir con ese horario.",
-        "El androide camina despacio.",
-        "La coincidencia fue sorprendente."
+        {
+          "text": "Oigo música desde aquí.",
+          "ipa": {
+            "latam_stressed": "ˈoigomˈusikadˈesdeakˈi",
+            "latam": "oigomusikadezdeaki",
+            "spain": "oigomusikadezdeaki",
+            "argentina": "oigomusikadezdeaki",
+            "puerto_rico": "oigomusikadezdeaki"
+          }
+        },
+        {
+          "text": "La boina es negra.",
+          "ipa": {
+            "latam_stressed": "labˈoinaesnˈegɾa",
+            "latam": "laboinaesnegɾa",
+            "spain": "laboinaesnegɾa",
+            "argentina": "laboinaenegɾa",
+            "puerto_rico": "laboinaenegɾa"
+          }
+        },
+        {
+          "text": "Su esfuerzo fue heroico.",
+          "ipa": {
+            "latam_stressed": "suesfˈweɾsofweerˈoiko",
+            "latam": "suesfweɾsofweeɾoiko",
+            "spain": "suesfweɾθofweeɾoiko",
+            "argentina": "suefweɾsofweeɾoiko",
+            "puerto_rico": "suefwelsofweeɾoiko"
+          }
+        },
+        {
+          "text": "No quiero coincidir con ese horario.",
+          "ipa": {
+            "latam_stressed": "nokˈjerokoinsidˈiɾkonˈeseorˈarjo",
+            "latam": "nokjeɾokoinsidiɾkoneseoɾaɾjo",
+            "spain": "nokjeɾokoinθidiɾkoneseoɾaɾjo",
+            "argentina": "nokjeɾokoinsidiɾkoneseoɾaɾjo",
+            "puerto_rico": "nokjeɾokoinsiiɾkoneseoɾaɾjo"
+          }
+        },
+        {
+          "text": "El androide camina despacio.",
+          "ipa": {
+            "latam_stressed": "elandɾˈoidekamˈinadespˈasjo",
+            "latam": "elandɾoidekaminadespasjo",
+            "spain": "elandɾoidekaminadespaθjo",
+            "argentina": "elandɾoidekaminadepasjo",
+            "puerto_rico": "elandɾoiekaminadepasjo"
+          }
+        },
+        {
+          "text": "La coincidencia fue sorprendente.",
+          "ipa": {
+            "latam_stressed": "lakoinsidˈensjafwesoɾpɾendˈente",
+            "latam": "lakoinsidensjafwesoɾpɾendente",
+            "spain": "lakoinθidenθjafwesoɾpɾendente",
+            "argentina": "lakoinsidensjafwesoɾpɾendente",
+            "puerto_rico": "lakoinsiensjafwesolpɾendente"
+          }
+        }
       ]
     },
     "ui": {
       "words": [
-        "ruido",
-        "cuidar",
-        "ciudad",
-        "juicio",
-        "circuito",
-        "huir",
-        "construir",
-        "destruir"
+        {
+          "text": "ruido",
+          "ipa": {
+            "latam_stressed": "rˈwido",
+            "latam": "rwido",
+            "spain": "rwido",
+            "argentina": "rwido",
+            "puerto_rico": "rwio"
+          }
+        },
+        {
+          "text": "cuidar",
+          "ipa": {
+            "latam_stressed": "kwidˈaɾ",
+            "latam": "kwidaɾ",
+            "spain": "kwidaɾ",
+            "argentina": "kwidaɾ",
+            "puerto_rico": "kwiaɾ"
+          }
+        },
+        {
+          "text": "ciudad",
+          "ipa": {
+            "latam_stressed": "sjudˈad",
+            "latam": "sjudad",
+            "spain": "θjudad",
+            "argentina": "sjudad",
+            "puerto_rico": "sjua"
+          }
+        },
+        {
+          "text": "juicio",
+          "ipa": {
+            "latam_stressed": "xˈwisjo",
+            "latam": "xwisjo",
+            "spain": "xwiθjo",
+            "argentina": "xwisjo",
+            "puerto_rico": "xwisjo"
+          }
+        },
+        {
+          "text": "circuito",
+          "ipa": {
+            "latam_stressed": "siɾkˈwito",
+            "latam": "siɾkwito",
+            "spain": "θiɾkwito",
+            "argentina": "siɾkwito",
+            "puerto_rico": "silkwito"
+          }
+        },
+        {
+          "text": "huir",
+          "ipa": {
+            "latam_stressed": "uˈiɾ",
+            "latam": "wiɾ",
+            "spain": "wiɾ",
+            "argentina": "wiɾ",
+            "puerto_rico": "wiɾ"
+          }
+        },
+        {
+          "text": "construir",
+          "ipa": {
+            "latam_stressed": "konstɾuˈiɾ",
+            "latam": "konstɾwiɾ",
+            "spain": "konstɾwiɾ",
+            "argentina": "kontɾwiɾ",
+            "puerto_rico": "kontɾwiɾ"
+          }
+        },
+        {
+          "text": "destruir",
+          "ipa": {
+            "latam_stressed": "destɾuˈiɾ",
+            "latam": "destɾwiɾ",
+            "spain": "destɾwiɾ",
+            "argentina": "detɾwiɾ",
+            "puerto_rico": "detɾwiɾ"
+          }
+        }
       ],
       "sentences": [
-        "Escucho un ruido fuerte.",
-        "Debemos cuidar la ciudad.",
-        "El juicio terminó ayer.",
-        "El circuito está cerrado.",
-        "El conejo intenta huir.",
-        "Van a construir una escuela."
+        {
+          "text": "Escucho un ruido fuerte.",
+          "ipa": {
+            "latam_stressed": "eskˈuʃounrˈwidofˈweɾte",
+            "latam": "eskuʃounrwidofweɾte",
+            "spain": "eskuʃounrwidofweɾte",
+            "argentina": "ekuʃounrwidofweɾte",
+            "puerto_rico": "ekuʃounrwiofwelte"
+          }
+        },
+        {
+          "text": "Debemos cuidar la ciudad.",
+          "ipa": {
+            "latam_stressed": "debˈemoskwidˈaɾlasjudˈad",
+            "latam": "debemoskwidaɾlasjudad",
+            "spain": "debemoskwidaɾlaθjudad",
+            "argentina": "debemokwidaɾlasjudad",
+            "puerto_rico": "debemokwiaɾlasjua"
+          }
+        },
+        {
+          "text": "El juicio terminó ayer.",
+          "ipa": {
+            "latam_stressed": "elxˈwisjoteɾminˈoaˈjeɾ",
+            "latam": "elxwisjoteɾminoajeɾ",
+            "spain": "elxwiθjoteɾminoajeɾ",
+            "argentina": "elxwisjoteɾminoaʃeɾ",
+            "puerto_rico": "elxwisjotelminoajeɾ"
+          }
+        },
+        {
+          "text": "El circuito está cerrado.",
+          "ipa": {
+            "latam_stressed": "elsiɾkˈwitoestˈaserˈado",
+            "latam": "elsiɾkwitoestaserado",
+            "spain": "elθiɾkwitoestaθerado",
+            "argentina": "elsiɾkwitoetaserado",
+            "puerto_rico": "elsilkwitoetaserao"
+          }
+        },
+        {
+          "text": "El conejo intenta huir.",
+          "ipa": {
+            "latam_stressed": "elkonˈexointˈentauˈiɾ",
+            "latam": "elkonexointentawiɾ",
+            "spain": "elkonexointentawiɾ",
+            "argentina": "elkonexointentawiɾ",
+            "puerto_rico": "elkonexointentawiɾ"
+          }
+        },
+        {
+          "text": "Van a construir una escuela.",
+          "ipa": {
+            "latam_stressed": "banakonstɾuˈiɾˈunaeskˈwela",
+            "latam": "banakonstɾwiɾunaeskwela",
+            "spain": "banakonstɾwiɾunaeskwela",
+            "argentina": "banakontɾwiɾunaekwela",
+            "puerto_rico": "banakontɾwiɾunaekwela"
+          }
+        }
       ]
     },
     "ie": {
       "words": [
-        "tierra",
-        "cielo",
-        "tiempo",
-        "piedra",
-        "fiesta",
-        "nieve",
-        "siempre",
-        "siete"
+        {
+          "text": "tierra",
+          "ipa": {
+            "latam_stressed": "tˈjera",
+            "latam": "tjera",
+            "spain": "tjera",
+            "argentina": "tjera",
+            "puerto_rico": "tjera"
+          }
+        },
+        {
+          "text": "cielo",
+          "ipa": {
+            "latam_stressed": "sˈjelo",
+            "latam": "sjelo",
+            "spain": "θjelo",
+            "argentina": "sjelo",
+            "puerto_rico": "sjelo"
+          }
+        },
+        {
+          "text": "tiempo",
+          "ipa": {
+            "latam_stressed": "tˈjempo",
+            "latam": "tjempo",
+            "spain": "tjempo",
+            "argentina": "tjempo",
+            "puerto_rico": "tjempo"
+          }
+        },
+        {
+          "text": "piedra",
+          "ipa": {
+            "latam_stressed": "pˈjedɾa",
+            "latam": "pjedɾa",
+            "spain": "pjedɾa",
+            "argentina": "pjedɾa",
+            "puerto_rico": "pjedɾa"
+          }
+        },
+        {
+          "text": "fiesta",
+          "ipa": {
+            "latam_stressed": "fˈjesta",
+            "latam": "fjesta",
+            "spain": "fjesta",
+            "argentina": "fjeta",
+            "puerto_rico": "fjeta"
+          }
+        },
+        {
+          "text": "nieve",
+          "ipa": {
+            "latam_stressed": "nˈjebe",
+            "latam": "njebe",
+            "spain": "njebe",
+            "argentina": "njebe",
+            "puerto_rico": "njebe"
+          }
+        },
+        {
+          "text": "siempre",
+          "ipa": {
+            "latam_stressed": "sˈjempɾe",
+            "latam": "sjempɾe",
+            "spain": "sjempɾe",
+            "argentina": "sjempɾe",
+            "puerto_rico": "sjempɾe"
+          }
+        },
+        {
+          "text": "siete",
+          "ipa": {
+            "latam_stressed": "sˈjete",
+            "latam": "sjete",
+            "spain": "sjete",
+            "argentina": "sjete",
+            "puerto_rico": "sjete"
+          }
+        }
       ],
       "sentences": [
-        "La tierra está húmeda.",
-        "El cielo está azul.",
-        "No tengo mucho tiempo.",
-        "La piedra cayó al suelo.",
-        "Siempre celebramos esta fiesta.",
-        "Siete niños juegan en la nieve."
+        {
+          "text": "La tierra está húmeda.",
+          "ipa": {
+            "latam_stressed": "latˈjeraestˈaˈumeda",
+            "latam": "latjeraestaumeda",
+            "spain": "latjeraestaumeda",
+            "argentina": "latjeraetaumeda",
+            "puerto_rico": "latjeraetaumea"
+          }
+        },
+        {
+          "text": "El cielo está azul.",
+          "ipa": {
+            "latam_stressed": "elsˈjeloestˈaasˈul",
+            "latam": "elsjeloestaasul",
+            "spain": "elθjeloestaaθul",
+            "argentina": "elsjeloetaasul",
+            "puerto_rico": "elsjeloetaasul"
+          }
+        },
+        {
+          "text": "No tengo mucho tiempo.",
+          "ipa": {
+            "latam_stressed": "notˈengomˈuʃotˈjempo",
+            "latam": "notengomuʃotjempo",
+            "spain": "notengomuʃotjempo",
+            "argentina": "notengomuʃotjempo",
+            "puerto_rico": "notengomuʃotjempo"
+          }
+        },
+        {
+          "text": "La piedra cayó al suelo.",
+          "ipa": {
+            "latam_stressed": "lapˈjedɾakaˈjoalsˈwelo",
+            "latam": "lapjedɾakajoalswelo",
+            "spain": "lapjedɾakajoalswelo",
+            "argentina": "lapjedɾakaʃoalswelo",
+            "puerto_rico": "lapjedɾakajoalswelo"
+          }
+        },
+        {
+          "text": "Siempre celebramos esta fiesta.",
+          "ipa": {
+            "latam_stressed": "sˈjempɾeselebɾˈamosˈestafˈjesta",
+            "latam": "sjempɾeselebɾamosestafjesta",
+            "spain": "sjempɾeθelebɾamosestafjesta",
+            "argentina": "sjempɾeselebɾamosetafjeta",
+            "puerto_rico": "sjempɾeselebɾamosetafjeta"
+          }
+        },
+        {
+          "text": "Siete niños juegan en la nieve.",
+          "ipa": {
+            "latam_stressed": "sˈjetenˈinjosxˈweganenlanˈjebe",
+            "latam": "sjeteniɲosxweganenlanjebe",
+            "spain": "sjeteniɲosxweganenlanjebe",
+            "argentina": "sjeteniɲoxweganenlanjebe",
+            "puerto_rico": "sjeteniɲoxweganenlanjebe"
+          }
+        }
       ]
     }
   },
   "accent_marks": {
     "accent_marks": {
       "regional_practice": [
-        "Lee en voz alta y marca la sílaba tónica: café, canción, árbol y música.",
-        "Compara la pronunciación de papa y papá, publico y publicó, termino y terminó.",
-        "Pronuncia con claridad las palabras: lápiz, teléfono, difícil y también.",
-        "Lee la oración: María llevó el camión hasta la estación.",
-        "Identifica dónde cae el énfasis en: médico, pared, azúcar y compás.",
-        "Repite dos veces: El pájaro cantó una canción junto al árbol."
+        {
+          "text": "Lee en voz alta y marca la sílaba tónica: café, canción, árbol y música.",
+          "ipa": {
+            "latam_stressed": "lˈeeenbosˈaltaimˈaɾkalasˈilabatˈonikakafˈekansˈjonˈaɾbolimˈusika",
+            "latam": "leeenbosaltaimaɾkalasilabatonikakafekansjonaɾbolimusika",
+            "spain": "leeenboθaltaimaɾkalasilabatonikakafekanθjonaɾbolimusika",
+            "argentina": "leeenbosaltaimaɾkalasilabatonikakafekansjonaɾbolimusika",
+            "puerto_rico": "leeenbosaltaimalkalasilabatonikakafekansjonalbolimusika"
+          }
+        },
+        {
+          "text": "Compara la pronunciación de papa y papá, publico y publicó, termino y terminó.",
+          "ipa": {
+            "latam_stressed": "kompˈaralapɾonunsjasˈjondepˈapaipapˈapublˈikoipublikˈoteɾmˈinoiteɾminˈo",
+            "latam": "kompaɾalapɾonunsjasjondepapaipapapublikoipublikoteɾminoiteɾmino",
+            "spain": "kompaɾalapɾonunθjaθjondepapaipapapublikoipublikoteɾminoiteɾmino",
+            "argentina": "kompaɾalapɾonunsjasjondepapaipapapublikoipublikoteɾminoiteɾmino",
+            "puerto_rico": "kompaɾalapɾonunsjasjondepapaipapapublikoipublikotelminoitelmino"
+          }
+        },
+        {
+          "text": "Pronuncia con claridad las palabras: lápiz, teléfono, difícil y también.",
+          "ipa": {
+            "latam_stressed": "pɾonˈunsjakonklaridˈadlaspalˈabɾaslˈapistelˈefonodifˈisilitambˈjen",
+            "latam": "pɾonunsjakonklaɾidadlaspalabɾaslapistelefonodifisilitambjen",
+            "spain": "pɾonunθjakonklaɾidadlaspalabɾaslapiθtelefonodifiθilitambjen",
+            "argentina": "pɾonunsjakonklaɾidadlapalabɾalapitelefonodifisilitambjen",
+            "puerto_rico": "pɾonunsjakonklaɾialapalabɾalapitelefonodifisilitambjen"
+          }
+        },
+        {
+          "text": "Lee la oración: María llevó el camión hasta la estación.",
+          "ipa": {
+            "latam_stressed": "lˈeelaorasˈjonmarˈiajebˈoelkamˈjonˈastalaestasˈjon",
+            "latam": "leelaoɾasjonmaɾjajeboelkamjonastalaestasjon",
+            "spain": "leelaoɾaθjonmaɾjajeboelkamjonastalaestaθjon",
+            "argentina": "leelaoɾasjonmaɾjaʃeboelkamjonatalaetasjon",
+            "puerto_rico": "leelaoɾasjonmaɾjajeboelkamjonatalaetasjon"
+          }
+        },
+        {
+          "text": "Identifica dónde cae el énfasis en: médico, pared, azúcar y compás.",
+          "ipa": {
+            "latam_stressed": "identifˈikadˈondekˈaeelˈenfasisenmˈedikoparˈedasˈukaɾikompˈas",
+            "latam": "identifikadondekaeelenfasisenmedikopaɾedasukaɾikompas",
+            "spain": "identifikadondekaeelenfasisenmedikopaɾedaθukaɾikompas",
+            "argentina": "identifikadondekaeelenfasisenmedikopaɾedasukaɾikompa",
+            "puerto_rico": "ientifikadondekaeelenfasisenmeikopaɾeasukaɾikompa"
+          }
+        },
+        {
+          "text": "Repite dos veces: El pájaro cantó una canción junto al árbol.",
+          "ipa": {
+            "latam_stressed": "repˈitedosbˈeseselpˈaxarokantˈoˈunakansˈjonxˈuntoalˈaɾbol",
+            "latam": "repitedosbeseselpaxaɾokantounakansjonxuntoalaɾbol",
+            "spain": "repitedosbeθeselpaxaɾokantounakanθjonxuntoalaɾbol",
+            "argentina": "repitedobeseselpaxaɾokantounakansjonxuntoalaɾbol",
+            "puerto_rico": "repitedobeseselpaxaɾokantounakansjonxuntoalalbol"
+          }
+        }
       ]
     }
   },
   "regional_differences": {
     "mexico": {
       "easy": [
-        "México",
-        "tortilla",
-        "chile",
-        "calle",
-        "gente",
-        "zapato"
+        {
+          "text": "México",
+          "ipa": {
+            "latam_stressed": "mˈesiko",
+            "latam": "mexiko",
+            "spain": "mexiko",
+            "argentina": "mexiko",
+            "puerto_rico": "mexiko"
+          }
+        },
+        {
+          "text": "tortilla",
+          "ipa": {
+            "latam_stressed": "toɾtˈija",
+            "latam": "toɾtija",
+            "spain": "toɾtija",
+            "argentina": "toɾtiʃa",
+            "puerto_rico": "toltija"
+          }
+        },
+        {
+          "text": "chile",
+          "ipa": {
+            "latam_stressed": "ʃˈile",
+            "latam": "ʃile",
+            "spain": "ʃile",
+            "argentina": "ʃile",
+            "puerto_rico": "ʃile"
+          }
+        },
+        {
+          "text": "calle",
+          "ipa": {
+            "latam_stressed": "kˈaje",
+            "latam": "kaje",
+            "spain": "kaje",
+            "argentina": "kaʃe",
+            "puerto_rico": "kaje"
+          }
+        },
+        {
+          "text": "gente",
+          "ipa": {
+            "latam_stressed": "xˈente",
+            "latam": "xente",
+            "spain": "xente",
+            "argentina": "xente",
+            "puerto_rico": "xente"
+          }
+        },
+        {
+          "text": "zapato",
+          "ipa": {
+            "latam_stressed": "sapˈato",
+            "latam": "sapato",
+            "spain": "θapato",
+            "argentina": "sapato",
+            "puerto_rico": "sapato"
+          }
+        }
       ],
       "medium": [
-        "La tortilla está caliente.",
-        "La gente camina por la calle.",
-        "Quiero chile con mi comida.",
-        "Ese zapato es nuevo.",
-        "México tiene muchos acentos.",
-        "El niño compra una quesadilla."
+        {
+          "text": "La tortilla está caliente.",
+          "ipa": {
+            "latam_stressed": "latoɾtˈijaestˈakalˈjente",
+            "latam": "latoɾtijaestakaljente",
+            "spain": "latoɾtijaestakaljente",
+            "argentina": "latoɾtiʃaetakaljente",
+            "puerto_rico": "latoltijaetakaljente"
+          }
+        },
+        {
+          "text": "La gente camina por la calle.",
+          "ipa": {
+            "latam_stressed": "laxˈentekamˈinapoɾlakˈaje",
+            "latam": "laxentekaminapoɾlakaje",
+            "spain": "laxentekaminapoɾlakaje",
+            "argentina": "laxentekaminapoɾlakaʃe",
+            "puerto_rico": "laxentekaminapoɾlakaje"
+          }
+        },
+        {
+          "text": "Quiero chile con mi comida.",
+          "ipa": {
+            "latam_stressed": "kˈjeroʃˈilekonmikomˈida",
+            "latam": "kjeɾoʃilekonmikomida",
+            "spain": "kjeɾoʃilekonmikomida",
+            "argentina": "kjeɾoʃilekonmikomida",
+            "puerto_rico": "kjeɾoʃilekonmikomia"
+          }
+        },
+        {
+          "text": "Ese zapato es nuevo.",
+          "ipa": {
+            "latam_stressed": "ˈesesapˈatoesnˈwebo",
+            "latam": "esesapatoesnwebo",
+            "spain": "eseθapatoesnwebo",
+            "argentina": "esesapatoenwebo",
+            "puerto_rico": "esesapatoenwebo"
+          }
+        },
+        {
+          "text": "México tiene muchos acentos.",
+          "ipa": {
+            "latam_stressed": "mˈesikotˈjenemˈuʃosasˈentos",
+            "latam": "mexikotjenemuʃosasentos",
+            "spain": "mexikotjenemuʃosaθentos",
+            "argentina": "mexikotjenemuʃosasento",
+            "puerto_rico": "mexikotjenemuʃosasento"
+          }
+        },
+        {
+          "text": "El niño compra una quesadilla.",
+          "ipa": {
+            "latam_stressed": "elnˈinjokˈompɾaˈunakesadˈija",
+            "latam": "elniɲokompɾaunakesadija",
+            "spain": "elniɲokompɾaunakesadija",
+            "argentina": "elniɲokompɾaunakesadiʃa",
+            "puerto_rico": "elniɲokompɾaunakesaija"
+          }
+        }
       ],
       "hard": [
-        "En distintas regiones de México, algunas palabras cambian de ritmo y entonación.",
-        "La gente camina por la calle mientras compra tortillas y fruta fresca.",
-        "El sonido de la s suele mantenerse claro en muchas variedades del español mexicano.",
-        "Aunque el vocabulario cambia por región, los hablantes se entienden sin dificultad.",
-        "La entonación puede variar entre el norte, el centro y el sur del país.",
-        "Practica esta frase con ritmo natural: ¿Quieres una quesadilla con chile?"
+        {
+          "text": "En distintas regiones de México, algunas palabras cambian de ritmo y entonación.",
+          "ipa": {
+            "latam_stressed": "endistˈintasrexˈjonesdemˈesikoalgˈunaspalˈabɾaskˈambjanderˈitmoientonasˈjon",
+            "latam": "endistintasrexjonesdemexikoalgunaspalabɾaskambjanderitmoientonasjon",
+            "spain": "endistintasrexjonesdemexikoalgunaspalabɾaskambjanderitmoientonaθjon",
+            "argentina": "enditintarexjonedemexikoalgunapalabɾakambjanderitmoientonasjon",
+            "puerto_rico": "enditintarexjonedemexikoalgunapalabɾakambjanderitmoientonasjon"
+          }
+        },
+        {
+          "text": "La gente camina por la calle mientras compra tortillas y fruta fresca.",
+          "ipa": {
+            "latam_stressed": "laxˈentekamˈinapoɾlakˈajemˈjentɾaskˈompɾatoɾtˈijasifɾˈutafɾˈeska",
+            "latam": "laxentekaminapoɾlakajemjentɾaskompɾatoɾtijasifɾutafɾeska",
+            "spain": "laxentekaminapoɾlakajemjentɾaskompɾatoɾtijasifɾutafɾeska",
+            "argentina": "laxentekaminapoɾlakaʃemjentɾakompɾatoɾtiʃasifɾutafɾeka",
+            "puerto_rico": "laxentekaminapoɾlakajemjentɾakompɾatoltijasifɾutafɾeka"
+          }
+        },
+        {
+          "text": "El sonido de la s suele mantenerse claro en muchas variedades del español mexicano.",
+          "ipa": {
+            "latam_stressed": "elsonˈidodelassˈwelemantenˈeɾseklˈaroenmˈuʃasbarjedˈadesdelespanjˈolmesikˈano",
+            "latam": "elsonidodelasswelemanteneɾseklaɾoenmuʃasbaɾjedadesdelespaɲolmexikano",
+            "spain": "elsonidodelasswelemanteneɾseklaɾoenmuʃasbaɾjedadesdelespaɲolmexikano",
+            "argentina": "elsonidodelasswelemanteneɾseklaɾoenmuʃabaɾjedadedelepaɲolmexikano",
+            "puerto_rico": "elsoniodelasswelemantenelseklaɾoenmuʃabaɾjeaedelepaɲolmexikano"
+          }
+        },
+        {
+          "text": "Aunque el vocabulario cambia por región, los hablantes se entienden sin dificultad.",
+          "ipa": {
+            "latam_stressed": "ˈaunkeelbokabulˈarjokˈambjapoɾrexˈjonlosablˈantesseentˈjendensindifikultˈad",
+            "latam": "aunkeelbokabulaɾjokambjapoɾrexjonlosablantesseentjendensindifikultad",
+            "spain": "aunkeelbokabulaɾjokambjapoɾrexjonlosablantesseentjendensindifikultad",
+            "argentina": "aunkeelbokabulaɾjokambjapoɾrexjonlosablanteseentjendensindifikultad",
+            "puerto_rico": "aunkeelbokabulaɾjokambjapoɾrexjonlosablanteseentjendensindifikulta"
+          }
+        },
+        {
+          "text": "La entonación puede variar entre el norte, el centro y el sur del país.",
+          "ipa": {
+            "latam_stressed": "laentonasˈjonpˈwedebarˈjaɾˈentɾeelnˈoɾteelsˈentɾoielsuɾdelpaˈis",
+            "latam": "laentonasjonpwedebaɾjaɾentɾeelnoɾteelsentɾoielsuɾdelpais",
+            "spain": "laentonaθjonpwedebaɾjaɾentɾeelnoɾteelθentɾoielsuɾdelpais",
+            "argentina": "laentonasjonpwedebaɾjaɾentɾeelnoɾteelsentɾoielsuɾdelpai",
+            "puerto_rico": "laentonasjonpweebaɾjaɾentɾeelnolteelsentɾoielsuɾdelpai"
+          }
+        },
+        {
+          "text": "Practica esta frase con ritmo natural: ¿Quieres una quesadilla con chile?",
+          "ipa": {
+            "latam_stressed": "pɾaktˈikaˈestafɾˈasekonrˈitmonaturˈalkˈjeresˈunakesadˈijakonʃˈile",
+            "latam": "pɾaktikaestafɾasekonritmonatuɾalkjeɾesunakesadijakonʃile",
+            "spain": "pɾaktikaestafɾasekonritmonatuɾalkjeɾesunakesadijakonʃile",
+            "argentina": "pɾaktikaetafɾasekonritmonatuɾalkjeɾesunakesadiʃakonʃile",
+            "puerto_rico": "pɾaktikaetafɾasekonritmonatuɾalkjeɾesunakesaijakonʃile"
+          }
+        }
       ]
     },
     "spain": {
       "easy": [
-        "cena",
-        "zapato",
-        "gracias",
-        "vosotros",
-        "calle",
-        "Madrid"
+        {
+          "text": "cena",
+          "ipa": {
+            "latam_stressed": "sˈena",
+            "latam": "sena",
+            "spain": "θena",
+            "argentina": "sena",
+            "puerto_rico": "sena"
+          }
+        },
+        {
+          "text": "zapato",
+          "ipa": {
+            "latam_stressed": "sapˈato",
+            "latam": "sapato",
+            "spain": "θapato",
+            "argentina": "sapato",
+            "puerto_rico": "sapato"
+          }
+        },
+        {
+          "text": "gracias",
+          "ipa": {
+            "latam_stressed": "gɾˈasjas",
+            "latam": "gɾasjas",
+            "spain": "gɾaθjas",
+            "argentina": "gɾasja",
+            "puerto_rico": "gɾasja"
+          }
+        },
+        {
+          "text": "vosotros",
+          "ipa": {
+            "latam_stressed": "bosˈotɾos",
+            "latam": "bosotɾos",
+            "spain": "bosotɾos",
+            "argentina": "bosotɾo",
+            "puerto_rico": "bosotɾo"
+          }
+        },
+        {
+          "text": "calle",
+          "ipa": {
+            "latam_stressed": "kˈaje",
+            "latam": "kaje",
+            "spain": "kaje",
+            "argentina": "kaʃe",
+            "puerto_rico": "kaje"
+          }
+        },
+        {
+          "text": "Madrid",
+          "ipa": {
+            "latam_stressed": "madɾˈid",
+            "latam": "madɾid",
+            "spain": "madɾid",
+            "argentina": "madɾid",
+            "puerto_rico": "madɾi"
+          }
+        }
       ],
       "medium": [
-        "Vosotros cenáis temprano.",
-        "El zapato está junto a la silla.",
-        "Gracias por venir a Madrid.",
-        "La calle está cerca de la plaza.",
-        "Cecilia compra cinco cerezas.",
-        "El cielo está despejado."
+        {
+          "text": "Vosotros cenáis temprano.",
+          "ipa": {
+            "latam_stressed": "bosˈotɾossenˈaistempɾˈano",
+            "latam": "bosotɾossenaistempɾano",
+            "spain": "bosotɾosθenaistempɾano",
+            "argentina": "bosotɾosenaitempɾano",
+            "puerto_rico": "bosotɾosenaitempɾano"
+          }
+        },
+        {
+          "text": "El zapato está junto a la silla.",
+          "ipa": {
+            "latam_stressed": "elsapˈatoestˈaxˈuntoalasˈija",
+            "latam": "elsapatoestaxuntoalasija",
+            "spain": "elθapatoestaxuntoalasija",
+            "argentina": "elsapatoetaxuntoalasiʃa",
+            "puerto_rico": "elsapatoetaxuntoalasija"
+          }
+        },
+        {
+          "text": "Gracias por venir a Madrid.",
+          "ipa": {
+            "latam_stressed": "gɾˈasjaspoɾbenˈiɾamadɾˈid",
+            "latam": "gɾasjaspoɾbeniɾamadɾid",
+            "spain": "gɾaθjaspoɾbeniɾamadɾid",
+            "argentina": "gɾasjapoɾbeniɾamadɾid",
+            "puerto_rico": "gɾasjapoɾbeniɾamadɾi"
+          }
+        },
+        {
+          "text": "La calle está cerca de la plaza.",
+          "ipa": {
+            "latam_stressed": "lakˈajeestˈasˈeɾkadelaplˈasa",
+            "latam": "lakajeestaseɾkadelaplasa",
+            "spain": "lakajeestaθeɾkadelaplaθa",
+            "argentina": "lakaʃeetaseɾkadelaplasa",
+            "puerto_rico": "lakajeetaselkadelaplasa"
+          }
+        },
+        {
+          "text": "Cecilia compra cinco cerezas.",
+          "ipa": {
+            "latam_stressed": "sesˈiljakˈompɾasˈinkoserˈesas",
+            "latam": "sesiljakompɾasinkoseɾesas",
+            "spain": "θeθiljakompɾaθinkoθeɾeθas",
+            "argentina": "sesiljakompɾasinkoseɾesa",
+            "puerto_rico": "sesiljakompɾasinkoseɾesa"
+          }
+        },
+        {
+          "text": "El cielo está despejado.",
+          "ipa": {
+            "latam_stressed": "elsˈjeloestˈadespexˈado",
+            "latam": "elsjeloestadespexado",
+            "spain": "elθjeloestadespexado",
+            "argentina": "elsjeloetadepexado",
+            "puerto_rico": "elsjeloetadepexao"
+          }
+        }
       ],
       "hard": [
-        "En gran parte de España, la z y la c ante e o i se distinguen de la s.",
-        "Vosotros podéis practicar la diferencia entre casa y caza.",
-        "Cecilia cerró la ventana antes de salir hacia la plaza.",
-        "La pronunciación cambia entre regiones como Andalucía, Galicia y Castilla.",
-        "Aunque existe una variedad estándar, no todos los hablantes españoles suenan igual.",
-        "Practica con cuidado: Zaragoza, cereza, zapato, cinco y sensación."
+        {
+          "text": "En gran parte de España, la z y la c ante e o i se distinguen de la s.",
+          "ipa": {
+            "latam_stressed": "engɾanpˈaɾtedeespˈanjalasilakˈanteeoisedistˈingendelas",
+            "latam": "engɾanpaɾtedeespaɲalasilakanteeoisedistingendelas",
+            "spain": "engɾanpaɾtedeespaɲalaθilakanteeoisedistingendelas",
+            "argentina": "engɾanpaɾtedeepaɲalasilakanteeoiseditingendelas",
+            "puerto_rico": "engɾanpaltedeepaɲalasilakanteeoiseditingendelas"
+          }
+        },
+        {
+          "text": "Vosotros podéis practicar la diferencia entre casa y caza.",
+          "ipa": {
+            "latam_stressed": "bosˈotɾospodˈeispɾaktikˈaɾladiferˈensjaˈentɾekˈasaikˈasa",
+            "latam": "bosotɾospodeispɾaktikaɾladifeɾensjaentɾekasaikasa",
+            "spain": "bosotɾospodeispɾaktikaɾladifeɾenθjaentɾekasaikaθa",
+            "argentina": "bosotɾopodeipɾaktikaɾladifeɾensjaentɾekasaikasa",
+            "puerto_rico": "bosotɾopoeipɾaktikaɾladifeɾensjaentɾekasaikasa"
+          }
+        },
+        {
+          "text": "Cecilia cerró la ventana antes de salir hacia la plaza.",
+          "ipa": {
+            "latam_stressed": "sesˈiljaserˈolabentˈanaˈantesdesalˈiɾˈasjalaplˈasa",
+            "latam": "sesiljaserolabentanaantesdesaliɾasjalaplasa",
+            "spain": "θeθiljaθerolabentanaantesdesaliɾaθjalaplaθa",
+            "argentina": "sesiljaserolabentanaantedesaliɾasjalaplasa",
+            "puerto_rico": "sesiljaserolabentanaantedesaliɾasjalaplasa"
+          }
+        },
+        {
+          "text": "La pronunciación cambia entre regiones como Andalucía, Galicia y Castilla.",
+          "ipa": {
+            "latam_stressed": "lapɾonunsjasˈjonkˈambjaˈentɾerexˈjoneskˈomoandalusˈiagalˈisjaikastˈija",
+            "latam": "lapɾonunsjasjonkambjaentɾerexjoneskomoandalusjagalisjaikastija",
+            "spain": "lapɾonunθjaθjonkambjaentɾerexjoneskomoandaluθjagaliθjaikastija",
+            "argentina": "lapɾonunsjasjonkambjaentɾerexjonekomoandalusjagalisjaikatiʃa",
+            "puerto_rico": "lapɾonunsjasjonkambjaentɾerexjonekomoandalusjagalisjaikatija"
+          }
+        },
+        {
+          "text": "Aunque existe una variedad estándar, no todos los hablantes españoles suenan igual.",
+          "ipa": {
+            "latam_stressed": "ˈaunkeesˈisteˈunabarjedˈadestˈandaɾnotˈodoslosablˈantesespanjˈolessˈwenanigˈwal",
+            "latam": "aunkeeksisteunabaɾjedadestandaɾnotodoslosablantesespaɲolesswenanigwal",
+            "spain": "aunkeeksisteunabaɾjedadestandaɾnotodoslosablantesespaɲolesswenanigwal",
+            "argentina": "aunkeeksiteunabaɾjedadetandaɾnotodolosablantesepaɲoleswenanigwal",
+            "puerto_rico": "aunkeeksiteunabaɾjeaetandaɾnotoolosablantesepaɲoleswenanigwal"
+          }
+        },
+        {
+          "text": "Practica con cuidado: Zaragoza, cereza, zapato, cinco y sensación.",
+          "ipa": {
+            "latam_stressed": "pɾaktˈikakonkwidˈadosaragˈosaserˈesasapˈatosˈinkoisensasˈjon",
+            "latam": "pɾaktikakonkwidadosaɾagosaseɾesasapatosinkoisensasjon",
+            "spain": "pɾaktikakonkwidadoθaɾagoθaθeɾeθaθapatoθinkoisensaθjon",
+            "argentina": "pɾaktikakonkwidadosaɾagosaseɾesasapatosinkoisensasjon",
+            "puerto_rico": "pɾaktikakonkwiaosaɾagosaseɾesasapatosinkoisensasjon"
+          }
+        }
       ]
     },
     "argentina": {
       "easy": [
-        "yo",
-        "llave",
-        "calle",
-        "playa",
-        "vos",
-        "Buenos Aires"
+        {
+          "text": "yo",
+          "ipa": {
+            "latam_stressed": "jo",
+            "latam": "jo",
+            "spain": "jo",
+            "argentina": "ʃo",
+            "puerto_rico": "jo"
+          }
+        },
+        {
+          "text": "llave",
+          "ipa": {
+            "latam_stressed": "ˈjabe",
+            "latam": "jabe",
+            "spain": "jabe",
+            "argentina": "ʃabe",
+            "puerto_rico": "jabe"
+          }
+        },
+        {
+          "text": "calle",
+          "ipa": {
+            "latam_stressed": "kˈaje",
+            "latam": "kaje",
+            "spain": "kaje",
+            "argentina": "kaʃe",
+            "puerto_rico": "kaje"
+          }
+        },
+        {
+          "text": "playa",
+          "ipa": {
+            "latam_stressed": "plˈaja",
+            "latam": "plaja",
+            "spain": "plaja",
+            "argentina": "plaʃa",
+            "puerto_rico": "plaja"
+          }
+        },
+        {
+          "text": "vos",
+          "ipa": {
+            "latam_stressed": "bos",
+            "latam": "bos",
+            "spain": "bos",
+            "argentina": "bo",
+            "puerto_rico": "bo"
+          }
+        },
+        {
+          "text": "Buenos Aires",
+          "ipa": {
+            "latam_stressed": "bˈwenosˈaires",
+            "latam": "bwenosaiɾes",
+            "spain": "bwenosaiɾes",
+            "argentina": "bwenosaiɾe",
+            "puerto_rico": "bwenosaiɾe"
+          }
+        }
       ],
       "medium": [
-        "Yo encontré la llave.",
-        "Vos caminás por la calle.",
-        "La playa está lejos.",
-        "Ayer llegué a Buenos Aires.",
-        "Ella llama a su familia.",
-        "Vos tenés un libro nuevo."
+        {
+          "text": "Yo encontré la llave.",
+          "ipa": {
+            "latam_stressed": "joenkontɾˈelaˈjabe",
+            "latam": "joenkontɾelajabe",
+            "spain": "joenkontɾelajabe",
+            "argentina": "ʃoenkontɾelaʃabe",
+            "puerto_rico": "joenkontɾelajabe"
+          }
+        },
+        {
+          "text": "Vos caminás por la calle.",
+          "ipa": {
+            "latam_stressed": "boskaminˈaspoɾlakˈaje",
+            "latam": "boskaminaspoɾlakaje",
+            "spain": "boskaminaspoɾlakaje",
+            "argentina": "bokaminapoɾlakaʃe",
+            "puerto_rico": "bokaminapoɾlakaje"
+          }
+        },
+        {
+          "text": "La playa está lejos.",
+          "ipa": {
+            "latam_stressed": "laplˈajaestˈalˈexos",
+            "latam": "laplajaestalexos",
+            "spain": "laplajaestalexos",
+            "argentina": "laplaʃaetalexo",
+            "puerto_rico": "laplajaetalexo"
+          }
+        },
+        {
+          "text": "Ayer llegué a Buenos Aires.",
+          "ipa": {
+            "latam_stressed": "aˈjeɾjegˈeabˈwenosˈaires",
+            "latam": "ajeɾjegeabwenosaiɾes",
+            "spain": "ajeɾjegeabwenosaiɾes",
+            "argentina": "aʃeɾʃegeabwenosaiɾe",
+            "puerto_rico": "ajeɾjegeabwenosaiɾe"
+          }
+        },
+        {
+          "text": "Ella llama a su familia.",
+          "ipa": {
+            "latam_stressed": "ˈejaˈjamaasufamˈilja",
+            "latam": "ejajamaasufamilja",
+            "spain": "ejajamaasufamilja",
+            "argentina": "eʃaʃamaasufamilja",
+            "puerto_rico": "ejajamaasufamilja"
+          }
+        },
+        {
+          "text": "Vos tenés un libro nuevo.",
+          "ipa": {
+            "latam_stressed": "bostenˈesunlˈibɾonˈwebo",
+            "latam": "bostenesunlibɾonwebo",
+            "spain": "bostenesunlibɾonwebo",
+            "argentina": "botenesunlibɾonwebo",
+            "puerto_rico": "botenesunlibɾonwebo"
+          }
+        }
       ],
       "hard": [
-        "En gran parte de Argentina, la y y la ll pueden tener un sonido fuerte y característico.",
-        "Vos podés practicar diciendo: yo llevo la llave amarilla.",
-        "Ayer caminamos por una calle tranquila de Buenos Aires.",
-        "El uso de vos cambia algunas formas verbales, como tenés, querés y hablás.",
-        "La entonación argentina puede subir y bajar de manera muy marcada.",
-        "Practica con ritmo natural: ¿Vos querés ir conmigo a la playa?"
+        {
+          "text": "En gran parte de Argentina, la y y la ll pueden tener un sonido fuerte y característico.",
+          "ipa": {
+            "latam_stressed": "engɾanpˈaɾtedeaɾxentˈinalaiilajpˈwedentenˈeɾunsonˈidofˈweɾteikarakterˈistiko",
+            "latam": "engɾanpaɾtedeaɾxentinalaiilajpwedenteneɾunsonidofweɾteikaɾakteɾistiko",
+            "spain": "engɾanpaɾtedeaɾxentinalaiilajpwedenteneɾunsonidofweɾteikaɾakteɾistiko",
+            "argentina": "engɾanpaɾtedeaɾxentinalaiilaʃpwedenteneɾunsonidofweɾteikaɾakteɾitiko",
+            "puerto_rico": "engɾanpaltedealxentinalaiilajpweenteneɾunsoniofwelteikaɾakteɾitiko"
+          }
+        },
+        {
+          "text": "Vos podés practicar diciendo: yo llevo la llave amarilla.",
+          "ipa": {
+            "latam_stressed": "bospodˈespɾaktikˈaɾdisˈjendojoˈjebolaˈjabeamarˈija",
+            "latam": "bospodespɾaktikaɾdisjendojojebolajabeamaɾija",
+            "spain": "bospodespɾaktikaɾdiθjendojojebolajabeamaɾija",
+            "argentina": "bopodepɾaktikaɾdisjendoʃoʃebolaʃabeamaɾiʃa",
+            "puerto_rico": "bopoepɾaktikaɾdisjendojojebolajabeamaɾija"
+          }
+        },
+        {
+          "text": "Ayer caminamos por una calle tranquila de Buenos Aires.",
+          "ipa": {
+            "latam_stressed": "aˈjeɾkaminˈamospoɾˈunakˈajetɾankˈiladebˈwenosˈaires",
+            "latam": "ajeɾkaminamospoɾunakajetɾankiladebwenosaiɾes",
+            "spain": "ajeɾkaminamospoɾunakajetɾankiladebwenosaiɾes",
+            "argentina": "aʃeɾkaminamopoɾunakaʃetɾankiladebwenosaiɾe",
+            "puerto_rico": "ajeɾkaminamopoɾunakajetɾankiladebwenosaiɾe"
+          }
+        },
+        {
+          "text": "El uso de vos cambia algunas formas verbales, como tenés, querés y hablás.",
+          "ipa": {
+            "latam_stressed": "elˈusodeboskˈambjaalgˈunasfˈoɾmasbeɾbˈaleskˈomotenˈeskerˈesiablˈas",
+            "latam": "elusodeboskambjaalgunasfoɾmasbeɾbaleskomoteneskeɾesiablas",
+            "spain": "elusodeboskambjaalgunasfoɾmasbeɾbaleskomoteneskeɾesiablas",
+            "argentina": "elusodebokambjaalgunafoɾmabeɾbalekomotenekeɾesiabla",
+            "puerto_rico": "elusodebokambjaalgunafolmabelbalekomotenekeɾesiabla"
+          }
+        },
+        {
+          "text": "La entonación argentina puede subir y bajar de manera muy marcada.",
+          "ipa": {
+            "latam_stressed": "laentonasˈjonaɾxentˈinapˈwedesubˈiɾibaxˈaɾdemanˈeramujmaɾkˈada",
+            "latam": "laentonasjonaɾxentinapwedesubiɾibaxaɾdemaneɾamujmaɾkada",
+            "spain": "laentonaθjonaɾxentinapwedesubiɾibaxaɾdemaneɾamujmaɾkada",
+            "argentina": "laentonasjonaɾxentinapwedesubiɾibaxaɾdemaneɾamujmaɾkada",
+            "puerto_rico": "laentonasjonalxentinapweesubiɾibaxaɾdemaneɾamujmalkaa"
+          }
+        },
+        {
+          "text": "Practica con ritmo natural: ¿Vos querés ir conmigo a la playa?",
+          "ipa": {
+            "latam_stressed": "pɾaktˈikakonrˈitmonaturˈalboskerˈesiɾkonmˈigoalaplˈaja",
+            "latam": "pɾaktikakonritmonatuɾalboskeɾesiɾkonmigoalaplaja",
+            "spain": "pɾaktikakonritmonatuɾalboskeɾesiɾkonmigoalaplaja",
+            "argentina": "pɾaktikakonritmonatuɾalbokeɾesiɾkonmigoalaplaʃa",
+            "puerto_rico": "pɾaktikakonritmonatuɾalbokeɾesiɾkonmigoalaplaja"
+          }
+        }
       ]
     },
     "caribe": {
       "easy": [
-        "costa",
-        "fiesta",
-        "pescado",
-        "amigo",
-        "playa",
-        "Caribe"
+        {
+          "text": "costa",
+          "ipa": {
+            "latam_stressed": "kˈosta",
+            "latam": "kosta",
+            "spain": "kosta",
+            "argentina": "kota",
+            "puerto_rico": "kota"
+          }
+        },
+        {
+          "text": "fiesta",
+          "ipa": {
+            "latam_stressed": "fˈjesta",
+            "latam": "fjesta",
+            "spain": "fjesta",
+            "argentina": "fjeta",
+            "puerto_rico": "fjeta"
+          }
+        },
+        {
+          "text": "pescado",
+          "ipa": {
+            "latam_stressed": "peskˈado",
+            "latam": "peskado",
+            "spain": "peskado",
+            "argentina": "pekado",
+            "puerto_rico": "pekao"
+          }
+        },
+        {
+          "text": "amigo",
+          "ipa": {
+            "latam_stressed": "amˈigo",
+            "latam": "amigo",
+            "spain": "amigo",
+            "argentina": "amigo",
+            "puerto_rico": "amigo"
+          }
+        },
+        {
+          "text": "playa",
+          "ipa": {
+            "latam_stressed": "plˈaja",
+            "latam": "plaja",
+            "spain": "plaja",
+            "argentina": "plaʃa",
+            "puerto_rico": "plaja"
+          }
+        },
+        {
+          "text": "Caribe",
+          "ipa": {
+            "latam_stressed": "karˈibe",
+            "latam": "kaɾibe",
+            "spain": "kaɾibe",
+            "argentina": "kaɾibe",
+            "puerto_rico": "kaɾibe"
+          }
+        }
       ],
       "medium": [
-        "Estamos en la costa.",
-        "La fiesta termina tarde.",
-        "El pescado está fresco.",
-        "Mi amigo vive cerca de la playa.",
-        "El Caribe tiene muchas variedades.",
-        "Los niños juegan en la arena."
+        {
+          "text": "Estamos en la costa.",
+          "ipa": {
+            "latam_stressed": "estˈamosenlakˈosta",
+            "latam": "estamosenlakosta",
+            "spain": "estamosenlakosta",
+            "argentina": "etamosenlakota",
+            "puerto_rico": "etamosenlakota"
+          }
+        },
+        {
+          "text": "La fiesta termina tarde.",
+          "ipa": {
+            "latam_stressed": "lafˈjestateɾmˈinatˈaɾde",
+            "latam": "lafjestateɾminataɾde",
+            "spain": "lafjestateɾminataɾde",
+            "argentina": "lafjetateɾminataɾde",
+            "puerto_rico": "lafjetatelminatalde"
+          }
+        },
+        {
+          "text": "El pescado está fresco.",
+          "ipa": {
+            "latam_stressed": "elpeskˈadoestˈafɾˈesko",
+            "latam": "elpeskadoestafɾesko",
+            "spain": "elpeskadoestafɾesko",
+            "argentina": "elpekadoetafɾeko",
+            "puerto_rico": "elpekaoetafɾeko"
+          }
+        },
+        {
+          "text": "Mi amigo vive cerca de la playa.",
+          "ipa": {
+            "latam_stressed": "miamˈigobˈibesˈeɾkadelaplˈaja",
+            "latam": "miamigobibeseɾkadelaplaja",
+            "spain": "miamigobibeθeɾkadelaplaja",
+            "argentina": "miamigobibeseɾkadelaplaʃa",
+            "puerto_rico": "miamigobibeselkadelaplaja"
+          }
+        },
+        {
+          "text": "El Caribe tiene muchas variedades.",
+          "ipa": {
+            "latam_stressed": "elkarˈibetˈjenemˈuʃasbarjedˈades",
+            "latam": "elkaɾibetjenemuʃasbaɾjedades",
+            "spain": "elkaɾibetjenemuʃasbaɾjedades",
+            "argentina": "elkaɾibetjenemuʃabaɾjedade",
+            "puerto_rico": "elkaɾibetjenemuʃabaɾjeae"
+          }
+        },
+        {
+          "text": "Los niños juegan en la arena.",
+          "ipa": {
+            "latam_stressed": "losnˈinjosxˈweganenlaarˈena",
+            "latam": "losniɲosxweganenlaaɾena",
+            "spain": "losniɲosxweganenlaaɾena",
+            "argentina": "loniɲoxweganenlaaɾena",
+            "puerto_rico": "loniɲoxweganenlaaɾena"
+          }
+        }
       ],
       "hard": [
-        "En varias zonas del Caribe, la s al final de sílaba puede aspirarse o debilitarse.",
-        "La fiesta está animada y los amigos bailan cerca de la costa.",
-        "Algunas consonantes finales pueden pronunciarse con menos fuerza en el habla rápida.",
-        "El ritmo caribeño suele ser ágil, pero cambia entre países e islas.",
-        "Las variedades de Cuba, Puerto Rico y República Dominicana no son idénticas.",
-        "Practica primero despacio y luego con ritmo natural: Los amigos están en la playa."
+        {
+          "text": "En varias zonas del Caribe, la s al final de sílaba puede aspirarse o debilitarse.",
+          "ipa": {
+            "latam_stressed": "enbˈarjassˈonasdelkarˈibelasalfinˈaldesˈilabapˈwedeaspirˈaɾseodebilitˈaɾse",
+            "latam": "enbaɾjassonasdelkaɾibelasalfinaldesilabapwedeaspiɾaɾseodebilitaɾse",
+            "spain": "enbaɾjasθonasdelkaɾibelasalfinaldesilabapwedeaspiɾaɾseodebilitaɾse",
+            "argentina": "enbaɾjasonadelkaɾibelasalfinaldesilabapwedeapiɾaɾseodebilitaɾse",
+            "puerto_rico": "enbaɾjasonadelkaɾibelasalfinaldesilabapweeapiɾalseodebilitalse"
+          }
+        },
+        {
+          "text": "La fiesta está animada y los amigos bailan cerca de la costa.",
+          "ipa": {
+            "latam_stressed": "lafˈjestaestˈaanimˈadailosamˈigosbˈailansˈeɾkadelakˈosta",
+            "latam": "lafjestaestaanimadailosamigosbailanseɾkadelakosta",
+            "spain": "lafjestaestaanimadailosamigosbailanθeɾkadelakosta",
+            "argentina": "lafjetaetaanimadailosamigobailanseɾkadelakota",
+            "puerto_rico": "lafjetaetaanimaailosamigobailanselkadelakota"
+          }
+        },
+        {
+          "text": "Algunas consonantes finales pueden pronunciarse con menos fuerza en el habla rápida.",
+          "ipa": {
+            "latam_stressed": "algˈunaskonsonˈantesfinˈalespˈwedenpɾonunsˈjaɾsekonmˈenosfˈweɾsaenelˈablarˈapida",
+            "latam": "algunaskonsonantesfinalespwedenpɾonunsjaɾsekonmenosfweɾsaenelablarapida",
+            "spain": "algunaskonsonantesfinalespwedenpɾonunθjaɾsekonmenosfweɾθaenelablarapida",
+            "argentina": "algunakonsonantefinalepwedenpɾonunsjaɾsekonmenofweɾsaenelablarapida",
+            "puerto_rico": "algunakonsonantefinalepweenpɾonunsjalsekonmenofwelsaenelablarapia"
+          }
+        },
+        {
+          "text": "El ritmo caribeño suele ser ágil, pero cambia entre países e islas.",
+          "ipa": {
+            "latam_stressed": "elrˈitmokaribˈenjosˈweleseɾˈaxilpˈerokˈambjaˈentɾepaˈiseseˈislas",
+            "latam": "elritmokaɾibeɲosweleseɾaxilpeɾokambjaentɾepaiseseizlas",
+            "spain": "elritmokaɾibeɲosweleseɾaxilpeɾokambjaentɾepaiseseizlas",
+            "argentina": "elritmokaɾibeɲosweleseɾaxilpeɾokambjaentɾepaiseseizla",
+            "puerto_rico": "elritmokaɾibeɲosweleseɾaxilpeɾokambjaentɾepaiseseizla"
+          }
+        },
+        {
+          "text": "Las variedades de Cuba, Puerto Rico y República Dominicana no son idénticas.",
+          "ipa": {
+            "latam_stressed": "lasbarjedˈadesdekˈubapˈweɾtorˈikoirepˈublikadominikˈananosonidˈentikas",
+            "latam": "lasbaɾjedadesdekubapweɾtorikoirepublikadominikananosonidentikas",
+            "spain": "lasbaɾjedadesdekubapweɾtorikoirepublikadominikananosonidentikas",
+            "argentina": "labaɾjedadedekubapweɾtorikoirepublikadominikananosonidentika",
+            "puerto_rico": "labaɾjeaedekubapweltorikoirepublikadominikananosonientika"
+          }
+        },
+        {
+          "text": "Practica primero despacio y luego con ritmo natural: Los amigos están en la playa.",
+          "ipa": {
+            "latam_stressed": "pɾaktˈikapɾimˈerodespˈasjoilˈwegokonrˈitmonaturˈallosamˈigosestˈanenlaplˈaja",
+            "latam": "pɾaktikapɾimeɾodespasjoilwegokonritmonatuɾallosamigosestanenlaplaja",
+            "spain": "pɾaktikapɾimeɾodespaθjoilwegokonritmonatuɾallosamigosestanenlaplaja",
+            "argentina": "pɾaktikapɾimeɾodepasjoilwegokonritmonatuɾallosamigosetanenlaplaʃa",
+            "puerto_rico": "pɾaktikapɾimeɾodepasjoilwegokonritmonatuɾallosamigosetanenlaplaja"
+          }
+        }
       ]
     }
   }
