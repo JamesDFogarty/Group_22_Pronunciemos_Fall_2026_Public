@@ -42,6 +42,18 @@ def azure_transcribe(filepath, sentence, dialect):
 	pronunciation_config.apply_to(speech_recognizer)
 	speech_recognition_result = speech_recognizer.recognize_once()
 
+	# DEBUG: surface the real reason recognition succeeded/failed, instead
+	# of only finding out indirectly via an AttributeError on .words below.
+	print("DEBUG Azure result reason:", speech_recognition_result.reason)
+	if speech_recognition_result.reason == speechsdk.ResultReason.Canceled:
+		cancellation = speech_recognition_result.cancellation_details
+		print("DEBUG Cancellation reason:", cancellation.reason)
+		print("DEBUG Cancellation error details:", cancellation.error_details)
+	elif speech_recognition_result.reason == speechsdk.ResultReason.NoMatch:
+		print("DEBUG NoMatch details:", speech_recognition_result.no_match_details)
+	elif speech_recognition_result.reason == speechsdk.ResultReason.RecognizedSpeech:
+		print("DEBUG Recognized text:", speech_recognition_result.text)
+
 	pronunciation_assessment_result = speechsdk.PronunciationAssessmentResult(speech_recognition_result)
 
 	pronounced_correctly = []

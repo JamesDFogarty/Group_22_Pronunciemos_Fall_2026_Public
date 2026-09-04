@@ -63,98 +63,102 @@ except ImportError:  # pragma: no cover - fallback if imported standalone
 # ---------------------------------------------------------------------------
 CATEGORY_TIPS = {
     "trilled_r": (
-        "Trata de vibrar la punta de la lengua contra el paladar para la 'r' "
-        "fuerte{word_clause}, como un pequeño motor. No uses la garganta, "
-        "solo la punta de la lengua."
+        "Try vibrating the tip of your tongue against the roof of your "
+        "mouth for the rolled 'r'{word_clause}, like a little motor. Use "
+        "just the tip of your tongue, not your throat."
     ),
     "tap_r": (
-        "La 'r' suave{word_clause} es un solo toque rápido de la lengua "
-        "contra el paladar, como la 'dd' en 'ladder' en inglés. No la "
-        "alargues ni la vibres."
+        "The soft 'r'{word_clause} is a single quick tap of your tongue "
+        "against the roof of your mouth, like the 'dd' in the English "
+        "word 'ladder'. Don't roll it or hold it out."
     ),
     "enye": (
-        "Para la 'ñ'{word_clause}, presiona el medio de la lengua contra el "
-        "paladar, como la 'ny' en 'canyon'. Es un solo sonido, no 'n' + 'i'."
+        "For the 'ñ'{word_clause}, press the middle of your tongue "
+        "against the roof of your mouth, like the 'ny' in 'canyon'. It's "
+        "one single sound, not 'n' plus 'y'."
     ),
     "jota": (
-        "El sonido de la 'j'{word_clause} se hace friccionando aire en la "
-        "parte de atrás de la garganta, más fuerte que la 'h' del inglés."
+        "The Spanish 'j'{word_clause} is made by pushing air through "
+        "friction at the back of your throat, stronger than the English "
+        "'h'."
     ),
     "ceceo": (
-        "En este dialecto, la 'c'/'z'{word_clause} suena como la 'th' del "
-        "inglés en 'think', con la lengua entre los dientes."
+        "In this dialect, 'c'/'z'{word_clause} sounds like the English "
+        "'th' in 'think', with your tongue between your teeth."
     ),
     "sheismo": (
-        "En este dialecto, la 'll'/'y'{word_clause} suena como la 'sh' del "
-        "inglés en 'shoe'."
+        "In this dialect, 'll'/'y'{word_clause} sounds like the English "
+        "'sh' in 'shoe'."
     ),
     "ch_sound": (
-        "La 'ch'{word_clause} es un solo golpe de aire, como en la palabra "
-        "inglesa 'chip', no una 's' o 'sh' suave."
+        "The 'ch'{word_clause} is one quick burst of air, like in the "
+        "English word 'chip', not a soft 's' or 'sh'."
     ),
     "yeismo": (
-        "La 'll'/'y'{word_clause} suena como la 'y' del inglés en 'yes', un "
-        "sonido corto y suave."
+        "The 'll'/'y'{word_clause} sounds like the English 'y' in 'yes', "
+        "a short, soft sound."
     ),
     "stop_consonant": (
-        "Entre vocales, la 'b'/'d'/'g'{word_clause} se suaviza: no cierres "
-        "los labios o la lengua por completo, deja pasar un poco de aire, "
-        "como una versión relajada del sonido."
+        "Between vowels, 'b'/'d'/'g'{word_clause} softens: don't fully "
+        "close your lips or tongue, let a little air through, like a "
+        "relaxed version of the sound."
     ),
     "stop_consonant_initial": (
-        "Al principio de palabra, la 'b'/'d'/'g'{word_clause} sí se cierra "
-        "por completo, pero sin el golpe de aire que se usa en inglés: "
-        "hazlo suave y directo."
+        "At the start of a word, 'b'/'d'/'g'{word_clause} does close "
+        "fully, but without the puff of air English uses. Keep it soft "
+        "and direct."
     ),
     "unaspirated_stop": (
-        "En español, la 'p'/'t'/'k'{word_clause} no lleva el golpe de aire "
-        "que tienen en inglés. Prueba a decirla frente a una mano y notar "
-        "que casi no sale aire, a diferencia del inglés."
+        "In Spanish, 'p'/'t'/'k'{word_clause} doesn't carry the puff of "
+        "air it does in English. Try saying it in front of your hand and "
+        "notice that almost no air comes out, unlike in English."
     ),
     "l_sound": (
-        "La 'l'{word_clause} se hace con la punta de la lengua tocando "
-        "justo detrás de los dientes de arriba, un sonido claro y ligero, "
-        "no la 'l' oscura y gruesa del inglés al final de palabra."
+        "The 'l'{word_clause} is made with the tip of your tongue "
+        "touching just behind your upper front teeth, a clear, light "
+        "sound - not the darker, heavier 'l' English uses at the end of "
+        "words."
     ),
     "m_sound": (
-        "La 'm'{word_clause} se hace cerrando bien los labios y dejando "
-        "salir el sonido por la nariz, como un zumbido corto."
+        "The 'm'{word_clause} is made by closing your lips fully and "
+        "letting the sound out through your nose, like a short hum."
     ),
     "n_sound": (
-        "La 'n'{word_clause} se hace con la punta de la lengua tocando "
-        "justo detrás de los dientes de arriba, no en el medio del paladar."
+        "The 'n'{word_clause} is made with the tip of your tongue "
+        "touching just behind your upper front teeth, not in the middle "
+        "of the roof of your mouth."
     ),
     "f_sound": (
-        "La 'f'{word_clause} se hace con el labio inferior tocando los "
-        "dientes de arriba, dejando salir aire sin usar la voz, como un "
-        "soplido suave."
+        "The 'f'{word_clause} is made with your lower lip touching your "
+        "upper teeth, letting air out without using your voice, like a "
+        "soft puff of air."
     ),
     "x_ks_sound": (
-        "La 'x'{word_clause} suena como 'ks': un golpe de 'k' seguido "
-        "inmediatamente por una 's', sin aspirar la 'k'."
+        "The 'x'{word_clause} sounds like 'ks': a quick 'k' immediately "
+        "followed by an 's', without aspirating the 'k'."
     ),
     "vowel_purity": (
-        "Las vocales en español{word_clause} son puras y cortas: no las "
-        "alargues ni las conviertas en diptongo como en inglés (por "
-        "ejemplo, 'o' no es 'ou')."
+        "Spanish vowels{word_clause} are pure and short: don't stretch "
+        "them out or turn them into a diphthong the way English does "
+        "(for example, 'o' isn't 'oh-oo')."
     ),
     "glide": (
-        "El deslizamiento{word_clause} (como 'ue' o 'ia') debe pronunciarse "
-        "rápido, uniendo las dos vocales en una sola sílaba."
+        "The glide{word_clause} (like 'ue' or 'ia') should be said "
+        "quickly, blending the two vowels into a single syllable."
     ),
     "sibilant_s": (
-        "La 's'{word_clause} debe ser un silbido claro y constante, sin "
-        "aspirarla ni convertirla en 'h'."
+        "The 's'{word_clause} should be a clear, steady hiss - don't "
+        "breathe it into an 'h' sound."
     ),
     "general": (
-        "Repite la palabra{word_clause} despacio, separando cada sonido "
-        "antes de volver a decirla a velocidad normal."
+        "Repeat the word{word_clause} slowly, sounding out each letter "
+        "before saying it again at normal speed."
     ),
     "stress": (
-        "Revisa el acento de la palabra{word_clause}: asegúrate de dar más "
-        "fuerza a la sílaba correcta en vez de la que dijiste."
+        "Check the stress on the word{word_clause}: make sure you're "
+        "emphasizing the correct syllable instead of the one you said."
     ),
-    "perfect": "¡Perfecto!",
+    "perfect": "Perfect!",
 }
 
 
@@ -231,7 +235,7 @@ def _word_containing(entries, i):
 
 
 def _word_clause(word):
-    return f" en '{word}'" if word else ""
+    return f" in '{word}'" if word else ""
 
 
 # ---------------------------------------------------------------------------

@@ -575,7 +575,7 @@ async def get_coaching(data: dict):
     print(f"DEBUG: Coaching request received. azure_results: {results}, Sentence: '{sentence}', Dialect: '{dialect}'")
 
     if not failed_letters:
-        return {"coach_tip": "¡Perfecto!"}
+        return {"coach_tip": "Perfect!"}
 
     marked_word = ""
     current_pos = 0
@@ -618,7 +618,7 @@ async def get_coaching(data: dict):
         f"SYSTEM: High-precision grading (Azure) confirmed errors in these bracketed zones: {marked_word} for the word/text '{sentence}', with focus on '{dialect}' dialect/sound. "
         f"ANALYSIS TASK (Internal): Listen to the audio. Why did they miss the bracketed sounds? Did they substitute a word (like 'dog')? "
         f"OUTPUT RULE: Do NOT show your internal analysis. Do NOT list '1.' or '2.' in your response. "
-        f"COACHING TIP: Provide exactly 2 sentences of direct, physical advice to the student. "
+        f"COACHING TIP: Provide exactly 2 sentences of direct, physical advice to the student, written in English (the student is an English speaker learning Spanish). "
         f"Focus ONLY on the bracketed errors. If they said the wrong word entirely, tell them."
     ]
 
