@@ -714,9 +714,28 @@ async def checkPronunciation(data: TranscriptionData):
         print("Converted output size:", os.path.getsize(output_file))
 
         if data.dialect == "accent_marks":
+            # This lesson already used Whisper internally (sequentially) -
+            # unaffected by this change other than getting the preloaded,
+            # already-faster model from the restructured module.
             output = pronunciationChecking.correct_pronunciation_with_accents(sentence, output_file)
         else:
-            output = pronunciationChecking.correct_pronunciation_azure(sentence, output_file, data.dialect)
+            # Run Azure grading and Whisper IPA transcription concurrently
+            # instead of back-to-back. Azure's call is blocking network I/O
+            # and Whisper's is blocking CPU inference, so both are wrapped
+            # in asyncio.to_thread and awaited together via gather() - total
+            # added latency is max(azure_time, whisper_time), not the sum.
+            azure_task = asyncio.to_thread(
+                pronunciationChecking.correct_pronunciation_azure, sentence, output_file, data.dialect
+            )
+            whisper_task = stt.transcribe_async(output_file)
+
+            output, whisper_ipa = await asyncio.gather(azure_task, whisper_task)
+
+            # Enrich Azure's per-phoneme output with what Whisper's model
+            # actually heard, for positions Azure marked incorrect. Adds a
+            # 5th field per row (None / "" / the heard text - see
+            # attach_heard_phonemes' docstring for what each means).
+            output = pronunciationChecking.attach_heard_phonemes(sentence, data.dialect, output, whisper_ipa)
 
         return output
 

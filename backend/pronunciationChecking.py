@@ -5,6 +5,84 @@ import whisperIPAtranscription as stress_tr
 import azureIPAtranscription as stt
 import copy
 
+# Build and index the expected-pronunciation sentenceMapping for a given
+# sentence+dialect. Factored out so both Azure scoring and the Whisper
+# alignment step below can build the same expected representation.
+def build_expected_mapping(sentence, dialect):
+	output_mapping = epi.sentenceMapping(sentence)
+	if dialect == "spain":
+		output_mapping.transliterate_eu()
+	elif dialect == "argentina":
+		output_mapping.transliterate_rio()
+	elif dialect == "puerto_rico":
+		output_mapping.transliterate_pr()
+	else:
+		output_mapping.transliterate_latam()
+	output_mapping.set_indices()
+	return output_mapping
+
+
+# Enrich an already-computed output_str (from correct_pronunciation_azure)
+# with a 5th field per row: what Whisper's phoneme model actually heard at
+# that position, filled in ONLY where Azure marked the position incorrect.
+# Positions Azure marked correct get None (not checked / not relevant).
+#
+# Trust model (per product decision): for any position Azure marked wrong,
+# we take whatever the character-level diff between the expected IPA and
+# Whisper's raw transcript shows at that position, with no extra
+# strictness filtering. Whisper is a small model and can hallucinate insertions
+# occasionally (confirmed in testing - e.g. a spurious extra syllable at a
+# word boundary), so treat this as a best-effort hint rather than ground
+# truth. Revisit with stricter filtering (e.g. only trust clean single-
+# phoneme replacements) if hallucinations prove frequent in practice.
+#
+# The 5th field's possible values:
+#   None  -> no Whisper data available for this position (either Azure
+#            marked it correct, so we didn't check, or no whisper_ipa was
+#            provided at all)
+#   ""    -> Whisper's transcript is missing this sound entirely (the
+#            student appears to have omitted it)
+#   "xyz" -> Whisper's transcript has "xyz" where "sound" was expected
+#            (a genuine substitution)
+def attach_heard_phonemes(sentence, dialect, output_str, whisper_ipa):
+	if not whisper_ipa:
+		return [list(row) + [None] for row in output_str]
+
+	output_mapping = build_expected_mapping(sentence, dialect)
+	expected_ipa = output_mapping.get_ipa()
+	ipa_indices = output_mapping.ipa_indices
+
+	# Whisper's raw output includes spaces and stress/length marks that the
+	# expected IPA string doesn't (build_expected_mapping doesn't call
+	# transliterate_stress here), and uses some phones the reference
+	# transliteration doesn't distinguish. Normalize with the same
+	# preprocessing already proven out for the accent_marks lesson, so the
+	# diff compares actual phonetic content instead of formatting noise.
+	normalize_translator = str.maketrans('', '', string.whitespace + 'ˈ' + 'ˌ' + 'ː' + 'ˑ' + ',' + 'ʼ')
+	normalized_whisper_ipa = remove_double_letters(whisper_ipa)
+	normalized_whisper_ipa = preprocess_user_ipa(normalized_whisper_ipa)
+	normalized_whisper_ipa = normalized_whisper_ipa.translate(normalize_translator)
+
+	heard_map = {}
+	matcher = SequenceMatcher(None, expected_ipa, normalized_whisper_ipa)
+	for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+		if tag == "equal":
+			continue
+		heard_text = normalized_whisper_ipa[j1:j2]
+		for expected_char_index in range(i1, i2):
+			if expected_char_index < len(ipa_indices):
+				mapping_index = ipa_indices[expected_char_index][1]
+				heard_map[mapping_index] = heard_text
+
+	enriched = []
+	for idx, row in enumerate(output_str):
+		heard = None
+		if row[1] == "False":  # only look up heard data where Azure marked it wrong
+			heard = heard_map.get(idx)
+		enriched.append(list(row) + [heard])
+	return enriched
+
+
 # Check pronunciation with Azure Pronunciation Assessment tool
 def correct_pronunciation_azure(sentence, audio_path, dialect):
 	correct_pronunciation = stt.azure_transcribe(audio_path, sentence, dialect)
@@ -18,6 +96,7 @@ def correct_pronunciation_azure(sentence, audio_path, dialect):
 	elif dialect == "puerto_rico":
 		output_mapping.transliterate_pr()
 		output_mapping.set_indices()
+
 	else:
 		output_mapping.transliterate_latam()
 		output_mapping.set_indices()

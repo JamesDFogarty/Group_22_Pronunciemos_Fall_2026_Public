@@ -64,95 +64,96 @@ except ImportError:  # pragma: no cover - fallback if imported standalone
 CATEGORY_TIPS = {
     "trilled_r": (
         "Try vibrating the tip of your tongue against the roof of your "
-        "mouth for the rolled 'r'{word_clause}, like a little motor. Use "
-        "just the tip of your tongue, not your throat."
+        "mouth for the rolled '{sound}'{word_clause}, like a little motor. "
+        "Use just the tip of your tongue, not your throat."
     ),
     "tap_r": (
-        "The soft 'r'{word_clause} is a single quick tap of your tongue "
-        "against the roof of your mouth, like the 'dd' in the English "
-        "word 'ladder'. Don't roll it or hold it out."
+        "The soft '{sound}'{word_clause} is a single quick tap of your "
+        "tongue against the roof of your mouth, like the 'dd' in the "
+        "English word 'ladder'. Don't roll it or hold it out."
     ),
     "enye": (
-        "For the 'ñ'{word_clause}, press the middle of your tongue "
+        "For the '{sound}'{word_clause}, press the middle of your tongue "
         "against the roof of your mouth, like the 'ny' in 'canyon'. It's "
         "one single sound, not 'n' plus 'y'."
     ),
     "jota": (
-        "The Spanish 'j'{word_clause} is made by pushing air through "
+        "The '{sound}'{word_clause} is made by pushing air through "
         "friction at the back of your throat, stronger than the English "
         "'h'."
     ),
     "ceceo": (
-        "In this dialect, 'c'/'z'{word_clause} sounds like the English "
-        "'th' in 'think', with your tongue between your teeth."
+        "In this dialect, the '{sound}'{word_clause} sounds like the "
+        "English 'th' in 'think', with your tongue between your teeth."
     ),
     "sheismo": (
-        "In this dialect, 'll'/'y'{word_clause} sounds like the English "
-        "'sh' in 'shoe'."
+        "In this dialect, the '{sound}'{word_clause} sounds like the "
+        "English 'sh' in 'shoe'."
     ),
     "ch_sound": (
-        "The 'ch'{word_clause} is one quick burst of air, like in the "
-        "English word 'chip', not a soft 's' or 'sh'."
+        "The '{sound}'{word_clause} is one quick burst of air, like in "
+        "the English word 'chip', not a soft 's' or 'sh'."
     ),
     "yeismo": (
-        "The 'll'/'y'{word_clause} sounds like the English 'y' in 'yes', "
-        "a short, soft sound."
+        "The '{sound}'{word_clause} sounds like the English 'y' in "
+        "'yes', a short, soft sound."
     ),
     "stop_consonant": (
-        "Between vowels, 'b'/'d'/'g'{word_clause} softens: don't fully "
+        "Between vowels, the '{sound}'{word_clause} softens: don't fully "
         "close your lips or tongue, let a little air through, like a "
         "relaxed version of the sound."
     ),
     "stop_consonant_initial": (
-        "At the start of a word, 'b'/'d'/'g'{word_clause} does close "
-        "fully, but without the puff of air English uses. Keep it soft "
+        "The '{sound}'{word_clause} does close fully at the start of a "
+        "word, but without the puff of air English uses. Keep it soft "
         "and direct."
     ),
     "unaspirated_stop": (
-        "In Spanish, 'p'/'t'/'k'{word_clause} doesn't carry the puff of "
-        "air it does in English. Try saying it in front of your hand and "
+        "The '{sound}'{word_clause} shouldn't carry the puff of air it "
+        "would in English. Try saying it in front of your hand and "
         "notice that almost no air comes out, unlike in English."
     ),
     "l_sound": (
-        "The 'l'{word_clause} is made with the tip of your tongue "
+        "The '{sound}'{word_clause} is made with the tip of your tongue "
         "touching just behind your upper front teeth, a clear, light "
         "sound - not the darker, heavier 'l' English uses at the end of "
         "words."
     ),
     "m_sound": (
-        "The 'm'{word_clause} is made by closing your lips fully and "
-        "letting the sound out through your nose, like a short hum."
+        "The '{sound}'{word_clause} is made by closing your lips fully "
+        "and letting the sound out through your nose, like a short hum."
     ),
     "n_sound": (
-        "The 'n'{word_clause} is made with the tip of your tongue "
+        "The '{sound}'{word_clause} is made with the tip of your tongue "
         "touching just behind your upper front teeth, not in the middle "
         "of the roof of your mouth."
     ),
     "f_sound": (
-        "The 'f'{word_clause} is made with your lower lip touching your "
-        "upper teeth, letting air out without using your voice, like a "
-        "soft puff of air."
+        "The '{sound}'{word_clause} is made with your lower lip touching "
+        "your upper teeth, letting air out without using your voice, "
+        "like a soft puff of air."
     ),
     "x_ks_sound": (
-        "The 'x'{word_clause} sounds like 'ks': a quick 'k' immediately "
-        "followed by an 's', without aspirating the 'k'."
+        "The '{sound}'{word_clause} sounds like 'ks': a quick 'k' "
+        "immediately followed by an 's', without aspirating the 'k'."
     ),
     "vowel_purity": (
-        "Spanish vowels{word_clause} are pure and short: don't stretch "
-        "them out or turn them into a diphthong the way English does "
+        "The '{sound}'{word_clause} should be pure and short: don't "
+        "stretch it out or turn it into a diphthong the way English does "
         "(for example, 'o' isn't 'oh-oo')."
     ),
     "glide": (
-        "The glide{word_clause} (like 'ue' or 'ia') should be said "
-        "quickly, blending the two vowels into a single syllable."
+        "The '{sound}'{word_clause} should be said quickly, blending "
+        "into a single syllable rather than two separate sounds."
     ),
     "sibilant_s": (
-        "The 's'{word_clause} should be a clear, steady hiss - don't "
-        "breathe it into an 'h' sound."
+        "The '{sound}'{word_clause} should be a clear, steady hiss - "
+        "don't breathe it into an 'h' sound."
     ),
     "general": (
-        "Repeat the word{word_clause} slowly, sounding out each letter "
-        "before saying it again at normal speed."
+        "The '{sound}'{word_clause} wasn't quite right. Repeat the word "
+        "slowly, sounding out each letter before saying it again at "
+        "normal speed."
     ),
     "stress": (
         "Check the stress on the word{word_clause}: make sure you're "
@@ -221,9 +222,14 @@ def classify_position(entries, i, dialect):
 
 
 # ---------------------------------------------------------------------------
-# 3. Helpers to find the word an error occurred in, for the {word} clause.
+# 3. Helpers to pinpoint exactly which letters failed, where in the word,
+#    for a precise "the final 'e' in 'elefante'" style clause.
 # ---------------------------------------------------------------------------
-def _word_containing(entries, i):
+def _word_bounds(entries, i):
+    """Return (start_index, end_index, word_text) for the word containing
+    position i, using the same contiguous-alphabetic-run definition as
+    before, but also handing back the start/end indices so callers can
+    tell where within the word a given chunk sits."""
     start = i
     while start > 0 and entries[start - 1][0].strip() and entries[start - 1][0].isalpha():
         start -= 1
@@ -231,11 +237,77 @@ def _word_containing(entries, i):
     while end + 1 < len(entries) and entries[end + 1][0].isalpha():
         end += 1
     word = "".join(e[0] for e in entries[start:end + 1] if e[0].isalpha())
-    return word or None
+    return start, end, (word or None)
+
+
+def _word_containing(entries, i):
+    _, _, word = _word_bounds(entries, i)
+    return word
 
 
 def _word_clause(word):
     return f" in '{word}'" if word else ""
+
+
+def _locate(entries, chunk):
+    """Build (sound, clause) for a chunk of failed positions: `sound` is
+    the exact letters that failed (e.g. 'e', 'rr'), and `clause` pinpoints
+    where in the word they are, e.g. " at the end of 'elefante'" instead
+    of the old generic " in 'elefante'"."""
+    start, end, word = _word_bounds(entries, chunk[0])
+    sound = "".join(entries[i][0] for i in chunk)
+
+    if word is None:
+        return sound, ""
+    if chunk[0] == start and chunk[-1] == end:
+        # the chunk covers the entire word - no finer position to give
+        clause = f" in '{word}'"
+    elif chunk[0] == start:
+        clause = f" at the start of '{word}'"
+    elif chunk[-1] == end:
+        clause = f" at the end of '{word}'"
+    else:
+        clause = f" in the middle of '{word}'"
+    return sound, clause
+
+
+# ---------------------------------------------------------------------------
+# 4. Main entry point.
+# ---------------------------------------------------------------------------
+def _group_into_chunks(indices):
+    """Group a sorted list of position indices into runs of consecutive
+    positions - e.g. error positions [2,3,4,9,10,15] -> [[2,3,4],[9,10],[15]].
+    Each run typically corresponds to one mispronounced sound cluster
+    (e.g. both letters of 'rr', or a single wrong vowel)."""
+    if not indices:
+        return []
+    chunks = [[indices[0]]]
+    for idx in indices[1:]:
+        if idx == chunks[-1][-1] + 1:
+            chunks[-1].append(idx)
+        else:
+            chunks.append([idx])
+    return chunks
+
+
+def _chunk_category(entries, chunk, dialect):
+    """A chunk's category is whichever category is most common among its
+    positions (almost always all positions in a chunk share one category,
+    e.g. both letters of 'rr' classify as trilled_r; ties break to the
+    first position)."""
+    cats = [classify_position(entries, i, dialect) for i in chunk]
+    return Counter(cats).most_common(1)[0][0]
+
+
+def _chunk_heard(entries, chunk):
+    """Return what Whisper heard for this chunk, or None if no Whisper
+    data was recorded for any position in it. Usually all positions in a
+    chunk share the same heard text (same diff span)."""
+    for i in chunk:
+        heard = entries[i][4]
+        if heard is not None:
+            return heard
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -244,26 +316,44 @@ def _word_clause(word):
 def generate_feedback(output, sentence="", dialect="latam"):
     """
     output: the list returned by pronunciationChecking.py
-            ([ortho, "True"/"False", "True"/"False", ipa_letter] tuples).
-            The 4th element is optional for backward compatibility; if
-            missing, every error falls into the "general" category.
+            ([ortho, "True"/"False", "True"/"False", ipa_letter, heard_ipa]
+            tuples). The 4th (ipa_letter) and 5th (heard_ipa) elements are
+            optional for backward compatibility. heard_ipa is None when no
+            Whisper data is available for that position, "" when Whisper's
+            transcript appears to be missing the sound entirely, or the
+            actual heard text for a genuine substitution.
     Returns a dict:
         {
-            "coach_tip": str,            # deterministic feedback message
-            "category": str,             # winning category name
+            "coach_tip": str,            # all per-chunk tips joined, ready
+                                          # to drop straight into the
+                                          # existing frontend HTML block
+            "tips": [                    # structured, one entry per
+                {                        # distinct mispronounced chunk
+                    "category": str,
+                    "word": str | None,
+                    "sound": str,
+                    "heard": str | None,
+                    "tip": str,
+                }, ...
+            ],
+            "category": str,             # category of the first chunk,
+                                          # kept for backward-compat logging
             "error_counts": {cat: n},    # full tally, for analytics/tests
             "stress_error": bool,
         }
     """
     entries = []
     for item in output:
-        item = list(item) + [""] * (4 - len(item))  # pad missing ipa_letter
-        ortho, correct_str, stressed_str, ipa_letter = item[0], item[1], item[2], item[3]
+        item = list(item)
+        while len(item) < 5:
+            item.append(None)
+        ortho, correct_str, stressed_str, ipa_letter, heard_ipa = item[0], item[1], item[2], item[3], item[4]
         entries.append((
             ortho,
             str(correct_str).strip().lower() != "false",
             str(stressed_str).strip().lower() != "false",
-            ipa_letter,
+            ipa_letter or "",
+            heard_ipa,
         ))
 
     error_indices = [
@@ -278,6 +368,7 @@ def generate_feedback(output, sentence="", dialect="latam"):
     if not error_indices and not stress_error_indices:
         return {
             "coach_tip": CATEGORY_TIPS["perfect"],
+            "tips": [],
             "category": "perfect",
             "error_counts": {},
             "stress_error": False,
@@ -288,28 +379,51 @@ def generate_feedback(output, sentence="", dialect="latam"):
         tip = CATEGORY_TIPS["stress"].format(word_clause=_word_clause(word))
         return {
             "coach_tip": tip,
+            "tips": [{"category": "stress", "word": word, "tip": tip}],
             "category": "stress",
             "error_counts": {"stress": len(stress_error_indices)},
             "stress_error": True,
         }
 
-    categories = [classify_position(entries, i, dialect) for i in error_indices]
-    counts = Counter(categories)
-    top_category, _ = counts.most_common(1)[0]
+    chunks = _group_into_chunks(error_indices)
 
-    # Use the first error matching the winning category for the {word} clause.
-    example_index = next(
-        i for i, cat in zip(error_indices, categories) if cat == top_category
-    )
-    word = _word_containing(entries, example_index)
+    tips = []
+    seen = set()  # dedupe identical (category, sound, clause) across chunks
+    counts = Counter()
 
-    tip = CATEGORY_TIPS.get(top_category, CATEGORY_TIPS["general"]).format(
-        word_clause=_word_clause(word)
-    )
+    for chunk in chunks:
+        category = _chunk_category(entries, chunk, dialect)
+        counts[category] += 1
+        sound, clause = _locate(entries, chunk)
+        word = _word_containing(entries, chunk[0])
+        heard = _chunk_heard(entries, chunk)
+
+        key = (category, sound, clause, heard)
+        if key in seen:
+            continue
+        seen.add(key)
+
+        base_tip = CATEGORY_TIPS.get(category, CATEGORY_TIPS["general"]).format(
+            sound=sound, word_clause=clause
+        )
+
+        if heard is not None and heard != sound:
+            if heard == "":
+                contrast = f"You didn't pronounce the '{sound}'{clause} at all. "
+            else:
+                contrast = f"You said '{heard}' instead of '{sound}'{clause}. "
+            tip_text = contrast + base_tip
+        else:
+            tip_text = base_tip
+
+        tips.append({"category": category, "word": word, "sound": sound, "heard": heard, "tip": tip_text})
+
+    coach_tip = "<br><br>".join(t["tip"] for t in tips)
 
     return {
-        "coach_tip": tip,
-        "category": top_category,
+        "coach_tip": coach_tip,
+        "tips": tips,
+        "category": tips[0]["category"] if tips else "general",
         "error_counts": dict(counts),
         "stress_error": bool(stress_error_indices),
     }

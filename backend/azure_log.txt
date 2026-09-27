@@ -1,0 +1,1116 @@
+[720337]: 55227ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:677 CSpxAudioStreamSession::AddRecognizer
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46099008; name='UnsupportedV2ServiceProperties'; value=''
+[720337]: 55227ms SPX_TRACE_INFO:  handle_table.h:319 Creating handle table counter for type id=733483882, name=ISpxRecognizer in manager 000001FD13AC8150
+[720337]: 55227ms SPX_TRACE_FUNCTION:  handle_table.h:331 CSpxSharedPtrHandleTableManager::CreateHandleTable
+[720337]: 55227ms SPX_TRACE_INFO:  handle_table.h:38 Creating handle table counter for type id=733483882, name=ISpxRecognizer
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD46098A50
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxRecognizer, h=0x000001FD46098A50, p=0x000001FD46098A50, tot=1
+[720337]: 55227ms SPX_DBG_TRACE_SCOPE_EXIT:  speechapi_c_factory.cpp:219 recognizer_create_speech_recognizer_from_source_lang_config
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD46099008
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxNamedProperties, h=0x000001FD46099008, p=0x000001FD46099008, tot=3
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46C38E68
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxSourceLanguageConfig, h=0x000001FD46C38E68, p=0x000001FD46C38E68, tot=0
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxPronunciationAssessmentConfig' as '952215491'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46C38DF8; name='PronunciationAssessment_Json'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA"}'
+[720337]: 55227ms SPX_TRACE_INFO:  handle_table.h:319 Creating handle table counter for type id=952215491, name=ISpxPronunciationAssessmentConfig in manager 000001FD13AC8150
+[720337]: 55227ms SPX_TRACE_FUNCTION:  handle_table.h:331 CSpxSharedPtrHandleTableManager::CreateHandleTable
+[720337]: 55227ms SPX_TRACE_INFO:  handle_table.h:38 Creating handle table counter for type id=952215491, name=ISpxPronunciationAssessmentConfig
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD46C38E68
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxPronunciationAssessmentConfig, h=0x000001FD46C38E68, p=0x000001FD46C38E68, tot=1
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD46C38DF8
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxNamedProperties, h=0x000001FD46C38DF8, p=0x000001FD46C38DF8, tot=4
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46C38DF8; name='PronunciationAssessment_Json'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA"}'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46C38DF8; name='PronunciationAssessment_Params'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA","dimension":"Comprehensive"}'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46C38DF8; name='PronunciationAssessment_Params'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA","dimension":"Comprehensive"}'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='PronunciationAssessment_Params'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA","dimension":"Comprehensive"}'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SpeechServiceResponse_RequestSnr'; value='true'
+[720337]: 55227ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46099008; name='SPEECH-RecoMode'; value=''
+[720337]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SPEECH-RecoMode'; value='INTERACTIVE'
+[720337]: 55228ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:847 CSpxAudioStreamSession::RecognizeAsync
+[720337]: 55228ms SPX_TRACE_INFO:  handle_table.h:319 Creating handle table counter for type id=429707311, name=CSpxAsyncOp<std::shared_ptr<ISpxRecognitionResult>> in manager 000001FD13AC8150
+[720337]: 55228ms SPX_TRACE_FUNCTION:  handle_table.h:331 CSpxSharedPtrHandleTableManager::CreateHandleTable
+[720337]: 55228ms SPX_TRACE_INFO:  handle_table.h:38 Creating handle table counter for type id=429707311, name=CSpxAsyncOp<std::shared_ptr<ISpxRecognitionResult>>
+[720337]: 55228ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD43F18EF0
+[720337]: 55228ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=CSpxAsyncOp<std::shared_ptr<ISpxRecognitionResult>>, h=0x000001FD43F18EF0, p=0x000001FD43F18EF0, tot=1
+[806046]: 55228ms SPX_TRACE_INFO:  thread_service.cpp:96 Started thread Background with ID [336056]
+[336056]: 55228ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:880 *** CSpxAudioStreamSession::RecognizeAsync kicked-off THREAD started ***
+[336056]: 55228ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1134 CSpxAudioStreamSession::StartRecognizing
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1135 [000001FD46096480]CSpxAudioStreamSession::StartRecognizing
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3436 [000001FD46096480]CSpxAudioStreamSession::TryChangeState: recoKind/sessionState: 0/0 => 3/1
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1177 [000001FD46096480]CSpxAudioStreamSession::StartRecognizing:  Now WaitForPumpSetFormatStart ...
+[336056]: 55228ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:3017 CSpxAudioStreamSession::StartAudioPump
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3018 [000001FD46096480]CSpxAudioStreamSession::StartAudioPump:  RecognitionKind 3 | m_audioPump [000001FD43EBF870]
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1404 [000001FD46096480]CSpxAudioStreamSession::FireSessionStartedEvent: ...
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1415 [000001FD46096480]CSpxAudioStreamSession::FireSessionStartedEvent: Firing SessionStarted event: SessionId: 9a4f7125aee5471bb360a96dff294d57
+[336056]: 55228ms SPX_TRACE_INFO:  thread_service.cpp:96 Started thread User with ID [592145]
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-SegmentationMaximumTimeMs'; value='0'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-MaxBufferSizeMs'; value='66000'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-BufferSizePercentSwitchToLowRate'; value='50'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-BufferSizePercentSwitchToHighRate'; value='9'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:106 [000001FD480A0FA0] Is VAD Gating = 0, Is RNNT reco engine = 0, Is conversation transcriber = 0, Is meeting transcriber = 0, Is async transcriber  = 0, fastLane = 5000 msec (160000 bytes), maxDuration = 66000 msec, highDuration = 33000 msec, lowDuration = 5940 msec, lowRate = 100%, highRate = 200%
+[336056]: 55228ms SPX_DBG_TRACE_FUNCTION:  audio_buffer.cpp:92 PcmAudioBuffer::NewTurn
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='IsKeywordAndSpeechRecognizer'; value='false'
+[336056]: 55228ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:2703 CSpxAudioStreamSession::EnsureInitRecoEngineAdapter
+[592145]: 55228ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:2707 CSpxAudioStreamSession::EnsureInitRecoEngineAdapter EnsureResetEngineEngineAdapterComplete
+[336056]: 55228ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:2812 CSpxAudioStreamSession::EnsureResetEngineEngineAdapterComplete
+[336056]: 55228ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:2731 CSpxAudioStreamSession::InitRecoEngineAdapter
+[592145]: 55228ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxSessionEventArgs' as '418547108'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxUspRecoEngineAdapterRetry_OffsetFixupWrapper' as '806006714'
+[592145]: 55228ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3104 [000001FD46096480]CSpxAudioStreamSession::StartAudioPump: Starting pump[000001FD43EBF870]...
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxBufferData' as '705421989'
+[336056]: 55228ms SPX_TRACE_VERBOSE:  buffer_data.cpp:118 [000001FD46C381B0]CSpxBufferData::EnsureInitRingBuffer - Init
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxBlockingReadWriteRingBuffer' as '956428994'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_NumberOfChannelsForCapture'; value='1'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_SampleRateForCapture'; value='16000'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_BitsPerSampleForCapture'; value='16'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxAudioProcessorWriteToAudioSourceBuffer' as '354155511'
+[336056]: 55228ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:111 [000001FD43E4D7B0]CSpxAudioPump::StartPump():
+[336056]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:534 [000001FD43E4D7B0]CSpxAudioPump::WaitForPumpStart() ... pre m_cv.wait_for()
+[655333]: 55229ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_pump.cpp:173 *** AudioPump THREAD started! ***
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:176 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): getting format from reader... 
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:186 CSpxAudioPump::PumpThread(): setting format on processor...
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:208 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): allocating our first buffer
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:287 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): Starting loop ... => frame size: 3200 | wFormatTag: 'PCM'| nChannels: 1 | nSamplesPerSec:  16000 | nAvgBytesPerSec: 32000 | nBlockAlign: 2 | wBitsPerSample: 16 | cbSize: 0 
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:252 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(), checkAndChangeState: changing states as requested: 'Idle' => 'Processing'
+[336056]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:540 [000001FD43E4D7B0]CSpxAudioPump::WaitForPumpStart() ... post m_cv.wait_for(); state='Processing' (requestedState='Processing')
+[655333]: 55229ms SPX_TRACE_INFO:  wav_file_reader.cpp:256 AUDIO Data Chunk @44 length=99840
+[336056]: 55229ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:3017 CSpxAudioStreamSession::StartAudioPump
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55229ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1134 CSpxAudioStreamSession::StartRecognizing
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxBufferProperties' as '809583448'
+[336056]: 55229ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:880 *** CSpxAudioStreamSession::RecognizeAsync kicked-off THREAD stopped ***
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxReadWriteRingBuffer' as '956428994'
+[336056]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:403 [000001FD46096480]CSpxAudioStreamSession::SetFormat: format != nullptr
+[655333]: 55229ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxReadWriteRingBuffer' as '956428994'
+[336056]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3436 [000001FD46096480]CSpxAudioStreamSession::TryChangeState: recoKind/sessionState: 3/1 => 3/2
+[336056]: 55229ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:408 [000001FD46096480]CSpxAudioStreamSession::SetFormat: Now ProcessingAudio ...
+[336056]: 55229ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:3249 CSpxAudioStreamSession::InformAdapterSetFormatStarting
+[655333]: 55229ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6881002Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxUspRecoEngineAdapterRetry' as '806006714'
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 3200, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter_retry.cpp:22 CSpxUspRecoEngineAdapterRetry::InitDelegatePtr
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:49 CSpxUspRecoEngineAdapter::CSpxUspRecoEngineAdapter
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:50 CSpxUspRecoEngineAdapter::CSpxUspRecoEngineAdapter: this=0x000001FD45FA42C0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:49 CSpxUspRecoEngineAdapter::CSpxUspRecoEngineAdapter
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxUspRecoEngineAdapter' as '806006714'
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6881998Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:63 CSpxUspRecoEngineAdapter::Init
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:64 CSpxUspRecoEngineAdapter::Init: this=0x000001FD45FA42C0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 6400, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='CARBON-INTERNAL-DumpAudioToDir'; value=''
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:63 CSpxUspRecoEngineAdapter::Init
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6882800Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter_retry.cpp:22 CSpxUspRecoEngineAdapterRetry::InitDelegatePtr
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:121 CSpxUspRecoEngineAdapter::SetAdapterMode: singleShot=1
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 9600, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:236 CSpxUspRecoEngineAdapter::SetFormat
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:237 CSpxUspRecoEngineAdapter::SetFormat: this=0x000001FD45FA42C0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:248 CSpxUspRecoEngineAdapter::SetFormat
+  wFormatTag:      PCM
+  nChannels:       1
+  nSamplesPerSec:  16000
+  nAvgBytesPerSec: 32000
+  nBlockAlign:     2
+  wBitsPerSample:  16
+  cbSize:          0
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6884453Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 0/0 => 1/0 USP-START
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:278 CSpxUspRecoEngineAdapter::SetFormat: (0x000001FD45FA42C0)->PrepareFirstAudioReadyState()
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 12800, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3301 CSpxUspRecoEngineAdapter::PrepareCompressionCodec: Prepare compression codec.
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-Compression-Codec-Module'; value=''
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3363 CSpxUspRecoEngineAdapter::PrepareFirstAudioReadyState: (0x000001FD45FA42C0)->PrepareCompressionCodec() result:        4. Sending the audio uncompressed
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6885314Z, size:3200.
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AZAC-SDK-PROGRAMMING-LANGUAGE'; value='Python'
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 16000, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6886199Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='HttpHeader#User-agent'; value='SpeechSDK-Python/1.50.0 Windows Client 10'
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:378 CSpxUspRecoEngineAdapter::UspInitialize: this=0x000001FD45FA42C0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxUspCallbackWrapper' as '710381509'
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 19200, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SessionId'; value='9a4f7125aee5471bb360a96dff294d57'
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1846 CSpxAudioStreamSession::GetScenarioCount: countSpeech=1; countTranslation=0; countDialog=0, countConversationTranscriber=0, countConversationTranscriberV2=0, countMeetingTranscriber=0, countLanguageId=0
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6887771Z, size:3200.
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-Endpoint'; value='https://eastus.api.cognitive.microsoft.com/'
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:548 CSpxUspRecoEngineAdapter::SetUspEndpoint: Using Custom endpoint: https://eastus.api.cognitive.microsoft.com/
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 22400, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:867 CSpxUspRecoEngineAdapter::SetUspEndpointDefaultSpeechService: Endpoint type: Speech.
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-RecoLanguage'; value='es-MX'
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6888633Z, size:3200.
+[336056]: 55230ms SPX_TRACE_INFO:  usp_reco_engine_adapter.cpp:1191 SpeechServiceConnection_LanguageIdMode not set or has invalid value .
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:725 CSpxUspRecoEngineAdapter::SetUspLanguageIdModeAndPriority: languageIdMode=0, languageIdPriority=0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 25600, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-RecoMode'; value='INTERACTIVE'
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:699 CSpxUspRecoEngineAdapter::SetUspRecoMode: recoMode=0
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-USPConnectPollingInterval'; value=''
+[655333]: 55230ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6889657Z, size:3200.
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55230ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 28800, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6891566Z, size:3200.
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 32000, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6892446Z, size:3200.
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55230ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-USPPollingInterval'; value=''
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 35200, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:674 CSpxUspRecoEngineAdapter::SetUspEndpoint: Setting Websocket Connect Polling interval to 10 ms
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6893394Z, size:3200.
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-USPRunPollingInterval'; value=''
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:686 CSpxUspRecoEngineAdapter::SetUspEndpoint: Setting Websocket Run Polling interval to 10 ms
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 38400, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-SubscriptionKey'; value='**********************************************************************************kA'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6894224Z, size:3200.
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::FindPrefix: this=000001FD45FA4330; name='User-agent'; value='SpeechSDK-Python/1.50.0 Windows Client 10'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 41600, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AZAC-SDK-PROGRAMMING-LANGUAGE'; value='Python'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6895194Z, size:3200.
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AudioConfig_AudioSource'; value='File'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 44800, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AudioConfig_SampleRateForCapture'; value='16000'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AudioConfig_BitsPerSampleForCapture'; value='16'
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6896067Z, size:3200.
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='AudioConfig_NumberOfChannelsForCapture'; value='1'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 48000, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxUspConnection' as '792041254'
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55231ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:141 CSpxUspConnection::SetConfiguration Set UspConnection Configuration with SessionId: 9a4f7125aee5471bb360a96dff294d57
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6896963Z, size:3200.
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:513 Microsoft::CognitiveServices::Speech::USP::CSpxUspConnection::Connect: entering...
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 51200, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:530 Adding subscription key headers
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:565 Set a user defined HTTP header 'User-agent':'SpeechSDK-Python/1.50.0 Windows Client 10'
+[336056]: 55231ms SPX_TRACE_SCOPE_ENTER:  usp_connection.cpp:205 Microsoft::CognitiveServices::Speech::USP::CSpxUspConnection::ConstructConnectionUrl
+[655333]: 55231ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:217 Endpoint specified.
+[336056]: 55231ms SPX_DBG_TRACE_INFO:  usp_connection.cpp:239 Path Specified: 
+[336056]: 55231ms SPX_DBG_TRACE_INFO:  usp_connection.cpp:240 Query Parameters Specified: 
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:248 Building endpoint from host
+[336056]: 55231ms SPX_TRACE_SCOPE_EXIT:  usp_connection.cpp:205 Microsoft::CognitiveServices::Speech::USP::CSpxUspConnection::ConstructConnectionUrl
+[336056]: 55231ms SPX_TRACE_INFO:  usp_connection.cpp:583 Secure connection requested, but the scheme is not WSS. Changing to WSS.
+[336056]: 55232ms SPX_TRACE_INFO:  usp_connection.cpp:594 connectionUrl=wss://eastus.api.cognitive.microsoft.com/stt/speech/universal/v2
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxTelemetry' as '151041793'
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxQueuingWebSocket' as '482598724'
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_queue_delegate.cpp:54 CSpxQueuingWebSocket::InitDelegatePtr
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxRedirectingWebSocket' as '482598724'
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_queue_delegate.cpp:54 CSpxQueuingWebSocket::InitDelegatePtr
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_redirect_delegate.cpp:42 CSpxRedirectingWebSocket::InitDelegatePtr
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD4208D2F0; name='service.transport.type'; value='core'
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket.cpp:228 CSpxWebSocket::CSpxWebSocket
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket.cpp:228 CSpxWebSocket::CSpxWebSocket
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxWebSocket' as '482598724'
+[336056]: 55232ms SPX_TRACE_INFO:  resource_manager_transport_factory_impl.h:57 Storing HTTP platform teardown function
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_redirect_delegate.cpp:42 CSpxRedirectingWebSocket::InitDelegatePtr
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_redirect_delegate.cpp:20 CSpxRedirectingWebSocket::Connect
+[336056]: 55232ms SPX_TRACE_FUNCTION:  web_socket.cpp:296 CSpxWebSocket::Connect
+[336056]: 55232ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:31 WebSocketAdapter::UwsWebSocket::UwsWebSocket
+[336056]: 55232ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:31 WebSocketAdapter::UwsWebSocket::UwsWebSocket
+[336056]: 55232ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:43 WebSocketAdapter::UwsWebSocket::Initialize
+[336056]: 55232ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:43 WebSocketAdapter::UwsWebSocket::Initialize
+[336056]: 55232ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_redirect_delegate.cpp:20 CSpxRedirectingWebSocket::Connect
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SPEECH-ConnectionUrl'; value='wss://eastus.api.cognitive.microsoft.com/stt/speech/universal/v2'
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1249 speech.config {"context":{"system":{"version":"1.50.0","name":"SpeechSDK","build":"Windows-x64","lang":"Python"},"os":{"name":"Client","version":"10","platform":"Windows"},"audio":{"source":{"type":"File","model":"","samplerate":"16000","bitspersample":"16","channelcount":"1"}}}}
+[655333]: 55231ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6897911Z, size:3200.
+[336056]: 55232ms SPX_TRACE_INFO:  usp_connection.cpp:830 Create requestId  for messageType 0
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 0 bytes (0 msec)
+[336056]: 55232ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 54400, unacknowledgedAudioDuration = 0 msec, packetAudioDelay = 0 msec
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:236 CSpxUspRecoEngineAdapter::SetFormat
+[336056]: 55232ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:3249 CSpxAudioStreamSession::InformAdapterSetFormatStarting
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 1/0 => 2/1000 
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:323 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0)->PrepareUspAudioStream() ... size=3200
+[655333]: 55232ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6910198Z, size:3200.
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-RecoMode'; value='INTERACTIVE'
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[336056]: 55232ms SPX_TRACE_INFO:  usp_reco_engine_adapter.cpp:2729 Recognition mode INTERACTIVE.
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 57600, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[336056]: 55232ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SPEECH-RecoLanguage'; value='es-MX'
+[655333]: 55232ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55232ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6911088Z, size:3200.
+[336056]: 55233ms SPX_TRACE_INFO:  usp_reco_engine_adapter.cpp:2475 No target languages specified for translation.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 60800, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[336056]: 55233ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='PronunciationAssessment_Params'; value='{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA","dimension":"Comprehensive"}'
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6911912Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 64000, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[336056]: 55233ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='SpeechServiceResponse_RequestSnr'; value='true'
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55233ms SPX_TRACE_INFO:  usp_reco_engine_adapter.cpp:3018 DetailedFormat: 0, WordLevelTimestamps: 0
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6912725Z, size:3200.
+[336056]: 55233ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1336 speech.context='{"phraseDetection":{"mode":"INTERACTIVE","language":"es-MX","enrichment":{"pronunciationAssessment":{"referenceText":"Pepe vende tomates.","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA","dimension":"Comprehensive"}}},"audio":{"streams":{"1":null}},"phraseOutput":{"format":"Detailed","detailed":{"options":["WordTimings","PronunciationAssessment","SNR"]}}}'
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 67200, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[336056]: 55233ms SPX_TRACE_INFO:  usp_connection.cpp:677 RequestId: 'b30a7c10855b4bbbbef980b9d41cc219'
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55233ms SPX_TRACE_INFO:  usp_connection.cpp:830 Create requestId b30a7c10855b4bbbbef980b9d41cc219 for messageType 1
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6913519Z, size:3200.
+[336056]: 55233ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 70400, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[336056]: 55233ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 44)
+[336056]: 55233ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:2, Write 44 bytes audio data.
+[336056]: 55233ms SPX_TRACE_INFO:  usp_connection.cpp:867 The current speech request id is b30a7c10855b4bbbbef980b9d41cc219
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[336056]: 55233ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6914442Z, size:3200.
+[336056]: 55233ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[336056]: 55233ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:2, Write 3200 bytes audio data.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 73600, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6915725Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 76800, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6916844Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 80000, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6917681Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 83200, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6918452Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 86400, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6919202Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 89600, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6919963Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 92800, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55233ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6920697Z, size:3200.
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55233ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 96000, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 3200
+[655333]: 55234ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6921488Z, size:3200.
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 99200, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55234ms SPX_TRACE_INFO:  wav_file_reader.cpp:300 AUDIO Data chunk read - NO MORE DATA!! Requested: 0, Actual: 0 (End of stream)
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 640
+[655333]: 55234ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6922428Z, size:640.
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 99840, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:464 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): read frame duration: 0 ms => sending audio buffer size 0
+[655333]: 55234ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:483 Received audio chunk: time: 2026-09-27T16:30:42.6923044Z, size:0.
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:497 CSpxAudioStreamSession::ProcessAudio: Non-acknowledged size = 3200 bytes (100 msec)
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session_throttle_logic.cpp:167 [000001FD480A0FA0] m_bytesTransited = 99840, unacknowledgedAudioDuration = 100 msec, packetAudioDelay = 0 msec
+[655333]: 55234ms SPX_TRACE_INFO:  audio_pump.cpp:479 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): m_reader->Read() read ZERO (0) bytes... Indicating end of stream based input.
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:252 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(), checkAndChangeState: changing states as requested: 'Processing' => 'Idle'
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:265 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): checkAndChangeState: about to exit the while loop, pre-SetFormat(nullptr)
+[655333]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:270 [000001FD43E4D7B0]CSpxAudioPump::PumpThread(): checkAndChangeState: about to exit the while loop, post-SetFormat(nullptr)
+[655333]: 55234ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_pump.cpp:173 *** AudioPump THREAD stopped! ***
+[336056]: 55233ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:327 CSpxUspRecoEngineAdapter::ProcessAudio: site->AdapterStartingTurn()
+[336056]: 55234ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:1874 CSpxAudioStreamSession::AdapterStartingTurn
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55234ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55234ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55234ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55234ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55234ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55234ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55234ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:4, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:5, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:5, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55235ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:5, Write 3200 bytes audio data.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55235ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket.cpp:868 CSpxWebSocket::DoWork: [000001FD420FCD20] open transport.
+[336056]: 55235ms SPX_TRACE_INFO:  web_socket.cpp:518 Start to open websocket. WebSocket: [000001FD420FCD20], wsio handle: 000001FD481D70A0
+[336056]: 55235ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:149 WebSocketAdapter::UwsWebSocket::Open
+[336056]: 55235ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1809 Opening underlying IO for WebSocket connection to eastus.api.cognitive.microsoft.com:443
+[336056]: 55235ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:1217 Opening underlying IO for TLS connection to eastus.api.cognitive.microsoft.com
+[336056]: 55236ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:299 Starting DNS lookup for eastus.api.cognitive.microsoft.com:443
+[336056]: 55255ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:324 DNS resolved eastus.api.cognitive.microsoft.com to 20.232.91.180, connecting to eastus.api.cognitive.microsoft.com:443
+[336056]: 55304ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:349 TCP connection to eastus.api.cognitive.microsoft.com:443 established successfully.
+[336056]: 55304ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:405 Underlying IO opened for eastus.api.cognitive.microsoft.com, sending TLS client hello
+[336056]: 55309ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:353 TLS client hello sent for eastus.api.cognitive.microsoft.com (190 bytes), waiting for server response
+[336056]: 55310ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:149 WebSocketAdapter::UwsWebSocket::Open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:79, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=3200
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 3200)
+[336056]: 55310ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 3200 bytes audio data.
+[336056]: 55310ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:332 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Sending Audio ... size=640
+[336056]: 55310ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1399 CSpxUspRecoEngineAdapter::UspWriteActual(..., 640)
+[336056]: 55311ms SPX_TRACE_INFO:  usp_connection.cpp:843 TS:80, Write 640 bytes audio data.
+[336056]: 55311ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:337 CSpxUspRecoEngineAdapter::ProcessAudio: (0x000001FD45FA42C0) Flushing Audio ... size=0 USP-FLUSH
+[336056]: 55311ms SPX_TRACE_INFO:  usp_connection.cpp:883 TS:80, Flush audio buffer.
+[336056]: 55311ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:78 Queuing message until socket is open
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:648 [000001FD46096480]CSpxAudioStreamSession::ProcessNextAudio: done processing all audio chunks
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:403 [000001FD46096480]CSpxAudioStreamSession::SetFormat: format == nullptr
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 3/2 doesn't match
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3436 [000001FD46096480]CSpxAudioStreamSession::TryChangeState: recoKind/sessionState: 3/2 => 3/6
+[336056]: 55311ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:424 [000001FD46096480]CSpxAudioStreamSession::SetFormat: Have seen the end of the stream on the client, processing audio leftovers ...
+[336056]: 55436ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:669 TLS handshake completed successfully with eastus.api.cognitive.microsoft.com
+[336056]: 55436ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:788 Underlying IO opened successfully for eastus.api.cognitive.microsoft.com:443, preparing WebSocket upgrade
+[336056]: 55436ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:899 Sending WebSocket upgrade request to eastus.api.cognitive.microsoft.com:443/stt/speech/universal/v2
+[336056]: 55436ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:911 WebSocket upgrade request sent, waiting for response from eastus.api.cognitive.microsoft.com:443
+[336056]: 55502ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1233 Received complete WebSocket upgrade response (245 bytes)
+[336056]: 55502ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1250 Received WebSocket upgrade response with status code 301
+[336056]: 55502ms SPX_TRACE_ERROR: AZ_LOG_ERROR:  uws_client.c:1254 Bad status (301) received in WebSocket Upgrade response
+[336056]: 55502ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:252 WebSocketAdapter::UwsWebSocket::OnWebSocketOpened
+[336056]: 55503ms SPX_TRACE_ERROR:  web_socket.cpp:980 WS [0x000001FD420FCD20] open operation failed with result=14(WS_OPEN_ERROR_BAD_RESPONSE_STATUS), code=301[0x0000012d], time=2026-09-27T16:30:42.9610617Z, details=WS_OPEN_ERROR_BAD_RESPONSE_STATUS
+[336056]: 55503ms SPX_TRACE_ERROR:  web_socket.cpp:681 WS [0x000001FD420FCD20] err reason=3 category=301 status=-32760 retry=Allowed details=Cache-Control: max-age=86400
+Content-Length: 57
+Date: Sun, 27 Sep 2026 16:30:42 GMT
+Location: wss://eastus.stt.speech.microsoft.com/speech/universal/v2
+apim-request-id: 45c0f598-e65b-4cf8-8575-b9d52552b7a0
+
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_redirect_delegate.cpp:73 CSpxRedirectingWebSocket::OnErrorCallback
+[336056]: 55503ms SPX_TRACE_INFO:  web_socket_redirect_delegate.cpp:111 Redirection to wss://eastus.stt.speech.microsoft.com/speech/universal/v2
+[336056]: 55503ms SPX_TRACE_INFO:  web_socket_url_cache.h:41 Caching wss://eastus.api.cognitive.microsoft.com/stt/speech/universal/v2 as wss://eastus.stt.speech.microsoft.com/speech/universal/v2 for 86400 seconds
+[336056]: 55503ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD420FCD20
+[336056]: 55503ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD420FD1E0
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_redirect_delegate.cpp:42 CSpxRedirectingWebSocket::InitDelegatePtr
+[336056]: 55503ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD4208D2F0; name='service.transport.type'; value='core'
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket.cpp:228 CSpxWebSocket::CSpxWebSocket
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket.cpp:228 CSpxWebSocket::CSpxWebSocket
+[336056]: 55503ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxWebSocket' as '482598724'
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_redirect_delegate.cpp:42 CSpxRedirectingWebSocket::InitDelegatePtr
+[336056]: 55503ms SPX_TRACE_FUNCTION:  web_socket.cpp:296 CSpxWebSocket::Connect
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:31 WebSocketAdapter::UwsWebSocket::UwsWebSocket
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:31 WebSocketAdapter::UwsWebSocket::UwsWebSocket
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:43 WebSocketAdapter::UwsWebSocket::Initialize
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:43 WebSocketAdapter::UwsWebSocket::Initialize
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:223 WebSocketAdapter::UwsWebSocket::SetRequestHeader
+[336056]: 55503ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_redirect_delegate.cpp:73 CSpxRedirectingWebSocket::OnErrorCallback
+[336056]: 55503ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:252 WebSocketAdapter::UwsWebSocket::OnWebSocketOpened
+[336056]: 55503ms SPX_TRACE_INFO:  web_socket.cpp:868 CSpxWebSocket::DoWork: [000001FD420FB730] open transport.
+[336056]: 55503ms SPX_TRACE_INFO:  web_socket.cpp:518 Start to open websocket. WebSocket: [000001FD420FB730], wsio handle: 000001FD481D7E60
+[336056]: 55503ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:149 WebSocketAdapter::UwsWebSocket::Open
+[336056]: 55503ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1809 Opening underlying IO for WebSocket connection to eastus.stt.speech.microsoft.com:443
+[336056]: 55503ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:1217 Opening underlying IO for TLS connection to eastus.stt.speech.microsoft.com
+[336056]: 55503ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:299 Starting DNS lookup for eastus.stt.speech.microsoft.com:443
+[336056]: 55608ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:324 DNS resolved eastus.stt.speech.microsoft.com to 135.222.33.254, connecting to eastus.stt.speech.microsoft.com:443
+[336056]: 55656ms SPX_TRACE_INFO: AZ_LOG_INFO:  socketio_win32.c:349 TCP connection to eastus.stt.speech.microsoft.com:443 established successfully.
+[336056]: 55656ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:405 Underlying IO opened for eastus.stt.speech.microsoft.com, sending TLS client hello
+[336056]: 55657ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:353 TLS client hello sent for eastus.stt.speech.microsoft.com (187 bytes), waiting for server response
+[336056]: 55657ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:149 WebSocketAdapter::UwsWebSocket::Open
+[336056]: 55657ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket.cpp:233 CSpxWebSocket::~CSpxWebSocket
+[336056]: 55657ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket.cpp:233 CSpxWebSocket::~CSpxWebSocket
+[336056]: 55657ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:36 WebSocketAdapter::UwsWebSocket::~UwsWebSocket
+[336056]: 55657ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:36 WebSocketAdapter::UwsWebSocket::~UwsWebSocket
+[336056]: 55666ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:2165 Still opening underlying IO for WebSocket to eastus.stt.speech.microsoft.com:443 (elapsed=1 seconds)
+[336056]: 55775ms SPX_TRACE_INFO: AZ_LOG_INFO:  tlsio_schannel.c:669 TLS handshake completed successfully with eastus.stt.speech.microsoft.com
+[336056]: 55775ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:788 Underlying IO opened successfully for eastus.stt.speech.microsoft.com:443, preparing WebSocket upgrade
+[336056]: 55775ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:899 Sending WebSocket upgrade request to eastus.stt.speech.microsoft.com:443/speech/universal/v2
+[336056]: 55775ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:911 WebSocket upgrade request sent, waiting for response from eastus.stt.speech.microsoft.com:443
+[336056]: 55961ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1233 Received complete WebSocket upgrade response (247 bytes)
+[336056]: 55961ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1250 Received WebSocket upgrade response with status code 101
+[336056]: 55961ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1266 WebSocket upgrade successful - connection established to eastus.stt.speech.microsoft.com:443/speech/universal/v2
+[336056]: 55961ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:252 WebSocketAdapter::UwsWebSocket::OnWebSocketOpened
+[336056]: 55961ms SPX_TRACE_INFO:  web_socket.cpp:950 Opening websocket completed. TransportRequest: [000001FD420FB730], wsio handle: 0x000001FD481D7E60, time: 2026-09-27T16:30:43.4192462Z
+[336056]: 55961ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket_queue_delegate.cpp:92 CSpxQueuingWebSocket::OnConnectedCallback
+[336056]: 55961ms SPX_TRACE_INFO:  web_socket_queue_delegate.cpp:94 Connected, forwarding 36 queued messages
+[336056]: 55961ms SPX_TRACE_INFO:  usp_connection.cpp:975 TS:730, OnConnected: connection:0x000001FD419A5210
+[336056]: 55961ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SPEECH-LastConnectedUrl'; value='wss://eastus.stt.speech.microsoft.com/speech/universal/v2'
+[336056]: 55961ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1456 [000001FD46096480]CSpxAudioStreamSession::AdapterConnected to wss://eastus.stt.speech.microsoft.com/speech/universal/v2
+[336056]: 55961ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket_queue_delegate.cpp:92 CSpxQueuingWebSocket::OnConnectedCallback
+[336056]: 55961ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:252 WebSocketAdapter::UwsWebSocket::OnWebSocketOpened
+[592145]: 55961ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4195243Z, TimeInQueue: 728ms, IsBinary: 0, Path: speech.config, Size:359 B
+[592145]: 55961ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxConnectionEventArgs' as '189265475'
+[592145]: 55961ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 0, Path: speech.config, Size:359 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4196531Z, TimeInQueue: 728ms, IsBinary: 0, Path: speech.context, Size:496 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 0, Path: speech.context, Size:496 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4197159Z, TimeInQueue: 728ms, IsBinary: 1, Path: audio, Size:186 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:186 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4197704Z, TimeInQueue: 728ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4198957Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4199784Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4200574Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55961ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4201371Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4201962Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4202515Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4203054Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4203590Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4204129Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4204711Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4205261Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4205795Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4206330Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4206859Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4207384Z, TimeInQueue: 726ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4207935Z, TimeInQueue: 652ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55962ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4346007Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4347706Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4348352Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4348925Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4349283Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4349603Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4349885Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4350155Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4350430Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4350698Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4350966Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55976ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4351236Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55977ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4351509Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55977ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4351779Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 55977ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4352055Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:756 B
+[336056]: 55977ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.4352308Z, TimeInQueue: 666ms, IsBinary: 1, Path: audio, Size:116 B
+[336056]: 56011ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 34ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56014ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 37ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56016ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 39ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56016ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 39ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56063ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 86ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56065ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 88ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56065ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 88ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56065ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 88ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56067ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 90ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56067ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 90ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56068ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 90ms, IsBinary: 1, Path: audio, Size:3316 B
+[336056]: 56068ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 90ms, IsBinary: 1, Path: audio, Size:756 B
+[336056]: 56068ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 90ms, IsBinary: 1, Path: audio, Size:116 B
+[336056]: 56068ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=turn.start, Size=186 B, Time=2026-09-27T16:30:43.5262437Z
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=turn.start
+[336056]: 56068ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56068ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:837 Response Message: path: turn.start, size: 75.
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1162 UspResponseMsg Path: turn.start | msgBuffer: {  "context": {    "serviceTag": "97847c9962f64622adf85c8a678f940e"  }}
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1983 Response: Turn.Start message. Context.ServiceTag: 97847c9962f64622adf85c8a678f940e
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1984 CSpxUspRecoEngineAdapter::OnTurnStart: this=0x000001FD45FA42C0
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 2/1000 => 2/1200 
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  reco_engine_adapter_offset_fixup_wrapper.h:101 CSpxRecoEngineAdapterOffsetFixupWrapper<struct CSpxUspRecoEngineAdapterRetry_OffsetWrapperTraits>::AdapterStartedTurn: m_fixUpInTicks 0 adapterStartOffset 0
+[336056]: 56068ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:1881 CSpxAudioStreamSession::AdapterStartedTurn
+[336056]: 56068ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SPEECH-UspContinuationServiceTag'; value='97847c9962f64622adf85c8a678f940e'
+[336056]: 56222ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=speech.startDetected, Size=139 B, Time=2026-09-27T16:30:43.6806776Z
+[336056]: 56222ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=speech.startDetected
+[336056]: 56222ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56222ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:991 Response Message: path: speech.startDetected, size: 18.
+[336056]: 56222ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1143 UspResponseMsg Path: speech.startDetected | msgBuffer: {"Offset":4600000}
+[336056]: 56222ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1466 Response: Speech.StartDetected message. Speech starts at offset 4600000 (100ns).
+[336056]: 56222ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1479 CSpxUspRecoEngineAdapter::OnSpeechStartDetected: (0x000001FD45FA42C0) site->AdapterDetectedSpeechStart()
+[336056]: 56222ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1488 [000001FD46096480]CSpxAudioStreamSession::FireSpeechStartDetectedEvent
+[592145]: 56222ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56222ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:400 No listener connected to event
+[592145]: 56222ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 56330ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=speech.hypothesis, Size=266 B, Time=2026-09-27T16:30:43.7882002Z
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=speech.hypothesis
+[336056]: 56330ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56330ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:1099 Response Message: path: speech.hypothesis, size: 148.
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  uspimpl.h:96 Got language es-MX from speech.hypothesis message.
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1530 Response: Speech.Hypothesis message. Starts at offset 4600000, with duration 7100000 (100ns). Text: Pepe vende
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1543 CSpxUspRecoEngineAdapter::OnSpeechHypothesis: site->FireAdapterResult_Intermediate()
+[336056]: 56330ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:26 CSpxRecognitionResult::CSpxRecognitionResult
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxRecognitionResult' as '175439361'
+[336056]: 56330ms SPX_TRACE_VERBOSE:  recognition_result.cpp:79 CSpxRecognitionResult::InitIntermediateResult: resultId=1f8cb0645a534606b4f6d0b71da64fe0
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38D00; name='RESULT-Json'; value='{"Id":"1f8cb0645a534606b4f6d0b71da64fe0","Text":"Pepe vende","Offset":4600000,"Duration":7100000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38D00; name='RESULT-RecognitionBackend'; value='online'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38D00; name='Auto-Detect-Source-Language-Result'; value='es-MX'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38D00; name='SpeechServiceResponse_IsTentativePhrase'; value='false'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38D00; name='RESULT-Json'; value='{"Id":"1f8cb0645a534606b4f6d0b71da64fe0","Text":"Pepe vende","Offset":4600000,"Duration":7100000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  reco_engine_adapter_helpers.cpp:46 CSpxRecoEngineAdapterHelpers::UpdateServiceResponseJsonResult: before update: json='{"Id":"1f8cb0645a534606b4f6d0b71da64fe0","Text":"Pepe vende","Offset":4600000,"Duration":7100000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_AudioSource'; value='File'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38D00; name='RESULT-RecognitionLatencyMs'; value='1099'
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:2299 Storing intermediate result for possible promotion.
+[336056]: 56330ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1541 [000001FD46096480]CSpxAudioStreamSession::FireResultEvent
+[592145]: 56330ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56330ms SPX_DBG_TRACE_SCOPE_ENTER:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56330ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:400 No listener connected to event
+[592145]: 56330ms SPX_DBG_TRACE_SCOPE_EXIT:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56330ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 56421ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=speech.hypothesis, Size=275 B, Time=2026-09-27T16:30:43.8798926Z
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=speech.hypothesis
+[336056]: 56421ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56421ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:1191 Response Message: path: speech.hypothesis, size: 157.
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  uspimpl.h:96 Got language es-MX from speech.hypothesis message.
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1530 Response: Speech.Hypothesis message. Starts at offset 4600000, with duration 16600000 (100ns). Text: Pepe vende tomates
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1543 CSpxUspRecoEngineAdapter::OnSpeechHypothesis: site->FireAdapterResult_Intermediate()
+[336056]: 56421ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:26 CSpxRecognitionResult::CSpxRecognitionResult
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxRecognitionResult' as '175439361'
+[336056]: 56421ms SPX_TRACE_VERBOSE:  recognition_result.cpp:79 CSpxRecognitionResult::InitIntermediateResult: resultId=cf4919cca08749e0bc5eca1063f16bd4
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A364C0; name='RESULT-Json'; value='{"Id":"cf4919cca08749e0bc5eca1063f16bd4","Text":"Pepe vende tomates","Offset":4600000,"Duration":16600000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56421ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A364C0; name='RESULT-RecognitionBackend'; value='online'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A364C0; name='Auto-Detect-Source-Language-Result'; value='es-MX'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A364C0; name='SpeechServiceResponse_IsTentativePhrase'; value='false'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A364C0; name='RESULT-Json'; value='{"Id":"cf4919cca08749e0bc5eca1063f16bd4","Text":"Pepe vende tomates","Offset":4600000,"Duration":16600000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  reco_engine_adapter_helpers.cpp:46 CSpxRecoEngineAdapterHelpers::UpdateServiceResponseJsonResult: before update: json='{"Id":"cf4919cca08749e0bc5eca1063f16bd4","Text":"Pepe vende tomates","Offset":4600000,"Duration":16600000,"PrimaryLanguage":{"Language":"es-MX"},"Channel":0}'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_AudioSource'; value='File'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A364C0; name='RESULT-RecognitionLatencyMs'; value='1189'
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:2299 Storing intermediate result for possible promotion.
+[336056]: 56422ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:31 CSpxRecognitionResult::~CSpxRecognitionResult
+[336056]: 56422ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1541 [000001FD46096480]CSpxAudioStreamSession::FireResultEvent
+[592145]: 56422ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56422ms SPX_DBG_TRACE_SCOPE_ENTER:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56422ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:400 No listener connected to event
+[592145]: 56422ms SPX_DBG_TRACE_SCOPE_EXIT:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56422ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 56483ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=speech.endDetected, Size=138 B, Time=2026-09-27T16:30:43.9414222Z
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=speech.endDetected
+[336056]: 56483ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56483ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:1252 Response Message: path: speech.endDetected, size: 19.
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1143 UspResponseMsg Path: speech.endDetected | msgBuffer: {"Offset":31200000}
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1490 Response: Speech.EndDetected message. Speech ends at offset 31200000 (100ns)
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 2/1200 => 9/1200 
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1507 CSpxUspRecoEngineAdapter::OnSpeechEndDetected: (0x000001FD45FA42C0) site->AdapterDetectedSpeechEnd()
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1495 [000001FD46096480]CSpxAudioStreamSession::FireSpeechEndDetectedEvent
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1516 CSpxUspRecoEngineAdapter::OnSpeechEndDetected: Flush ... (audioState/uspState=9/1200)  USP-FLUSH
+[336056]: 56483ms SPX_TRACE_INFO:  usp_connection.cpp:883 TS:1252, Flush audio buffer.
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1520 CSpxUspRecoEngineAdapter::OnSpeechEndDetected: site->AdapterRequestingAudioMute(true) ... (audioState/uspState=9/1200)
+[336056]: 56483ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:2587 CSpxAudioStreamSession::AdapterRequestingAudioMute: Skipping audio mute for last portion of data. recoKind/sessionState: 3/6
+[592145]: 56483ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56483ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:400 No listener connected to event
+[592145]: 56483ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 56514ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=speech.phrase, Size=3347 B, Time=2026-09-27T16:30:43.9726206Z
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=speech.phrase
+[336056]: 56514ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56514ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:1283 Response Message: path: speech.phrase, size: 3233.
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1286 UspResponseMsg Path: speech.phrase | msgBuffer: {"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1683 Response: Speech.Phrase message. Status: 0, Text: Pepe vende tomates., starts at 4600000, with duration 25300000 (100ns).
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1684 CSpxUspRecoEngineAdapter::OnSpeechPhrase: this=0x000001FD45FA42C0
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 9/1200 => 9/2999 
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:1707 CSpxUspRecoEngineAdapter::OnSpeechPhrase: FireFinalResultNow()
+[336056]: 56514ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:3214 FireFinalResultNow: Creating Result
+[336056]: 56514ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:26 CSpxRecognitionResult::CSpxRecognitionResult
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxRecognitionResult' as '175439361'
+[336056]: 56514ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:90 CSpxRecognitionResult::InitFinalResult
+[336056]: 56514ms SPX_TRACE_VERBOSE:  recognition_result.cpp:104 CSpxRecognitionResult::InitFinalResult: resultId=8509a4c2954a474cafaa0d9a5d1063ca reason=3, text='Pepe vende tomates.'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='RESULT-RecognitionBackend'; value='online'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='RESULT-RequestId'; value='b30a7c10855b4bbbbef980b9d41cc219'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  reco_engine_adapter_helpers.cpp:46 CSpxRecoEngineAdapterHelpers::UpdateServiceResponseJsonResult: before update: json='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='ITN'; value='Pepe vende tomates'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='Lexical'; value='Pepe vende tomates'
+[336056]: 56514ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='AccuracyScore'; value='72.0'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='FluencyScore'; value='59.0'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='CompletenessScore'; value='67.0'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='PronScore'; value='63.2'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='SNR'; value='31.902306'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  reco_engine_adapter_helpers.cpp:163 CSpxRecoEngineAdapterHelpers::UpdateServiceResponseJsonResult: after update: json='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='AudioConfig_AudioSource'; value='File'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD43A38740; name='RESULT-RecognitionLatencyMs'; value='1281'
+[336056]: 56515ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:31 CSpxRecognitionResult::~CSpxRecognitionResult
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1355 [000001FD46096480]CSpxAudioStreamSession::WaitForRecognition_Complete: ...
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1541 [000001FD46096480]CSpxAudioStreamSession::FireResultEvent
+[592145]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56515ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:363 CSpxRecognizer::FireResultEvent: No FinalResult event signal connected!! nobody listening...
+[592145]: 56515ms SPX_DBG_TRACE_VERBOSE:  recognizer.cpp:400 No listener connected to event
+[592145]: 56515ms SPX_DBG_TRACE_SCOPE_EXIT:  recognizer.cpp:348 CSpxRecognizer::FireResultEvent
+[592145]: 56515ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1235 CSpxAudioStreamSession::StopRecognizing
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1236 [000001FD46096480]CSpxAudioStreamSession::StopRecognizing ...
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 3/6 doesn't match
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1333 [000001FD46096480]CSpxAudioStreamSession::StopRecognizing: Now (still) ProcessingAudioLeftovers ...
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1235 CSpxAudioStreamSession::StopRecognizing
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:3214 FireFinalResultNow: GetSite()->FireAdapterResult_FinalResult()  complete!
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3502 CSpxUspRecoEngineAdapter::OnAcknowledgedAudio: Before adding starting offset=29900000
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3505 CSpxUspRecoEngineAdapter::OnAcknowledgedAudio: this=0x000001FD45FA42C0 Service acknowledging to offset 29900000 (100ns).
+[806046]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-StopRecognitionTimeoutInSeconds'; value=''
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxPropertyBagImpl::SetStringValue: this=000001FD46096568; name='SPEECH-UspContinuationOffset'; value='29900000'
+[806046]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:765 CSpxAudioStreamSession::WaitForIdle
+[806046]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:766 [000001FD46096480]CSpxAudioStreamSession::WaitForIdle timeout: 10000 msec
+[806046]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:772 CSpxAudioStreamSession::WaitForIdle m_cv.wait_for, m_sessionState: 6, m_recoKind: 3, m_sessionStarted: 1, m_sessionStopped: 0
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD45FA4330; name='IsKeywordAndSpeechRecognizer'; value='false'
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3530 CSpxUspRecoEngineAdapter::OnAcknowledgedAudio: ShrinkReplayBuffer=29900000
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_buffer.cpp:114 PcmAudioBuffer::DiscardBytesUnlocked discarding 95680 bytes.
+[336056]: 56515ms SPX_TRACE_VERBOSE:  usp_web_socket.cpp:221 USP message received. IsBinary=0, Path=turn.end, Size=111 B, Time=2026-09-27T16:30:43.9737254Z
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1472 [000001FD46096480]CSpxAudioStreamSession::FireConnectionMessageReceived; path=turn.end
+[336056]: 56515ms SPX_TRACE_INFO:  usp_connection.cpp:1083 Response Message: content type: application/json; charset=utf-8.
+[336056]: 56515ms SPX_TRACE_INFO:  usp_connection.cpp:1108 TS:1285 Response Message: path: turn.end, size: 2.
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1181 UspResponseMsg Path: turn.end | msgBuffer: {}
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_connection.cpp:1185 Got turn end, clear m_streamIdLangMap.
+[336056]: 56515ms SPX_TRACE_INFO:  usp_metrics.cpp:409 Microsoft::CognitiveServices::Speech::USP::CSpxTelemetry::SendSerializedTelemetry: Send telemetry (requestId:b30a7c10855b4bbbbef980b9d41cc219): {"Metrics":[{"Name":"Connection","Id":"9a4f7125aee5471bb360a96dff294d57","Start":"2026-09-27T16:30:42.693Z","Error":"301.000000"},{"Name":"device","DeviceId":"941b3f21-de2b-4844-b78d-983b9b315688"}]}
+[336056]: 56515ms SPX_TRACE_INFO:  usp_metrics.cpp:409 Microsoft::CognitiveServices::Speech::USP::CSpxTelemetry::SendSerializedTelemetry: Send telemetry (requestId:b30a7c10855b4bbbbef980b9d41cc219): {"Metrics":[{"Name":"Connection","Id":"9a4f7125aee5471bb360a96dff294d57","Start":"2026-09-27T16:30:42.960Z","End":"2026-09-27T16:30:43.419Z"}]}
+[336056]: 56515ms SPX_TRACE_INFO:  usp_metrics.cpp:409 Microsoft::CognitiveServices::Speech::USP::CSpxTelemetry::SendSerializedTelemetry: Send telemetry (requestId:b30a7c10855b4bbbbef980b9d41cc219): {"ReceivedMessages":[{"turn.start":["2026-09-27T16:30:43.526Z"]},{"turn.end":["2026-09-27T16:30:43.972Z"]},{"speech.startDetected":["2026-09-27T16:30:43.680Z"]},{"speech.endDetected":["2026-09-27T16:30:43.941Z"]},{"speech.hypothesis":["2026-09-27T16:30:43.787Z","2026-09-27T16:30:43.879Z"]},{"speech.phrase":["2026-09-27T16:30:43.972Z"]}],"Metrics":[{"PhraseLatencyMs":[1281]},{"FirstHypothesisLatencyMs":[1099]},{"HypothesisLatencyMs":[1099,1189]}]}
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:2016 CSpxUspRecoEngineAdapter::OnTurnEnd ... started... 
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:2017 Response: Turn.End message.
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 9/2999 => 9/0 
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:2061 CSpxUspRecoEngineAdapter::OnTurnEnd: site->AdapterStoppedTurn()
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1888 CSpxAudioStreamSession::AdapterStoppedTurn: set m_adapterStreamingAudio to false
+[336056]: 56515ms SPX_DBG_TRACE_FUNCTION:  audio_buffer.cpp:92 PcmAudioBuffer::NewTurn
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1910 [000001FD46096480]CSpxAudioStreamSession::AdapterStoppedTurn: m_currentTurnGlobalOffset=29900000, previousTurnGlobalOffset=0 bufferedBytes=4160
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3436 [000001FD46096480]CSpxAudioStreamSession::TryChangeState: recoKind/sessionState: 3/6 => 3/5
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1984 [000001FD46096480]CSpxAudioStreamSession::AdapterStoppedTurn: Still WaitForAdapterCompletedSetFormatStop, calling ->SetFormat(nullptr) ...
+[806046]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:772 CSpxAudioStreamSession::WaitForIdle m_cv.wait_for, m_sessionState: 5, m_recoKind: 3, m_sessionStarted: 1, m_sessionStopped: 0
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:3298 CSpxAudioStreamSession::InformAdapterSetFormatStopping
+[336056]: 56515ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3314 CSpxAudioStreamSession::InformAdapterSetFormatStopping m_adapterStreamingAudio: false
+[336056]: 56515ms SPX_TRACE_INFO:  audio_stream_session.cpp:3319 [000001FD46096480]CSpxAudioStreamSession::InformAdapterSetFormatStoppingSetFormat(nullptr)
+[336056]: 56515ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:236 CSpxUspRecoEngineAdapter::SetFormat
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:237 CSpxUspRecoEngineAdapter::SetFormat: this=0x000001FD45FA42C0
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:239 CSpxUspRecoEngineAdapter::SetFormat - pformat == nullptr
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 9/0 => 0/0 USP-DONE
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:284 CSpxUspRecoEngineAdapter::SetFormat: (0x000001FD45FA42C0) site->AdapterCompletedSetFormatStop()
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:3350 *** CSpxAudioStreamSession::AdapterCompletedSetFormatStop kicked-off THREAD started ***
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3351 [000001FD46096480]CSpxAudioStreamSession::AdapterCompletedSetFormatStop: kicked-off THREAD started ***
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 3/5 doesn't match
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 3/5 doesn't match
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 3/5 doesn't match
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3436 [000001FD46096480]CSpxAudioStreamSession::TryChangeState: recoKind/sessionState: 3/5 => 0/0
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1430 [000001FD46096480]CSpxAudioStreamSession::FireSessionStoppedEvent: Firing SessionStopped event: SessionId: 9a4f7125aee5471bb360a96dff294d57
+[806046]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:772 CSpxAudioStreamSession::WaitForIdle m_cv.wait_for, m_sessionState: 0, m_recoKind: 0, m_sessionStarted: 1, m_sessionStopped: 0
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1520 CSpxAudioStreamSession::EnsureFireResultEvent
+[336056]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1521 [000001FD46096480]CSpxAudioStreamSession::EnsureFireResultEvent
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1520 CSpxAudioStreamSession::EnsureFireResultEvent
+[592145]: 56516ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1698 DispatchEvent task started...
+[592145]: 56516ms SPX_DBG_TRACE_VERBOSE:  resource_manager.cpp:141 Created 'CSpxSessionEventArgs' as '418547108'
+[592145]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1698 DispatchEvent task complete!
+[806046]: 56516ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:772 CSpxAudioStreamSession::WaitForIdle m_cv.wait_for, m_sessionState: 0, m_recoKind: 0, m_sessionStarted: 1, m_sessionStopped: 1
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:3350 *** CSpxAudioStreamSession::AdapterCompletedSetFormatStop kicked-off THREAD stopped ***
+[806046]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:765 CSpxAudioStreamSession::WaitForIdle
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:236 CSpxUspRecoEngineAdapter::SetFormat
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:3298 CSpxAudioStreamSession::InformAdapterSetFormatStopping
+[336056]: 56516ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:2016 CSpxUspRecoEngineAdapter::OnTurnEnd ... DONE!
+[720337]: 56516ms SPX_TRACE_INFO:  handle_table.h:319 Creating handle table counter for type id=175439361, name=ISpxRecognitionResult in manager 000001FD13AC8150
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.9744589Z, TimeInQueue: 0ms, IsBinary: 0, Path: telemetry, Size:349 B
+[720337]: 56516ms SPX_TRACE_FUNCTION:  handle_table.h:331 CSpxSharedPtrHandleTableManager::CreateHandleTable
+[720337]: 56516ms SPX_TRACE_INFO:  handle_table.h:38 Creating handle table counter for type id=175439361, name=ISpxRecognitionResult
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD43A38660
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxRecognitionResult, h=0x000001FD43A38660, p=0x000001FD43A38660, tot=1
+[720337]: 56516ms SPX_TRACE_INFO:  handle_table.h:319 Creating handle table counter for type id=344199466, name=CSpxAsyncOp<void> in manager 000001FD13AC8150
+[720337]: 56516ms SPX_TRACE_FUNCTION:  handle_table.h:331 CSpxSharedPtrHandleTableManager::CreateHandleTable
+[720337]: 56516ms SPX_TRACE_INFO:  handle_table.h:38 Creating handle table counter for type id=344199466, name=CSpxAsyncOp<void>
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 0, Path: telemetry, Size:349 B
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD43F18EF0
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=CSpxAsyncOp<std::shared_ptr<ISpxRecognitionResult>>, h=0x000001FD43F18EF0, p=0x000001FD43F18EF0, tot=0
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.9745864Z, TimeInQueue: 0ms, IsBinary: 0, Path: telemetry, Size:293 B
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 0, Path: telemetry, Size:293 B
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:582 [000001FD420FB730] Web socket sending message. Time: 2026-09-27T16:30:43.9746389Z, TimeInQueue: 0ms, IsBinary: 0, Path: telemetry, Size:600 B
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[336056]: 56516ms SPX_TRACE_VERBOSE:  web_socket.cpp:711 [000001FD420FB730] Web socket send message completed. Result: 0, SendTime: 0ms, IsBinary: 0, Path: telemetry, Size:600 B
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD43A38740
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=ISpxNamedProperties, h=0x000001FD43A38740, p=0x000001FD43A38740, tot=5
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-ErrorDetails'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SubscriptionKey'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-Endpoint'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-Region'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-AuthToken'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceAuthorization_Type'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ModelId'; value=''
+[720337]: 56516ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-Host'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ProxyHostName'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ProxyPort'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ProxyUserName'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ProxyPassword'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ConnectionUrl'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-ProxyHostBypass'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='TRANSLATION-ToLanguages'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='TRANSLATION-Voice'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='TRANSLATION-Features'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoMode'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoLanguage'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SessionId'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-UserDefinedQueryParameters'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoBackend'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoModelName'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoModelKey'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-RecoModelIniFile'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthLanguage'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthVoice'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthOutputFormat'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthEnableCompressedAudioTransmission'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthesisBackend'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthesisOfflineDataPath'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthesisOfflineVoice'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SynthesisModelKey'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-VoicesListEndpoint'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-InitialSilenceTimeoutMs'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-EndSilenceTimeoutMs'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-EnableAudioLogging'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-LanguageIdMode'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='TRANSLATION-CategoryId'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='Auto-Detect-Source-Languages'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='Auto-Detect-Source-Language-Result'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestDetailedResultTrueFalse'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestProfanityFilterTrueFalse'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_ProfanityOption'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_PostProcessingOption'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestWordLevelTimestamps'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_StablePartialResultThreshold'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_OutputFormatOption'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestSnr'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_TranslationRequestStablePartialResult'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestWordBoundary'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestPunctuationBoundary'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_RequestSentenceBoundary'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_SynthesisEventsSyncToAudio'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-Json'; value='{"Id":"8509a4c2954a474cafaa0d9a5d1063ca","RecognitionStatus":"Success","Offset":4600000,"Duration":25300000,"Channel":0,"DisplayText":"Pepe vende tomates.","SNR":31.902306,"NBest":[{"Confidence":0.7306642,"Lexical":"Pepe vende tomates","ITN":"Pepe vende tomates","MaskedITN":"pepe vende tomates","Display":"Pepe vende tomates.","PronunciationAssessment":{"AccuracyScore":72.0,"FluencyScore":59.0,"CompletenessScore":67.0,"PronScore":63.2},"Words":[{"Word":"Pepe","Offset":4600000,"Duration":6100000,"PronunciationAssessment":{"AccuracyScore":97.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":2100000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":3900000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":4600000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":5600000,"Duration":1100000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":6800000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":97.0},"Offset":7600000,"Duration":3100000}]},{"Word":"vende","Offset":11600000,"Duration":8000000,"PronunciationAssessment":{"AccuracyScore":28.0,"ErrorType":"Mispronunciation"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":35.0},"Offset":11600000,"Duration":5500000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":8.0},"Offset":17200000,"Duration":2400000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":36.0},"Offset":11600000,"Duration":2300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":14000000,"Duration":1800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":51.0},"Offset":15900000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":23.0},"Offset":17200000,"Duration":800000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":0.0},"Offset":18100000,"Duration":1500000}]},{"Word":"tomates","Offset":21100000,"Duration":8800000,"PronunciationAssessment":{"AccuracyScore":91.0,"ErrorType":"None"},"Syllables":[{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":2000000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":1900000},{"Syllable":"","PronunciationAssessment":{"AccuracyScore":85.0},"Offset":25200000,"Duration":4700000}],"Phonemes":[{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":21100000,"Duration":1200000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":22400000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23200000,"Duration":500000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":23800000,"Duration":1300000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":25200000,"Duration":900000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":100.0},"Offset":26200000,"Duration":700000},{"Phoneme":"","PronunciationAssessment":{"AccuracyScore":76.0},"Offset":27000000,"Duration":2900000}]}]}]}'
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-ErrorDetails'; value=''
+[720337]: 56517ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-RecognitionLatencyMs'; value='1281'
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-RecognitionBackend'; value='online'
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-RequestId'; value='b30a7c10855b4bbbbef980b9d41cc219'
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisFirstByteLatencyMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisFinishLatencyMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisUnderrunTimeMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisConnectionLatencyMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisNetworkLatencyMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisServiceLatencyMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='RESULT-SynthesisBackend'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechServiceResponse_DiarizeIntermediateResults'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='CancellationDetails_Reason'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='CancellationDetails_ReasonText'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='CancellationDetails_ReasonDetailedText'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_DeviceNameForCapture'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_NumberOfChannelsForCapture'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_SampleRateForCapture'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_BitsPerSampleForCapture'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_AudioSource'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_DeviceNameForRender'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_PlaybackBufferLengthInMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='AudioConfig_AudioProcessingOptions'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-LogFilename'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SegmentationSilenceTimeoutMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SegmentationMaximumTimeMs'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-SegmentationStrategy'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SPEECH-StartEventSensitivity'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-ApplicationId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-DialogType'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-InitialSilenceTimeout'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-FromId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-ConversationId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-CustomVoiceDeploymentIds'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-SpeechActivityTemplate'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='CONVERSATION-ParticipantId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-RequestBotStatusMessages'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DIALOG-ConnectionId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DataBuffer_TimeStamp'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='DataBuffer_UserId'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_ReferenceText'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_GradingSystem'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_Granularity'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_EnableMiscue'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_PhonemeAlphabet'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_NBestPhonemeCount'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_EnableProsodyAssessment'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_Json'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='PronunciationAssessment_Params'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_Pitch'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_Rate'; value=''
+[720337]: 56518ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_Volume'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_Style'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_Temperature'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_CustomLexiconUrl'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesisRequest_PreferLocales'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesis_FrameTimeoutInterval'; value=''
+[720337]: 56519ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD43A38740; name='SpeechSynthesis_RtfTimeoutThreshold'; value=''
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD43A38660
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxRecognitionResult, h=0x000001FD43A38660, p=0x000001FD43A38660, tot=0
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD43A38740
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxNamedProperties, h=0x000001FD43A38740, p=0x000001FD43A38740, tot=4
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46C38E68
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxPronunciationAssessmentConfig, h=0x000001FD46C38E68, p=0x000001FD46C38E68, tot=0
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46C38DF8
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxNamedProperties, h=0x000001FD46C38DF8, p=0x000001FD46C38DF8, tot=3
+[720337]: 56520ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:708 CSpxAudioStreamSession::SetDisposing
+[720337]: 56520ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:1096 CSpxAudioStreamSession::StopRecognitionAsync
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:111 CSpxHandleTable::TrackHandle p=0x000001FD483EA440
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:121 CSpxHandleTable::TrackHandle class=CSpxAsyncOp<void>, h=0x000001FD483EA440, p=0x000001FD483EA440, tot=1
+[336056]: 56520ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1113 *** CSpxAudioStreamSession::StopRecognitionAsync kicked-off THREAD started ***
+[336056]: 56520ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:1235 CSpxAudioStreamSession::StopRecognizing
+[336056]: 56520ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1236 [000001FD46096480]CSpxAudioStreamSession::StopRecognizing ...
+[336056]: 56520ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 0/0 doesn't match
+[336056]: 56520ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1338 [000001FD46096480]CSpxAudioStreamSession::StopRecognizing: Now Idle/Idle already...
+[336056]: 56520ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1235 CSpxAudioStreamSession::StopRecognizing
+[336056]: 56520ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:1113 *** CSpxAudioStreamSession::StopRecognitionAsync kicked-off THREAD stopped ***
+[806046]: 56520ms SPX_DBG_TRACE_VERBOSE:  named_properties.h:483 ISpxNamedProperties::GetStringValue: this=000001FD46096568; name='SPEECH-StopRecognitionTimeoutInSeconds'; value=''
+[806046]: 56520ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:765 CSpxAudioStreamSession::WaitForIdle
+[806046]: 56520ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:766 [000001FD46096480]CSpxAudioStreamSession::WaitForIdle timeout: 10000 msec
+[806046]: 56520ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:772 CSpxAudioStreamSession::WaitForIdle m_cv.wait_for, m_sessionState: 0, m_recoKind: 0, m_sessionStarted: 1, m_sessionStopped: 1
+[806046]: 56520ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:765 CSpxAudioStreamSession::WaitForIdle
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD483EA440
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=CSpxAsyncOp<void>, h=0x000001FD483EA440, p=0x000001FD483EA440, tot=0
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46098A50
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxRecognizer, h=0x000001FD46098A50, p=0x000001FD46098A50, tot=0
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46099008
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxNamedProperties, h=0x000001FD46099008, p=0x000001FD46099008, tot=2
+[720337]: 56520ms SPX_DBG_TRACE_SCOPE_ENTER:  recognizer.cpp:35 CSpxRecognizer::~CSpxRecognizer
+[720337]: 56520ms SPX_DBG_TRACE_SCOPE_ENTER:  recognizer.cpp:416 CSpxRecognizer::TermDefaultSession
+[720337]: 56520ms SPX_DBG_TRACE_FUNCTION:  audio_stream_session.cpp:714 CSpxAudioStreamSession::RemoveRecognizer
+[720337]: 56520ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD460964E8
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_stream_session.cpp:133 CSpxAudioStreamSession::Term
+[720337]: 56521ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:134 [000001FD46096480]CSpxAudioStreamSession::Term:... 
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:3446 [000001FD46096480]CSpxAudioStreamSession::TryChangeState:  recoKind/sessionState: 0/0 doesn't match
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:161 [000001FD46096480]CSpxAudioStreamSession::Term: **NOT CALLED** StopPump[000001FD43EBF870] - state: 0
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD48317B88
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_ENTER:  thread_service.cpp:45 CSpxThreadService::Term
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_EXIT:  thread_service.cpp:45 CSpxThreadService::Term
+[336056]: 56521ms SPX_DBG_TRACE_FUNCTION:  recognition_result.cpp:31 CSpxRecognitionResult::~CSpxRecognitionResult
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:188 [000001FD46096480]CSpxAudioStreamSession::CancelPendingSingleShot
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD43EBF870
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_ENTER:  audio_session_shim.cpp:21 CSpxAudioSessionShim::Term
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD43E49E78
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD45FFBE18
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD48229408
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_pump.cpp:46 [000001FD43E4D7B0]CSpxAudioPump::~CSpxAudioPump
+[720337]: 56521ms SPX_TRACE_VERBOSE:  wav_file_reader.cpp:59 Closing WAV file
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD466A77D8
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD46C381F8
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD4208D080
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_session_shim.cpp:21 CSpxAudioSessionShim::Term
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD43F21AC0
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD43F21BE0
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD0C59B8C0
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD4208D240
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD45FA4318
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:99 Terminating CSpxUspRecoEngineAdapter...
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:100 CSpxUspRecoEngineAdapter::Term: this=0x000001FD45FA42C0
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 0/0 => 0/9998 USP-TERMINATING
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:104 CSpxUspRecoEngineAdapter::Term: Terminating USP Connection (0x000001FD419A5258)
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter_retry.cpp:66 [000001FD4208D220]CSpxUspRecoEngineAdapterRetry::AdapterDisconnected
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1465 [000001FD46096480]CSpxAudioStreamSession::AdapterDisconnected
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  audio_stream_session.cpp:1671 [000001FD46096480]CSpxAudioStreamSession::FireEvent, recognizer is disposing, ignore events
+[720337]: 56521ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD4834A948
+[720337]: 56521ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_connection.cpp:146 Microsoft::CognitiveServices::Speech::USP::CSpxUspConnection::~CSpxUspConnection
+[720337]: 56521ms SPX_TRACE_INFO:  web_socket.cpp:460 [000001FD420FB730] Web socket upload rate this period was is 184.1378 KB/s
+[720337]: 56521ms SPX_TRACE_INFO:  web_socket.cpp:464 CSpxWebSocket::Disconnect: [000001FD420FB730] start the close handshake.
+[720337]: 56521ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:165 WebSocketAdapter::UwsWebSocket::Close
+[806046]: 56621ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1517 on_underlying_io_bytes_received: Close frame received
+[806046]: 56622ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:1595 on_underlying_io_bytes_received: closing underlying io.
+[806046]: 56622ms SPX_TRACE_INFO: AZ_LOG_INFO:  uws_client.c:949 on_underlying_io_close_complete: uws_state: 6.
+[806046]: 56622ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:288 WebSocketAdapter::UwsWebSocket::OnWebSocketClosed
+[806046]: 56622ms SPX_TRACE_INFO:  web_socket.cpp:1083 CSpxWebSocket::OnWebSocketClosed: context=[000001FD420FB730]
+[806046]: 56622ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:288 WebSocketAdapter::UwsWebSocket::OnWebSocketClosed
+[720337]: 56637ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:165 WebSocketAdapter::UwsWebSocket::Close
+[720337]: 56637ms SPX_TRACE_INFO:  web_socket.cpp:466 CSpxWebSocket::Disconnect: [000001FD420FB730] isOpen: false
+[720337]: 56637ms SPX_TRACE_INFO:  web_socket.cpp:469 CSpxWebSocket::Disconnect: [000001FD420FB730] destroying uwsclient.
+[720337]: 56637ms SPX_TRACE_SCOPE_ENTER:  uws_web_socket.cpp:36 WebSocketAdapter::UwsWebSocket::~UwsWebSocket
+[720337]: 56637ms SPX_TRACE_SCOPE_EXIT:  uws_web_socket.cpp:36 WebSocketAdapter::UwsWebSocket::~UwsWebSocket
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_connection.cpp:146 Microsoft::CognitiveServices::Speech::USP::CSpxUspConnection::~CSpxUspConnection
+[720337]: 56637ms SPX_TRACE_SCOPE_ENTER:  web_socket_delegate_impl.h:27 ISpxWebSocketDelegateImpl<class CSpxDelegateToSharedPtrHelper<class ISpxWebSocket,1> >::~ISpxWebSocketDelegateImpl
+[720337]: 56637ms SPX_TRACE_SCOPE_EXIT:  web_socket_delegate_impl.h:27 ISpxWebSocketDelegateImpl<class CSpxDelegateToSharedPtrHelper<class ISpxWebSocket,1> >::~ISpxWebSocketDelegateImpl
+[720337]: 56637ms SPX_TRACE_SCOPE_ENTER:  web_socket_delegate_impl.h:27 ISpxWebSocketDelegateImpl<class CSpxDelegateToSharedPtrHelper<class ISpxWebSocket,1> >::~ISpxWebSocketDelegateImpl
+[720337]: 56637ms SPX_TRACE_SCOPE_EXIT:  web_socket_delegate_impl.h:27 ISpxWebSocketDelegateImpl<class CSpxDelegateToSharedPtrHelper<class ISpxWebSocket,1> >::~ISpxWebSocketDelegateImpl
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_ENTER:  web_socket.cpp:233 CSpxWebSocket::~CSpxWebSocket
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  web_socket.cpp:233 CSpxWebSocket::~CSpxWebSocket
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:3285 CSpxUspRecoEngineAdapter::TryChangeState; audioState/uspState: 0/9998 => 0/9999 USP-ZOMBIE
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:99 Terminating CSpxUspRecoEngineAdapter... Done!
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_ENTER:  usp_reco_engine_adapter.cpp:55 CSpxUspRecoEngineAdapter::~CSpxUspRecoEngineAdapter
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  usp_reco_engine_adapter.cpp:56 CSpxUspRecoEngineAdapter::~CSpxUspRecoEngineAdapter: this=0x000001FD45FA42C0
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  usp_reco_engine_adapter.cpp:55 CSpxUspRecoEngineAdapter::~CSpxUspRecoEngineAdapter
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  create_object_helpers.h:78 SpxTerm: ptr=0x000001FD46C89B08
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  audio_stream_session.cpp:133 CSpxAudioStreamSession::Term
+[720337]: 56637ms SPX_TRACE_VERBOSE:  audio_stream_session.cpp:105 [000001FD46096480]CSpxAudioStreamSession::~CSpxAudioStreamSession
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_ENTER:  thread_service.cpp:45 CSpxThreadService::Term
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  thread_service.cpp:45 CSpxThreadService::Term
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  recognizer.cpp:416 CSpxRecognizer::TermDefaultSession
+[720337]: 56637ms SPX_DBG_TRACE_SCOPE_EXIT:  recognizer.cpp:35 CSpxRecognizer::~CSpxRecognizer
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD096B74B8
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxNamedProperties, h=0x000001FD096B74B8, p=0x000001FD096B74B8, tot=1
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD096B7528
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxAudioConfig, h=0x000001FD096B7528, p=0x000001FD096B7528, tot=1
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46C364F8
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxNamedProperties, h=0x000001FD46C364F8, p=0x000001FD46C364F8, tot=0
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD46C36568
+[720337]: 56637ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxSpeechConfig, h=0x000001FD46C36568, p=0x000001FD46C36568, tot=0
+[390595]: 1021234ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:193 CSpxHandleTable::StopTracking(h) h=0x000001FD169BE088
+[390595]: 1021234ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:208 CSpxHandleTable::StopTracking(h) class=ISpxAudioConfig, h=0x000001FD169BE088, p=0x000001FD169BE088, tot=0
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxSpeechConfig
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxSourceLanguageConfig
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxRecognitionResult
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxAutoDetectSourceLangConfig
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=CSpxAsyncOp<void>
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=CSpxAsyncOp<std::shared_ptr<ISpxRecognitionResult>>
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxAudioConfig
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxRecognizer
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxNamedProperties
+[390595]: 1021568ms SPX_DBG_TRACE_VERBOSE:  handle_table.h:274 CSpxHandleTable::Term: ZERO handles 'leaked' for class=ISpxPronunciationAssessmentConfig
+[390595]: 1021568ms SPX_DBG_TRACE_FUNCTION:  memory_logger.cpp:130 MemoryLogger::Exit
+[390595]: 1021568ms SPX_TRACE_FUNCTION:  resource_manager.cpp:102 CSpxResourceManager::~CSpxResourceManager
+[390595]: 1021568ms SPX_TRACE_INFO:  resource_manager.cpp:107 Calling HTTP platform teardown function.
+[390595]: 1021568ms SPX_TRACE_FUNCTION:  http_platform_impl.cpp:142 HttpPlatformImpl::Teardown
+[390595]: 1021568ms SPX_TRACE_INFO:  resource_manager.cpp:113 CSpxResourceManager destroyed.
