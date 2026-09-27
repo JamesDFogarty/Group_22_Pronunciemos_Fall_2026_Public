@@ -60,7 +60,10 @@ class sentenceMapping:
 		vowels = {"i", "y", "ɨ", "ʉ", "ɯ", "u", "ɪ", "ʏ", "ʊ", "e", "ø", "ɘ", "ɵ", "ɤ", "o", "e̞", "ø̞", "ə", "ɤ̞", "o̞", "ɛ", "œ", "ɜ", "ɞ", "ʌ", "ɔ", "æ", "ɐ", "a", "ɶ", "ä", "ɑ", "ɒ", "j", "w"}
 		w = {'w', 'W'}
 		for i in range(len(self.ipa_mapping)):
-			if self.ipa_mapping[i].ipa_letter[0] in vowels and self.ipa_mapping[i].ortho_letter[0] not in w:
+			ipa_letter = self.ipa_mapping[i].ipa_letter
+			if not ipa_letter:
+				continue
+			if ipa_letter[0] in vowels and self.ipa_mapping[i].ortho_letter[0] not in w:
 				return i
 	
 	# Get IPA transliteration of sentence in standard Latin American pronunciation,

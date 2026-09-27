@@ -1,5 +1,12 @@
 export const lessonCategories = [
     {
+        id: "alphabet_mouth_positions",
+        title: "Alphabet & Mouth Positions",
+        description: " Learn the Spanish alphabet and common letter combinations using enlish phonetics and mouth position gifs.",
+        lessons: [],
+        levels: [],
+    },
+    {
         id: "vowels",
         title: "Vowels",
         description: "Practice the core Spanish vowel sounds.",

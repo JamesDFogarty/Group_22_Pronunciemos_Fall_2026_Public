@@ -402,7 +402,7 @@ const sendAudioToServer = (blob) => {
 
         try {
     
-            const azureResponse = await renderBridge.post("/analyze", payload);
+            const azureResponse = await api.post("/checkPronunciation", payload);
             const results = azureResponse.data;
 
             const failedLetters = results
@@ -498,11 +498,11 @@ const sendAudioToServer = (blob) => {
 
 
   const handleAudioRecording = async (blob) => {
-    setFeedbackBox("Processing...");
-    setRecordedAudio(blob);
-    sendAudioToServer(blob);
-    handleActivityHistory();
-  };
+  setFeedbackBox("Processing...");
+  setRecordedAudio(blob);
+  sendAudioToServer(blob);
+  handleActivityHistory();
+};
 
   const handleActivityHistory = async () => {
     let activity = `Practiced ${topic} lesson ${lesson}, at ${level} difficulty.`;
