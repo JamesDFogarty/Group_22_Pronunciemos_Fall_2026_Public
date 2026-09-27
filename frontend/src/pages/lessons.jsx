@@ -184,8 +184,6 @@ function LessonsPage({ user }) {
           const practicePath =
             category.id === 'regional_differences'
               ? `/regionalLesson?topic=${category.id}`
-              : category.id === 'alphabet_mouth_positions'
-              ? '/alphabetLesson'
               : `/lessonsPractice?topic=${category.id}&lesson=${currentLesson}&level=${currentLevel}`;
 
           return (

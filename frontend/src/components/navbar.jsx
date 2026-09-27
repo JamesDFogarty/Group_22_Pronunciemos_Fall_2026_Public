@@ -55,6 +55,7 @@ function Navbar() {
       <div className="hidden md:flex items-center gap-12">
         {[
           { name: 'Dashboard', path: '/dashboard' },
+          { name: 'Practice', path: '/alphabetLesson' },
           { name: 'Lessons', path: '/lessons' },
           { name: 'Settings', path: '/settings' },
           { name: 'Profile', path: '/profile' },
