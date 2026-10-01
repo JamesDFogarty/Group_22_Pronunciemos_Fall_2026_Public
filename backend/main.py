@@ -2,7 +2,7 @@ import os
 import json
 import base64
 import uvicorn
-from fastapi import FastAPI, HTTPException, Form, Request
+from fastapi import FastAPI, HTTPException, Form, Request, Depends, Query
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -19,7 +19,12 @@ import firebase_admin
 from firebase_admin import credentials, auth, firestore
 from google.cloud.firestore_v1.base_query import FieldFilter
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from fastapi.exceptions import RequestValidationError
+from security import RequestGuard, require_user, decode_audio, audio_extension
+import logging
+import tempfile
+logger = logging.getLogger("pronunciemos")
 
 from models import LoginSchema, SignUpSchema, ChunkSchema, BaseSchema
 
@@ -62,11 +67,15 @@ if not firebase_admin._apps:
 
 
 app = FastAPI(
+    dependencies=[Depends(require_user)],
+    docs_url=None, redoc_url=None, openapi_url=None,
     root_path="/pronunciemos",
     description = "API's for the Spanish Pronunciation Pro Project",
     title = "SPP API's",
     
 )
+
+app.add_middleware(RequestGuard)
 
 app.mount("/audio", StaticFiles(directory="audio"), name="audio")
 
@@ -199,30 +208,40 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins = origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 db = firestore.client()
 #firebase = pyrebase.initialize_app(config.firebaseConfig)
 
 class AudioData(BaseModel):
-    base64_data: str
+    base64_data: str = Field(min_length=1, max_length=2800000)
+    mime_type: str = Field(default="audio/webm", max_length=80)
 
-from typing import Optional
+class TranscriptionData(AudioData):
+    sentence: str = Field(min_length=1, max_length=1000)
+    dialect: str = Field(min_length=1, max_length=64)
 
-class TranscriptionData(BaseModel):
-     sentence: str
-     base64_data: str
-     dialect: str
-     mime_type: Optional[str] = None
+class CoachingData(BaseModel):
+    failed_letters: list[str] = Field(default_factory=list, max_length=1000)
+    sentence: str = Field(min_length=1, max_length=1000)
+    dialect: str = Field(default="latam", max_length=64)
+    base64_data: str | None = Field(default=None, max_length=2800000)
+    mime_type: str = Field(default="audio/webm", max_length=80)
+    azure_results: list[tuple[str, str, str, str] | tuple[str, str, str, str, str | None]] = Field(default_factory=list, max_length=1500)
 
-"""class TranscriptionData(BaseModel):
-     sentence: str
-     base64_data: str
-     dialect: str
-"""
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    # Do not echo rejected input, recordings or token-like values.
+    return JSONResponse(status_code=422, content={"detail": "Invalid request data."})
+
+@app.exception_handler(Exception)
+async def unexpected_error(request, exc):
+    logger.error("Unhandled request error (%s)", type(exc).__name__)
+    return JSONResponse(status_code=500, content={"detail": "Service temporarily unavailable."})
+
 ###
 # openai import
 import openai
@@ -243,31 +262,29 @@ model = genai.GenerativeModel(
 
 @app.post("/sendVoiceNote")
 async def send_voice_note(data: AudioData):
+    raw = decode_audio(data.base64_data)
+    suffix = audio_extension(data.mime_type)
+    def transcribe():
+        # Unique directory per request; no shared audio.webm or retained upload.
+        with tempfile.TemporaryDirectory(prefix="pronunciemos-") as directory:
+            path = Path(directory) / ("recording" + suffix)
+            path.write_bytes(raw)
+            samples, rate = librosa.load(path, sr=16000, mono=True, duration=31)
+            if len(samples) > rate * 30:
+                raise HTTPException(400, "Recordings must be 30 seconds or shorter.")
+            wav = Path(directory) / "recording.wav"
+            sf.write(wav, samples, rate)
+            with wav.open("rb") as audio:
+                return openai.audio.transcriptions.create(
+                    model="whisper-1", file=audio, response_format="text", language="es", timeout=30)
     try:
-        # Decode base64 string
-        audio_bytes = base64.b64decode(data.base64_data)
-
-        # Write to disk
-        audio_file_name = "audio.webm"
-        with open(audio_file_name, "wb") as f:
-            f.write(audio_bytes)
-
-        # Transcribe using OpenAI Whisper
-        with open(audio_file_name, "rb") as audio_file:
-            transcript = openai.audio.transcriptions.create(
-                model="whisper-1",
-                file=audio_file,
-                response_format="text",
-                language="es" 
-            )
-            print(f"DEBUG: Whisper heard: {transcript.text}")
-
-        return transcript  # returns raw text
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Error processing audio: {str(e)}"
-        )
+        transcript = await asyncio.to_thread(transcribe)
+        return {"transcript": transcript}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.warning("Transcription failed (%s)", type(exc).__name__)
+        raise HTTPException(503, "Audio transcription is temporarily unavailable.") from None
 
 # user statistics are display on the profile page.
 @app.get("/getUserStatistics")
@@ -277,14 +294,20 @@ async def getUserStatistics(uid):
         doc_ref = db.collection('user_stats')
 
         query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
+        if not query_ref:
+            raise HTTPException(404, "Profile not found.")
         
         return JSONResponse(content={"user_stats": query_ref[0].to_dict()},
                              status_code=201)
 
+    except HTTPException:
+
+        raise
+
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error finding user statistics. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
     
 # Initialize the user statistics after the user creates an account.
@@ -320,15 +343,19 @@ async def setUserStatistics(request: BaseSchema):
             return JSONResponse(content={"message": "User statistics were successfully intialized."}, 
                                     status_code = 201)
         
+    except HTTPException:
+        
+        raise
+        
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error intializing user statistics {str(e)}."
+            detail="The request could not be completed. Please try again."
         )
 
 # After calculating the users new accuracy, update the accuracy value.
 @app.patch("/updateAccuracy")
-async def updateAccuracy(uid, new_accuracy: int):
+async def updateAccuracy(uid: str, new_accuracy: int = Query(ge=0, le=100)):
     try:
         doc_ref = db.collection('user_stats')
         query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
@@ -336,15 +363,17 @@ async def updateAccuracy(uid, new_accuracy: int):
         doc_ref = db.collection('user_stats').document(doc_id).update({"accuracy_rate": new_accuracy})
         return JSONResponse(content={"message": f"Accuracy was successfully updated to a value of {(new_accuracy)}%" }, 
                                     status_code = 201)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error updating user accuracy. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
     
 # When the user completes a practice session, update the value.
 @app.patch("/updatePracticeSessions")
-async def updatePracticeSessions(uid, new_session_value):
+async def updatePracticeSessions(uid: str, new_session_value: int = Query(ge=0, le=100000)):
     try:
         doc_ref = db.collection('user_stats')
         query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
@@ -352,15 +381,17 @@ async def updatePracticeSessions(uid, new_session_value):
         doc_ref = db.collection('user_stats').document(doc_id).update({"practice_sessions": new_session_value})
         return JSONResponse(content={"message": f"User has successfully completed a practice session." }, 
                                     status_code = 201)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error completing practice session. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
 # When the user finishes all the chunks present in a lesson, update the amount of lessons they've completed.
 @app.patch("/updateComboCount")
-async def updateComboCount(uid, new_combo_count):
+async def updateComboCount(uid: str, new_combo_count: int = Query(ge=0, le=100000)):
     try:
         doc_ref = db.collection('user_stats')
         query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
@@ -368,15 +399,17 @@ async def updateComboCount(uid, new_combo_count):
         doc_ref = db.collection('user_stats').document(doc_id).update({"combo_count": new_combo_count})
         return JSONResponse(content={"message": f"User has successfully completed a lesson, the amount of lessons they've completed has been incremented." }, 
                                     status_code = 201)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error completing lesson. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
     
 # When a user logs in consecutively update their study streak.
 @app.patch("/updateStudyStreak")
-async def updateStudyStreak(uid, new_streak):
+async def updateStudyStreak(uid: str, new_streak: int = Query(ge=0, le=100000)):
     try:
         date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
@@ -387,15 +420,17 @@ async def updateStudyStreak(uid, new_streak):
                                                                        "last_login": date})
         return JSONResponse(content={"message": f"User has logged in consecutively, study streak was incremented." }, 
                                     status_code = 201)
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error updating streak. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
 # Set an achievment to true.
 @app.patch("/updateAchievements")
-async def updateAchievements(uid, achievement: str):
+async def updateAchievements(uid: str, achievement: str = Query(pattern=r"^[0-6]$")):
      try:
           date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
@@ -417,16 +452,20 @@ async def updateAchievements(uid, achievement: str):
           return JSONResponse(content={"message": f"User has successfully earned achievement {achievement}"},
                             status_code=201)      
         
+     except HTTPException:
+        
+         raise
+        
      except Exception as e:
                          raise HTTPException(
             status_code=400,
-            detail= f"Error updating achievements. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
         
 # Push newest activity to the activities array, if the list is full then pop the old activities.
 @app.patch("/updateActivityHistory")
-async def updateActivityHistory(uid, activity):
+async def updateActivityHistory(uid: str, activity: str = Query(min_length=1, max_length=500)):
     try:
         doc_ref = db.collection('user_stats')
         query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
@@ -444,16 +483,20 @@ async def updateActivityHistory(uid, activity):
         return JSONResponse(content={"message": f"User's recent activity has been added to their history.'" }, 
                                     status_code = 201)
 
+    except HTTPException:
+
+        raise
+
     except Exception as e:
         raise HTTPException(
             status_code=400,
-            detail= f"Error updating activity history. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
 # Set a chunk to completed, (Stored as a map as firestore does not allow the storage of 2-d arrays / lists)
 @app.patch("/updateCompletedCombos")
 # chunk, lesson, difficulty
-async def updateCompletedCombos(uid, lesson: str, topic: int, level: str):
+async def updateCompletedCombos(uid: str, lesson: str = Query(min_length=1, max_length=64), topic: int = Query(ge=0, le=6), level: str = Query(min_length=1, max_length=64)):
     try:
         doc_ref = db.collection('user_stats')
 
@@ -473,15 +516,17 @@ async def updateCompletedCombos(uid, lesson: str, topic: int, level: str):
 
         return JSONResponse(content={"message": "Chunk was successfully updated."},
                             status_code=201)
+    except HTTPException:
+        raise
     except Exception as e:
                 raise HTTPException(
             status_code=400,
-            detail= f"Error updating chunk progress. {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
 # Updates the lesson progress array in the lessons collection.
 @app.patch("/updateTopicProgress")
-async def updateTopicProgress(uid, topic: int):
+async def updateTopicProgress(uid: str, topic: int = Query(ge=0, le=6)):
      try:
 
           doc_ref = db.collection('user_stats')
@@ -491,7 +536,7 @@ async def updateTopicProgress(uid, topic: int):
           doc_id = doc.id
           topics = doc.to_dict().get('completed_topics', {})
 
-          print(topics)
+          pass  # No private request contents in logs.
 
           topics[str(topic)] = True
 
@@ -500,10 +545,14 @@ async def updateTopicProgress(uid, topic: int):
           return JSONResponse(content={"message": "Lesson progress was successfully updated."}, 
                                     status_code = 201)
         
+     except HTTPException:
+        
+         raise
+        
      except Exception as e:
          raise HTTPException(
               status_code=400,
-              detail= f"Error updating lesson progress. {str(e)}"
+              detail="The request could not be completed. Please try again."
          )
 
 
@@ -565,14 +614,18 @@ async def generateSentence(
 
 
 @app.post("/get-coaching")
-async def get_coaching(data: dict):
+async def get_coaching(data: CoachingData):
+    data = data.model_dump()
+    if data.get("base64_data"):
+        decode_audio(data["base64_data"])
+    audio_extension(data["mime_type"])
     failed_letters = data.get("failed_letters", [])
     sentence = data.get("sentence", "")
     dialect = data.get("dialect", "latam")
     base64_audio = data.get("base64_data")
     results = data.get("azure_results", [])
     
-    print(f"DEBUG: Coaching request received. azure_results: {results}, Sentence: '{sentence}', Dialect: '{dialect}'")
+    pass  # No private request contents in logs.
 
     if not failed_letters:
         return {"coach_tip": "Perfect!"}
@@ -596,7 +649,7 @@ async def get_coaching(data: dict):
         
         current_pos += sound_len
 
-    print(f"DEBUG: Received coaching request with failed letters: {marked_word}, sentence: '{sentence}', dialect: '{dialect}'")
+    pass  # No private request contents in logs.
 
     # DECISION TREE (primary, deterministic): classify the errors already
     # graded by Azure into a fixed set of phonetic categories (trilled r,
@@ -614,7 +667,7 @@ async def get_coaching(data: dict):
         return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
 
     prompt = [
-        { "mime_type": "audio/wav", "data": base64_audio },
+        { "mime_type": data["mime_type"].split(";")[0], "data": base64_audio },
         f"SYSTEM: High-precision grading (Azure) confirmed errors in these bracketed zones: {marked_word} for the word/text '{sentence}', with focus on '{dialect}' dialect/sound. "
         f"ANALYSIS TASK (Internal): Listen to the audio. Why did they miss the bracketed sounds? Did they substitute a word (like 'dog')? "
         f"OUTPUT RULE: Do NOT show your internal analysis. Do NOT list '1.' or '2.' in your response. "
@@ -629,10 +682,12 @@ async def get_coaching(data: dict):
         )
         return {"coach_tip": response.text.strip(), "category": "llm_fallback"}
     except asyncio.TimeoutError:
-        print("DEBUG: Gemini coaching call timed out, falling back to deterministic tip.")
+        pass  # No private request contents in logs.
         return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
+    except HTTPException:
+        raise
     except Exception as e:
-        print(f"DEBUG: Gemini coaching call failed ({e}), falling back to deterministic tip.")
+        pass  # No private request contents in logs.
         return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
 
 @app.post("/generateRegionalSentence")
@@ -653,27 +708,14 @@ async def generateRegionalSentence(topic: str, region: str = ""):
             "clip_id": clip["id"]
         }
 
+    except HTTPException:
+
+        raise
+
     except Exception as e:
-        print(f"Audio clip selection error: {e}")
-        raise HTTPException(status_code=500, detail=f"Error loading audio: {str(e)}")
+        pass  # No private request contents in logs.
+        raise HTTPException(status_code=500, detail="The request could not be completed. Please try again.")
     
-
-
-
-@app.get("/testAI")
-async def testAI():
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-    try:
-        # A tiny 2-word prompt
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": "Say hi"}],
-            max_tokens=5,
-            timeout=200.0
-        )
-        return {"status": "success", "response": response.choices[0].message.content}
-    except Exception as e:
-        return {"status": "error", "detail": str(e)}
 
 
 
@@ -681,43 +723,39 @@ async def testAI():
 async def checkPronunciation(data: TranscriptionData):
     input_file = None
     output_file = None
+    temp_directory = None
 
     try:
         sentence = data.sentence
-        audio_bytes = base64.b64decode(data.base64_data)
+        audio_bytes = decode_audio(data.base64_data)
         mime_type = (data.mime_type or "").split(";")[0].strip().lower()
 
-        ext_map = {
-            "audio/webm": ".webm",
-            "audio/wav": ".wav",
-            "audio/x-wav": ".wav",
-            "audio/mp4": ".mp4",
-            "audio/mpeg": ".mp3",
-            "audio/ogg": ".ogg",
-        }
-
-        input_ext = ext_map.get(mime_type, ".webm")
-        input_file = ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + input_ext
-        output_file = "tmp_" + ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + ".wav"
+        input_ext = audio_extension(data.mime_type)
+        temp_directory = tempfile.TemporaryDirectory(prefix="pronunciemos-")
+        input_file = str(Path(temp_directory.name) / ("recording" + input_ext))
+        output_file = str(Path(temp_directory.name) / "converted.wav")
 
         with open(input_file, "wb") as f:
             f.write(audio_bytes)
 
-        print("Saved input file:", input_file)
-        print("Mime type:", mime_type if mime_type else "missing")
-        print("Input size:", os.path.getsize(input_file))
+        pass  # No private request contents in logs.
+        pass  # No private request contents in logs.
+        pass  # No private request contents in logs.
 
-        audio, sampling_rate = librosa.load(input_file, sr=16000, mono=True, duration=30.0)
+        audio, sampling_rate = await asyncio.to_thread(librosa.load, input_file, sr=16000, mono=True, duration=31.0)
+        if len(audio) > sampling_rate * 30:
+            raise HTTPException(400, "Recordings must be 30 seconds or shorter.")
         sf.write(output_file, audio, 16000)
 
-        print("Converted output file:", output_file)
-        print("Converted output size:", os.path.getsize(output_file))
+        pass  # No private request contents in logs.
+        pass  # No private request contents in logs.
 
         if data.dialect == "accent_marks":
             # This lesson already used Whisper internally (sequentially) -
             # unaffected by this change other than getting the preloaded,
             # already-faster model from the restructured module.
-            output = pronunciationChecking.correct_pronunciation_with_accents(sentence, output_file)
+            async with stt.whisper_lock:
+                output = await asyncio.to_thread(pronunciationChecking.correct_pronunciation_with_accents, sentence, output_file)
         else:
             # Run Azure grading and Whisper IPA transcription concurrently
             # instead of back-to-back. Azure's call is blocking network I/O
@@ -729,7 +767,11 @@ async def checkPronunciation(data: TranscriptionData):
             )
             whisper_task = stt.transcribe_async(output_file)
 
-            output, whisper_ipa = await asyncio.gather(azure_task, whisper_task)
+            output, whisper_ipa = await asyncio.gather(azure_task, whisper_task, return_exceptions=True)
+            if isinstance(output, BaseException):
+                raise output
+            if isinstance(whisper_ipa, BaseException):
+                raise whisper_ipa
 
             # Enrich Azure's per-phoneme output with what Whisper's model
             # actually heard, for positions Azure marked incorrect. Adds a
@@ -739,16 +781,23 @@ async def checkPronunciation(data: TranscriptionData):
 
         return output
 
+    except HTTPException:
+
+        raise
+
     except Exception as e:
-        print("Error:", str(e))
-        traceback.print_exc()
+        pass  # No private request contents in logs.
+        pass  # No private request contents in logs.
         raise HTTPException(
             status_code=500,
-            detail=f"Error in pronunciation checking: {str(e)}"
+            detail="The request could not be completed. Please try again."
         )
 
     finally:
+        if temp_directory is not None:
+            temp_directory.cleanup()
         for path in [input_file, output_file]:
             if path and os.path.exists(path):
                 os.remove(path)
-                print(f"{path} deleted successfully.")
+                pass  # No private request contents in logs.
+

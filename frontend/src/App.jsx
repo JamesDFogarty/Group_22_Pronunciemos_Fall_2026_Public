@@ -149,9 +149,10 @@ function AppContent() {
 }
  
 export default function App() {
+  const [sessionUser] = useAuthState(auth);
   return (
     <QueryClientProvider client={queryClient}>
-      <ProfileProvider>
+      <ProfileProvider key={sessionUser?.uid || "signed-out"}>
         <AppContent />
       </ProfileProvider>
     </QueryClientProvider>

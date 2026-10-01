@@ -1,4 +1,7 @@
 import axios from "axios";
+import { onAuthStateChanged } from "firebase/auth";
+import { queryClient } from "./queryClient.jsx";
+import { auth } from "./firebase.js";
 
 export const api = axios.create({
   baseURL:
@@ -17,6 +20,26 @@ export const renderBridge = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+// Only this first-party client receives the Firebase token. Never attach it
+// to the separate Render bridge or arbitrary absolute URLs.
+api.defaults.timeout = 45000;
+api.interceptors.request.use(async (config) => {
+  const base = new URL(api.defaults.baseURL, window.location.origin);
+  const target = new URL(config.url.replace(/^\//, ""), base.href.endsWith("/") ? base : base.href + "/");
+  if (target.origin !== base.origin || /^[a-z][a-z0-9+.-]*:/i.test(config.url) || config.url.startsWith("//")) {
+    throw new Error("Unexpected API destination.");
+  }
+  const local = ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
+  if (base.protocol !== "https:" && !local) throw new Error("The API must use HTTPS.");
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user) throw new Error("Please sign in to continue.");
+  const token = await user.getIdToken();
+  if (auth.currentUser?.uid !== user.uid) throw new Error("Your account changed. Please try again.");
+  config.headers.Authorization = `Bearer ${token}`;
+  return config;
 });
 
 
@@ -67,3 +90,13 @@ export async function transcribeVoiceNote(audioBlob) {
 }
 
 export default api;
+let previousUid = null;
+onAuthStateChanged(auth, (user) => {
+  const uid = user?.uid || null;
+  if (uid !== previousUid) {
+    queryClient.cancelQueries();
+    queryClient.clear();
+    localStorage.removeItem("lessonSelections");
+    previousUid = uid;
+  }
+});

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/firebase";
+import { queryClient } from "../queryClient.jsx";
 import { signOut } from "firebase/auth";
 import LOGO from '@/assets/images/LOGO.png';
 
@@ -22,8 +23,10 @@ function Navbar() {
 
       // 3. Sign out from Firebase/Auth
       await signOut(auth);
-      
-      console.log("Logged out and preferences cleared.");
+      await queryClient.cancelQueries();
+      queryClient.clear();
+      localStorage.removeItem("lessonSelections");
+
     } catch (error) {
       console.error("Error signing out:", error);
     }
@@ -55,7 +58,6 @@ function Navbar() {
       <div className="hidden md:flex items-center gap-12">
         {[
           { name: 'Dashboard', path: '/dashboard' },
-          { name: 'Practice', path: '/alphabetLesson' },
           { name: 'Lessons', path: '/lessons' },
           { name: 'Settings', path: '/settings' },
           { name: 'Profile', path: '/profile' },

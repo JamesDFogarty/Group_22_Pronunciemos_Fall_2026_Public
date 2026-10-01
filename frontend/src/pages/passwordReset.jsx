@@ -24,8 +24,7 @@ function passwordReset() {
 
     try {
       await sendPasswordResetEmail(auth, email);
-      toast.success(<>Password Reset Email Sent! 
-      <br /> Please check your Spam!</>);
+      toast.success("If an account exists for that email, a reset link will be sent. Check your inbox and spam.");
       setTimeout(() => navigate('/login'), 3000);
     } catch (error) {
       switch (error.code) {
@@ -33,7 +32,7 @@ function passwordReset() {
           toast.error("Email is not valid.");
           break;
         case "auth/user-not-found":
-          toast.error("No account found with this email.");
+          toast.success("If an account exists for that email, a reset link will be sent. Check your inbox and spam.");
           break;
         default:
           toast.error("Error sending reset email.");

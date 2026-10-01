@@ -1,3 +1,4 @@
+import { escapeHTML } from "../lib/escapeHTML.js";
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import Confetti from 'react-confetti';
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FaArrowLeft, FaArrowRight, FaHighlighter, FaVolumeUp } from 'react-icons/fa';
 
-import api, { renderBridge } from '../api.js';
+import api from '../api.js';
 import { auth } from '@/firebase.js';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { useProfile } from '@/profileContext.jsx';
@@ -79,7 +80,7 @@ const generateLessonData = (topic, lesson, level) => {
   };
 };
 
-const API_URL = "http://127.0.0.1:8080";
+
 
 function LessonsPracticePage() {
   const [user] = useAuthState(auth);
@@ -212,7 +213,7 @@ useEffect(() => {
     const utterance = new SpeechSynthesisUtterance(sentence);
     utterance.lang = lang;
     utterance.rate = 0.8;
-    console.log(sentence);
+
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
@@ -289,7 +290,7 @@ useEffect(() => {
     if(!studyStreakChecked) {
       const action = studyStreakHandler(profile.lastLogin);
       const newStudyStreak = profile.studyStreak + 1;
-      console.log(action);
+
       handleStudyStreakUpdate(action, newStudyStreak);
       setStudyStreakChecked(true);
     }
@@ -326,17 +327,18 @@ useEffect(() => {
     setSelectedText(null); 
     setHasHighlightedText(false); 
     try {
-      const res = await fetch(
-        `${API_URL}/generateSentence?chunk=${topic}&lesson=${lesson}&difficulty=${level}`,
-        { method: "POST" }
-      );
-      let data = await res.text();
-      data = data.replace(/^"|"$/g, "");
+      const res = await api.post("/generateSentence", null, {
+        params: { chunk: topic, lesson, difficulty: level }
+      });
+      const data = res.data;
+      if (typeof data !== "string" || !data.trim()) throw new Error("Invalid practice item.");
       setSpanishSentence(data);
       const words = parseSentence(data);
       setSentenceWords(words);
     } catch (err) {
-      setSpanishSentence("Error generating sentence.");
+      setSpanishSentence("");
+      setSentenceWords({});
+      toast.error("Could not load a question. Please try again.");
     }
     setLoading(false);
   };
@@ -386,6 +388,7 @@ useEffect(() => {
   }, []);
 
 const sendAudioToServer = (blob) => {
+    if (!spanishSentence || loading) return;
     setFeedbackBox("Pronunciation Checking Processing...");
     const reader = new FileReader();
 
@@ -397,7 +400,8 @@ const sendAudioToServer = (blob) => {
         const payload = { 
             base64_data: base64data, 
             sentence: generatedSentence, 
-            dialect: dialect
+            dialect: dialect,
+            mime_type: blob.type
         };
 
         try {
@@ -421,7 +425,7 @@ const sendAudioToServer = (blob) => {
                 html += (isPronouncedCorrect === "True" ? `<span class="text-green-500">` : `<span class="text-red-500">`);
                 amountCorrect += (isPronouncedCorrect === "True" ? 1 : 0);
                 html += (isStressedCorrect === "False" ? `<u>` : "");
-                html += letter;
+                html += escapeHTML(letter);
                 html += (isStressedCorrect === "False" ? `</u>` : "");
                 html += "</span>";
 
@@ -450,7 +454,7 @@ const sendAudioToServer = (blob) => {
             const isSentenceFullyPronounced = !Object.values(correctWords).includes(false);
   
             if (isSentenceFullyPronounced) {
-              console.log("Sentence pronounced correctly!");
+
               if (!isLessonComplete && !isCurrentCorrect) handleCorrectAnswer();
             } else {
 
@@ -474,11 +478,12 @@ const sendAudioToServer = (blob) => {
                       sentence: generatedSentence,
                       dialect: dialect,
                       base64_data: base64data,
-                      azure_results: results
+                      azure_results: results,
+                      mime_type: blob.type
                   });
 
                   const finalHtml = `${statusMessage}${html}<div class='mt-6 p-4 rounded-2xl bg-black/10 border border-[var(--brand-gold)]/20 text-[20px] italic text-[var(--text-main)]'>
-                      ${coachingResponse.data.coach_tip}
+                      ${escapeHTML(coachingResponse.data.coach_tip)}
                   </div>`;
                   setFeedbackBox(finalHtml);
               } catch (coachError) {
@@ -520,7 +525,7 @@ const sendAudioToServer = (blob) => {
         await api.patch(`/updateActivityHistory?uid=${user.uid}&activity=${activity}`);
         setPracticed(true);
       } catch (error) {
-        console.log(error);
+
       }
     }
   };
@@ -534,7 +539,7 @@ const sendAudioToServer = (blob) => {
           setProfile(updated, user.uid);
           toast(`Congrats, you've hit a study streak of ${newStudyStreak}!`);
         } catch (error) {
-          console.log(error);
+
         }
         break;
       }
@@ -544,7 +549,7 @@ const sendAudioToServer = (blob) => {
           const updated = { ...profile, studyStreak: 0, lastLogin: new Date().toISOString().replace('T', ' ').slice(0,19)};
           setProfile(updated, user.uid);
         } catch (error) {
-          console.log(error);
+
         }
         break;
       }
@@ -660,7 +665,7 @@ const sendAudioToServer = (blob) => {
         setProfile(updated, user.uid);
       }
     } catch (error) {
-      console.log("Trophy Error:", error);
+
     }
   };
 
@@ -671,7 +676,7 @@ const sendAudioToServer = (blob) => {
       const updated = { ...profile, practiceSessions: sessions};
       setProfile(updated, user.uid);
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -681,7 +686,7 @@ const sendAudioToServer = (blob) => {
       await api.patch(`/updateComboCount?uid=${user.uid}&new_combo_count=${newComboCount}`);
       await api.patch(`/updateAccuracy?uid=${user.uid}&new_accuracy=${newAccuracy}`);
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -822,7 +827,7 @@ const sendAudioToServer = (blob) => {
             </div>
   
             <div className="w-full max-w-2xl p-10 rounded-[40px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] relative shadow-inner">
-              <AudioRecorder onRecordingComplete={handleAudioRecording} />
+              <AudioRecorder onRecordingComplete={handleAudioRecording} disabled={loading || !spanishSentence} />
               {selectedText && (
                 <div className="mt-8 text-center animate-in fade-in zoom-in-95 duration-500">
                   <span className="text-[10px] font-black uppercase text-[var(--brand-gold)] tracking-[0.3em]">Currently Targeting</span>

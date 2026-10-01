@@ -10,7 +10,7 @@ import { FaArrowLeft, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 
 import { useProfile } from '@/profileContext.jsx';
 import { auth } from '@/firebase';
-import axios from 'axios';
+import api from '../api.js';
 
 const RegionalLesson = () => {
     const [searchParams] = useSearchParams();
@@ -49,9 +49,9 @@ const RegionalLesson = () => {
         curCombos[5] = regionalCombos;
       
         try {
-          await axios.patch(`${import.meta.env.VITE_API_URL}/updateTopicProgress?uid=${user.uid}&topic=5`);
+          await api.patch(`/updateTopicProgress?uid=${user.uid}&topic=5`);
           
-          await axios.patch(`${import.meta.env.VITE_API_URL}/updateCompletedCombos?uid=${user.uid}&topic=5&lesson=${topicId}&level=easy`);
+          await api.patch(`/updateCompletedCombos?uid=${user.uid}&topic=5&lesson=${topicId}&level=easy`);
       
           setProfile({ 
             ...profile, 
@@ -74,24 +74,18 @@ const RegionalLesson = () => {
             const randomLesson = category.lessons[Math.floor(Math.random() * category.lessons.length)];
             const regionValue = randomLesson.value;
     
-            const response = await fetch(
-                //`${import.meta.env.VITE_API_URL}/generateRegionalSentence?topic=${topicId}&region=${regionValue}&difficulty=${difficulty}`, 
-                `${import.meta.env.VITE_API_URL}/generateRegionalSentence?topic=${topicId}&region=${regionValue}`,
-                { method: "POST" }
-            );
-            const data = await response.json();
+            const response = await api.post("/generateRegionalSentence", null, {
+                params: { topic: topicId, region: regionValue }
+            });
+            const data = response.data;
             setCurrentQuestion({
                 sentence: data.sentence,
                 correctAnswer: data.region,
-                audioUrl: import.meta.env.VITE_API_URL + data.audio_url
+                audioUrl: `${api.defaults.baseURL.replace(/\/$/, "")}/${data.audio_url}`
             });
         } catch (err) {
-            const regions = Object.keys(category.fallbacks || {});
-            const randomRegion = regions[Math.floor(Math.random() * regions.length)];
-            setCurrentQuestion({
-                sentence: category.fallbacks[randomRegion] || "¡Hola! ¿Cómo estás?",
-                correctAnswer: randomRegion
-            });
+            setCurrentQuestion(null);
+            toast.error("Could not load a question. Please try again.");
         } finally {
             setIsRegenerating(false);
         }

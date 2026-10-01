@@ -5,7 +5,7 @@ import re
 # Get accuracy of each IPA symbol of correct pronunciation from Azure's Pronunciation Assessment tool
 def azure_transcribe(filepath, sentence, dialect):
 	speech_config = speechsdk.SpeechConfig(subscription=os.getenv("AZURE_API_KEY"), endpoint=os.getenv("AZURE_ENDPOINT"))
-	speech_config.set_property(speechsdk.PropertyId.Speech_LogFilename, "azure_log.txt")
+	pass  # Private speech content is not logged.
 	audio_config = speechsdk.audio.AudioConfig(filename=filepath)
 	lang = ""
 	if dialect == "spain":
@@ -44,15 +44,15 @@ def azure_transcribe(filepath, sentence, dialect):
 
 	# DEBUG: surface the real reason recognition succeeded/failed, instead
 	# of only finding out indirectly via an AttributeError on .words below.
-	print("DEBUG Azure result reason:", speech_recognition_result.reason)
+	pass  # Private speech content is not logged.
 	if speech_recognition_result.reason == speechsdk.ResultReason.Canceled:
 		cancellation = speech_recognition_result.cancellation_details
-		print("DEBUG Cancellation reason:", cancellation.reason)
-		print("DEBUG Cancellation error details:", cancellation.error_details)
+		pass  # Private speech content is not logged.
+		pass  # Private speech content is not logged.
 	elif speech_recognition_result.reason == speechsdk.ResultReason.NoMatch:
-		print("DEBUG NoMatch details:", speech_recognition_result.no_match_details)
+		pass  # Private speech content is not logged.
 	elif speech_recognition_result.reason == speechsdk.ResultReason.RecognizedSpeech:
-		print("DEBUG Recognized text:", speech_recognition_result.text)
+		pass  # Private speech content is not logged.
 
 	pronunciation_assessment_result = speechsdk.PronunciationAssessmentResult(speech_recognition_result)
 
@@ -63,7 +63,7 @@ def azure_transcribe(filepath, sentence, dialect):
 			for phoneme in word.phonemes:
 				pronounced_correctly.append(True if phoneme.accuracy_score >= 80 else False)
 	except Exception as e:
-		print(e)
+		pass  # Private speech content is not logged.
 		speech_recognition_result = speech_recognizer.recognize_once()
 
 		pronunciation_assessment_result = speechsdk.PronunciationAssessmentResult(speech_recognition_result)

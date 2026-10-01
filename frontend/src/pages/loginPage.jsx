@@ -37,7 +37,7 @@ function LoginPage({ user, isFetching }) {
       navigate('/dashboard');
     } catch (error) {
       const systemMessage = error.message.replace(/^Firebase:\s*/i, "");
-      toast.error("Error: " + systemMessage);
+      toast.error("Sign-in failed. Check your email and password, or try again later.");
     }
   };
 
@@ -47,7 +47,7 @@ function LoginPage({ user, isFetching }) {
       toast.success('Logged in with Google!');
     } catch (error) {
       const systemMessage = error.message.replace(/^Firebase:\s*/i, "");
-      toast.error("Google Error: " + systemMessage);
+      toast.error("Google sign-in was not completed. Please try again.");
     }
   };
 

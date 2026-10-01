@@ -5,6 +5,7 @@ import { achievements } from '../achievements.js';
 import { storage } from '../firebase.js';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { updateProfile } from "firebase/auth";
+import { toast } from "sonner";
 import { Camera, Flame, Calendar } from 'lucide-react';
 
 function ProfilePage({ user }) {
@@ -22,11 +23,7 @@ function ProfilePage({ user }) {
       </div>
     );
   }
-  
-  console.log("profile accuracyRate:", profile?.accuracyRate);
-  console.log("profile studyStreak:", profile?.studyStreak);
-  console.log("profile completedTopics:", profile?.completedTopics);
-  console.log("profile achievements:", profile?.achievements);
+
 
 
 
@@ -46,15 +43,17 @@ function ProfilePage({ user }) {
     };
   });
 
-  console.log("localAchievements:", localAchievements);
-
-
 const handleProfile = async (e) => {
   try {
     const file = e.target.files?.[0];
     if (!file || !user) return;
 
-    const storageRef = ref(storage, `users/${user.uid}/profile_${Date.now()}`);
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+      toast.error("Choose a JPG, PNG, or WebP image no larger than 2 MiB.");
+      return;
+    }
+    const ownerUid = user.uid;
+    const storageRef = ref(storage, `users/${ownerUid}/profile`);
     const snapshot = await uploadBytes(storageRef, file);
     const downloadURL = await getDownloadURL(snapshot.ref);
 
@@ -64,13 +63,9 @@ const handleProfile = async (e) => {
     setImage(downloadURL);
 
     if (setProfile) {
-      setProfile((prev) => ({
-        ...prev,
-        photoURL: downloadURL,
-      }));
+      setProfile({ ...profile, photoURL: downloadURL }, ownerUid);
     }
 
-    console.log('Profile image updated:', downloadURL);
   } catch (error) {
     console.error('Error updating profile picture:', error);
   }
@@ -105,7 +100,7 @@ const handleProfile = async (e) => {
                 </div>
               </label>
 
-              <input id="profile-pic-upload" className="hidden" type="file" accept="image/*" onChange={handleProfile} />
+              <input id="profile-pic-upload" className="hidden" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleProfile} />
               
               <h2 className="text-3xl font-black text-[var(--brand-gold)] uppercase tracking-tight text-center">{user.displayName}</h2>
               
