@@ -58,6 +58,45 @@ function SettingsPage() {
     });
   };
 
+  const handleResetDefaults = () => {
+    const defaults = {
+      brandColor: "#C5A358",
+      textColor: "#FFFFFF",
+      fontFamily: "Inter, sans-serif",
+      fontSize: "1",
+      isDark: true,
+    };
+
+    setSettings(defaults);
+
+    localStorage.setItem("app-brand-color", defaults.brandColor);
+    localStorage.setItem("app-text-color", defaults.textColor);
+    localStorage.setItem("app-font", defaults.fontFamily);
+    localStorage.setItem("app-font-size", defaults.fontSize);
+    localStorage.setItem("theme", "dark");
+
+    document.documentElement.style.setProperty(
+      "--brand-gold",
+      defaults.brandColor
+    );
+
+    document.documentElement.style.setProperty(
+      "--text-main",
+      defaults.textColor
+    );
+
+    document.documentElement.style.setProperty(
+      "--font-size-multiplier",
+      defaults.fontSize
+    );
+
+    window.dispatchEvent(new Event("theme-update"));
+
+    toast.success("Preferences reset to default!");
+  };
+
+  
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-6 relative bg-[var(--bg-main)] transition-all duration-500">
       
@@ -112,7 +151,7 @@ function SettingsPage() {
           {}
           <div className="flex items-center justify-between py-6 border-t border-[var(--border-color)]">
             <div className="space-y-1">
-              <Label className="text-xl font-bold text-[var(--brand-gold)] uppercase tracking-wide">Widgit Scale</Label>
+              <Label className="text-xl font-bold text-[var(--brand-gold)] uppercase tracking-wide">Widget Scale</Label>
               <p className="text-xs text-[var(--text-muted)] font-medium">Adjust the density of the UI</p>
             </div>
             <div className="flex gap-2 bg-black/5 dark:bg-white/5 p-1.5 rounded-2xl border border-[var(--border-color)]">
@@ -172,12 +211,21 @@ function SettingsPage() {
         </div>
       </div>
 
-      <Button 
-        onClick={() => toast.success("Preferences Saved!")}
-        className="mt-12 bg-[var(--brand-gold)] text-black hover:scale-105 active:scale-95 transition-all rounded-full px-16 py-8 text-2xl font-black shadow-2xl uppercase tracking-tighter"
-      >
-        Save & Close
-      </Button>
+      <div className="mt-12 flex items-center justify-center gap-4 flex-wrap">
+        <Button
+          onClick={handleResetDefaults}
+          className="bg-[var(--brand-gold)] text-black hover:scale-105 active:scale-95 transition-all rounded-full px-16 py-8 text-2xl font-black shadow-2xl uppercase tracking-tighter"
+        >
+          Reset to Default
+        </Button>
+
+        <Button 
+          onClick={() => toast.success("Preferences Saved!")}
+          className="bg-[var(--brand-gold)] text-black hover:scale-105 active:scale-95 transition-all rounded-full px-16 py-8 text-2xl font-black shadow-2xl uppercase tracking-tighter"
+        >
+          Save & Close
+        </Button>
+      </div>
     </div>
   );
 }
