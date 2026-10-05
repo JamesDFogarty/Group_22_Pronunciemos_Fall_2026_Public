@@ -706,8 +706,14 @@ async def checkPronunciation(data: TranscriptionData):
         print("Saved input file:", input_file)
         print("Mime type:", mime_type if mime_type else "missing")
         print("Input size:", os.path.getsize(input_file))
+        import subprocess  # (or rely on the import at line 500 if it's at module level)
 
-        audio, sampling_rate = librosa.load(input_file, sr=16000, mono=True, duration=30.0)
+        converted = "conv_" + random_string
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", random_string, "-ar", "16000", "-ac", "1", converted],
+            check=True, capture_output=True,
+        )
+        audio, sampling_rate = librosa.load(converted, sr=16000, mono=True, duration=30.0, dtype=np.int32)
         sf.write(output_file, audio, 16000)
 
         print("Converted output file:", output_file)
