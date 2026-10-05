@@ -83,7 +83,7 @@ const RegionalLesson = () => {
             setCurrentQuestion({
                 sentence: data.sentence,
                 correctAnswer: data.region,
-                audioUrl: import.meta.env.VITE_API_URL + data.audio_url
+                audioUrl: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "https://chdr.cs.ucf.edu/pronunciemos/"
             });
         } catch (err) {
             const regions = Object.keys(category.fallbacks || {});

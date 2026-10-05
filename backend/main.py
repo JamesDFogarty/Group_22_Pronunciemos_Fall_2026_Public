@@ -752,3 +752,7 @@ async def checkPronunciation(data: TranscriptionData):
             if path and os.path.exists(path):
                 os.remove(path)
                 print(f"{path} deleted successfully.")
+                
+                
+root = FastAPI(lifespan=app.router.lifespan_context)
+root.mount("/pronunciemos", app)
