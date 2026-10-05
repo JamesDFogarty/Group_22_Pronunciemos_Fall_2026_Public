@@ -32,6 +32,7 @@ function Navbar() {
 
   const links = [
     { name: 'Dashboard', path: '/dashboard' },
+    { name: 'Practice', path: '/alphabetLesson' },
     { name: 'Lessons', path: '/lessons' },
     { name: 'Settings', path: '/settings' },
     { name: 'Profile', path: '/profile' },
