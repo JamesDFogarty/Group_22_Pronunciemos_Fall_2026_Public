@@ -12,6 +12,7 @@ import soundfile as sf
 import numpy as np
 import string
 import asyncio
+import subprocess
 from collections import deque
 from pathlib import Path
 
@@ -681,6 +682,7 @@ async def testAI():
 async def checkPronunciation(data: TranscriptionData):
     input_file = None
     output_file = None
+    converted = None
 
     try:
         sentence = data.sentence
@@ -713,8 +715,8 @@ async def checkPronunciation(data: TranscriptionData):
             ["ffmpeg", "-y", "-i", input_file, "-ar", "16000", "-ac", "1", converted],
             check=True, capture_output=True,
         )
-        audio, sampling_rate = librosa.load(converted, sr=16000, mono=True, duration=30.0, dtype=np.int32)
-        sf.write(output_file, audio, 16000)
+        audio, sampling_rate = librosa.load(converted, sr=16000, mono=True, duration=30.0)  # float32, no dtype argument
+        sf.write(output_file, audio, 16000, subtype="PCM_32")
 
         print("Converted output file:", output_file)
         print("Converted output size:", os.path.getsize(output_file))
