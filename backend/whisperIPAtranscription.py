@@ -29,12 +29,14 @@ from transformers import WhisperProcessor, WhisperForConditionalGeneration
 import scipy.io.wavfile
 import scipy.signal
 import numpy as np
+import os
+MODEL_PATH = os.environ.get("IPA_MODEL_PATH", "neurlang/ipa-whisper-base")
 
 WHISPER_SAMPLING_RATE = 16000
 
 print("Loading IPA Whisper model (neurlang/ipa-whisper-base) - one-time startup cost...")
-processor = WhisperProcessor.from_pretrained("neurlang/ipa-whisper-base")
-model = WhisperForConditionalGeneration.from_pretrained("neurlang/ipa-whisper-base")
+processor = WhisperProcessor.from_pretrained(MODEL_PATH)
+model = WhisperForConditionalGeneration.from_pretrained(MODEL_PATH)
 model.config.forced_decoder_ids = None
 model.config.suppress_tokens = []
 model.generation_config.forced_decoder_ids = None
