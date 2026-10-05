@@ -708,9 +708,9 @@ async def checkPronunciation(data: TranscriptionData):
         print("Input size:", os.path.getsize(input_file))
         import subprocess  # (or rely on the import at line 500 if it's at module level)
 
-        converted = "conv_" + random_string
+        converted = "conv_" + ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + ".wav"
         subprocess.run(
-            ["ffmpeg", "-y", "-i", random_string, "-ar", "16000", "-ac", "1", converted],
+            ["ffmpeg", "-y", "-i", input_file, "-ar", "16000", "-ac", "1", converted],
             check=True, capture_output=True,
         )
         audio, sampling_rate = librosa.load(converted, sr=16000, mono=True, duration=30.0, dtype=np.int32)
