@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // This application uses the authorized backend/Admin SDK for all statistics.
+    // Admin bypasses these rules; backend ownership checks remain essential.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

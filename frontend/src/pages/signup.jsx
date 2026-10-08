@@ -39,9 +39,8 @@ function SignupPage() {
 
       toast.success('Account Created!');
       navigate('/login');
-    } catch(error) {
-      const systemMessage = error.message.replace(/^Firebase:\s*/i, "");
-      toast.error(systemMessage);
+    } catch {
+      toast.error("Couldn't create this account. Check your details or try signing in.");
     }
   };
 

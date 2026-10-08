@@ -14,20 +14,18 @@ import { CheckCircle2 } from 'lucide-react';
 import { useProfile } from '@/profileContext';
 import { lessonCategories } from '@/lessonCategories';
 import api from '@/api';
+import { readLessonSelections, writeLessonSelections } from '../apiSecurity.js';
 import { achievements, achievementChecker } from '@/achievements';
 import { toast } from 'sonner';
 
 function LessonsPage({ user }) {
   const { profile, setProfile } = useProfile();
 
-  const [selections, setSelections] = useState(() => {
-    const saved = localStorage.getItem('lessonSelections');
-    return saved ? JSON.parse(saved) : {};
-  });
+  const [selections, setSelections] = useState(() => readLessonSelections(localStorage, user?.uid));
 
   useEffect(() => {
-    console.log("completedTopics:", profile?.completedTopics);
-    console.log("achievementsToGrant:", achievementChecker(profile, achievements));
+
+
     const achievementsToGrant = achievementChecker(profile, achievements);
     if (achievementsToGrant.length === 0) return;
 
@@ -36,8 +34,8 @@ function LessonsPage({ user }) {
   }, [profile]);
 
   useEffect(() => {
-    localStorage.setItem('lessonSelections', JSON.stringify(selections));
-  }, [selections]);
+    writeLessonSelections(localStorage, user?.uid, selections);
+  }, [selections, user?.uid]);
 
   const getSafeCollection = (value) => {
     if (Array.isArray(value)) return value;
@@ -128,8 +126,8 @@ function LessonsPage({ user }) {
   
       updatedTopics[index] = true;
       setProfile({ ...profile, completedTopics: updatedTopics }, user.uid);
-    } catch (error) {
-      console.error("Topic sync failed:", error);
+    } catch {
+      // The failed update leaves the current local state available for retry.
     }
   };
 
@@ -142,8 +140,8 @@ function LessonsPage({ user }) {
         completion_date: new Date().toISOString(),
       };
       setProfile({ ...profile, achievements: newAchievements }, user.uid);
-    } catch (error) {
-      console.error("Achievement sync failed:", error);
+    } catch {
+      // The failed update leaves the current local state available for retry.
     }
   };
 

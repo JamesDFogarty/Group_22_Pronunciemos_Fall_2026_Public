@@ -21,5 +21,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Use uvicorn to run the FastAPI app
-# uvicorn main:app --host 0.0.0.0 --port 8080
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
+# Query parameters contain user IDs and activity text; do not log full URLs.
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]

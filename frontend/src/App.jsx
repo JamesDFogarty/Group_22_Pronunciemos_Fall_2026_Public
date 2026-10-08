@@ -31,7 +31,7 @@ function AppContent() {
   const { setProfile } = useProfile();
 
   const { data } = useQuery({
-    queryFn: () => (user?.uid ? fetchData(user.uid) : Promise.resolve(null)),
+    queryFn: ({ signal }) => (user?.uid ? fetchData(user.uid, signal) : Promise.resolve(null)),
     queryKey: ["profile", user?.uid],
     enabled: !!user?.uid,
     refetchOnWindowFocus: false,
@@ -103,7 +103,7 @@ function AppContent() {
         <Route path="/passwordReset" element={<PasswordReset />} />
 
         {}
-        <Route element={<ProtectedRoute user={user} />}>
+        <Route element={<ProtectedRoute key={user?.uid ?? 'signed-out'} user={user} />}>
           <Route element={<Layout user={user} />}>
             <Route path="/lessons" element={<LessonsPage user={user} />} />
             <Route path="/profile" element={<ProfilePage user={user} />} />

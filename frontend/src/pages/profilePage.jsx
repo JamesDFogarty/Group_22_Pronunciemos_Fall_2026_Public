@@ -1,8 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { TrophiesCard } from "@/components/trophies";
 import { useProfile } from '@/profileContext.jsx';
 import { achievements } from '../achievements.js';
-import { storage } from '../firebase.js';
+import { auth, storage } from '../firebase.js';
+import { sessionScope } from '../api.js';
+import { validateProfileImage } from '../apiSecurity.js';
+import { toast } from 'sonner';
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { updateProfile } from "firebase/auth";
 import { Camera, Flame, Calendar } from 'lucide-react';
@@ -10,10 +13,13 @@ import { Camera, Flame, Calendar } from 'lucide-react';
 function ProfilePage({ user }) {
   const { profile, setProfile } = useProfile();
   const [image, setImage] = useState(user?.photoURL || "");
+  const [uploading, setUploading] = useState(false);
+  const uploadVersion = useRef(0);
 
   useEffect(() => {
-    if (user?.photoURL) setImage(user.photoURL);
-  }, [user]);
+    setImage(user?.photoURL || "");
+  }, [user?.uid, user?.photoURL]);
+  useEffect(() => () => { uploadVersion.current += 1; }, [user?.uid]);
 
   if (!profile) {
     return (
@@ -23,10 +29,6 @@ function ProfilePage({ user }) {
     );
   }
   
-  console.log("profile accuracyRate:", profile?.accuracyRate);
-  console.log("profile studyStreak:", profile?.studyStreak);
-  console.log("profile completedTopics:", profile?.completedTopics);
-  console.log("profile achievements:", profile?.achievements);
 
 
 
@@ -46,20 +48,30 @@ function ProfilePage({ user }) {
     };
   });
 
-  console.log("localAchievements:", localAchievements);
 
 
 const handleProfile = async (e) => {
+  const version = ++uploadVersion.current;
+  const scope = sessionScope.snapshot();
+  const owner = user;
+  const isCurrent = () => auth.currentUser === owner && sessionScope.isCurrent(scope) && version === uploadVersion.current;
   try {
     const file = e.target.files?.[0];
-    if (!file || !user) return;
+    e.target.value = "";
+    if (!file || !owner || !isCurrent()) return;
+    validateProfileImage(file);
+    setUploading(true);
 
-    const storageRef = ref(storage, `users/${user.uid}/profile_${Date.now()}`);
-    const snapshot = await uploadBytes(storageRef, file);
+    const storageRef = ref(storage, `users/${owner.uid}/profile`);
+    const snapshot = await uploadBytes(storageRef, file, { contentType: file.type });
+    if (!isCurrent()) return;
     const downloadURL = await getDownloadURL(snapshot.ref);
+    if (!isCurrent()) return;
 
-    await updateProfile(user, { photoURL: downloadURL });
-    await user.reload();
+    await updateProfile(owner, { photoURL: downloadURL });
+    if (!isCurrent()) return;
+    await owner.reload();
+    if (!isCurrent()) return;
 
     setImage(downloadURL);
 
@@ -67,12 +79,13 @@ const handleProfile = async (e) => {
       setProfile((prev) => ({
         ...prev,
         photoURL: downloadURL,
-      }));
+      }), owner.uid);
     }
 
-    console.log('Profile image updated:', downloadURL);
-  } catch (error) {
-    console.error('Error updating profile picture:', error);
+  } catch {
+    if (isCurrent()) toast.error("Choose a JPEG, PNG, or WebP image up to 2 MiB and try again.");
+  } finally {
+    if (version === uploadVersion.current) setUploading(false);
   }
 };
 
@@ -105,7 +118,7 @@ const handleProfile = async (e) => {
                 </div>
               </label>
 
-              <input id="profile-pic-upload" className="hidden" type="file" accept="image/*" onChange={handleProfile} />
+              <input id="profile-pic-upload" className="hidden" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} onChange={handleProfile} />
               
               <h2 className="text-3xl font-black text-[var(--brand-gold)] uppercase tracking-tight text-center">{user.displayName}</h2>
               
@@ -169,4 +182,4 @@ const handleProfile = async (e) => {
   );
 }
 
-export default ProfilePage; 
+export default ProfilePage;

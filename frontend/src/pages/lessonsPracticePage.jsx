@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FaArrowLeft, FaArrowRight, FaHighlighter, FaVolumeUp } from 'react-icons/fa';
 
-import api, { renderBridge } from '../api.js';
+import api, { blobToDataURL, sessionScope } from '../api.js';
+import { escapeHtml, validSentence, readLessonSelections, writeLessonSelections } from '../apiSecurity.js';
 import { auth } from '@/firebase.js';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { useProfile } from '@/profileContext.jsx';
@@ -79,7 +80,6 @@ const generateLessonData = (topic, lesson, level) => {
   };
 };
 
-const API_URL = import.meta.env.VITE_API_URL || "https://chdr.cs.ucf.edu/pronunciemos";
 
 function LessonsPracticePage() {
   const [user] = useAuthState(auth);
@@ -134,7 +134,7 @@ useEffect(() => {
 
   const handlePlayAudio = (text) => {
     if (!text || !window.speechSynthesis) {
-      console.error("Speech synthesis not supported or no text provided.");
+
       return;
     }
 
@@ -212,7 +212,7 @@ useEffect(() => {
     const utterance = new SpeechSynthesisUtterance(sentence);
     utterance.lang = lang;
     utterance.rate = 0.8;
-    console.log(sentence);
+
     utterance.onstart = () => setIsSpeaking(true);
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
@@ -223,6 +223,15 @@ useEffect(() => {
   const [spanishSentence, setSpanishSentence] = useState("");
   const [sentenceWords, setSentenceWords] = useState({});
   const [loading, setLoading] = useState(false);
+  const [questionError, setQuestionError] = useState("");
+  const [isEvaluating, setIsEvaluating] = useState(false);
+  const questionRequestRef = useRef(null);
+  const audioRequestRef = useRef(null);
+  useEffect(() => () => {
+    questionRequestRef.current?.abort();
+    audioRequestRef.current?.abort();
+    window.speechSynthesis?.cancel();
+  }, []);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const lastParams = useRef({ topic: null, lesson: null, level: null });
   const [amountToPracticeSession, setAmountToPracticeSession] = useState(2);
@@ -289,7 +298,7 @@ useEffect(() => {
     if(!studyStreakChecked) {
       const action = studyStreakHandler(profile.lastLogin);
       const newStudyStreak = profile.studyStreak + 1;
-      console.log(action);
+
       handleStudyStreakUpdate(action, newStudyStreak);
       setStudyStreakChecked(true);
     }
@@ -320,25 +329,37 @@ useEffect(() => {
   };
 
   const fetchSentence = async () => {
+    questionRequestRef.current?.abort();
+    audioRequestRef.current?.abort();
+    const controller = new AbortController();
+    questionRequestRef.current = controller;
+    const scope = sessionScope.snapshot();
+    const isCurrent = () => !controller.signal.aborted && sessionScope.isCurrent(scope);
     setLoading(true);
+    setIsEvaluating(false);
+    setQuestionError("");
     setSpanishSentence("");
+    setSentenceWords({});
     setFeedbackBox(null);
     setSelectedText(null); 
     setHasHighlightedText(false); 
     try {
-      const res = await fetch(
-        `${API_URL}/generateSentence?chunk=${topic}&lesson=${lesson}&difficulty=${level}`,
-        { method: "POST" }
-      );
-      let data = await res.text();
-      data = data.replace(/^"|"$/g, "");
-      setSpanishSentence(data);
-      const words = parseSentence(data);
-      setSentenceWords(words);
-    } catch (err) {
-      setSpanishSentence("Error generating sentence.");
+      const response = await api.post("generateSentence", null, {
+        params: { chunk: topic, lesson, difficulty: level }, signal: controller.signal,
+      });
+      const sentence = response.data;
+      if (!validSentence(sentence)) throw new Error("Invalid question response.");
+      if (!isCurrent()) return;
+      setSpanishSentence(sentence);
+      setSentenceWords(parseSentence(sentence));
+    } catch {
+      if (!isCurrent()) return;
+      setSpanishSentence("");
+      setSentenceWords({});
+      setQuestionError("Couldn't load a practice sentence. Please regenerate and try again.");
+    } finally {
+      if (isCurrent()) setLoading(false);
     }
-    setLoading(false);
   };
 
   const parseSentence = (sentence) => {
@@ -385,25 +406,35 @@ useEffect(() => {
     };
   }, []);
 
-const sendAudioToServer = (blob) => {
-    setFeedbackBox("Pronunciation Checking Processing...");
-    const reader = new FileReader();
-
-    reader.onloadend = async () => { 
-        const base64data = reader.result.split(",")[1];
-        const generatedSentence = selectedText ? selectedText : spanishSentence;
-        let dialect = (topic === "accent_marks") ? topic : lesson;
-
+const sendAudioToServer = async (blob) => {
+    if (!validSentence(spanishSentence) || loading || isEvaluating) return;
+    audioRequestRef.current?.abort();
+    const controller = new AbortController();
+    audioRequestRef.current = controller;
+    const scope = sessionScope.snapshot();
+    const isCurrent = () => !controller.signal.aborted && sessionScope.isCurrent(scope);
+    setIsEvaluating(true);
+    setFeedbackBox("Checking pronunciation...");
+    try {
+        const dataURL = await blobToDataURL(blob);
+        if (!isCurrent()) return;
+        const base64data = dataURL.split(",")[1];
+        const generatedSentence = selectedText || spanishSentence;
+        const dialect = topic === "accent_marks" ? topic : lesson;
         const payload = { 
             base64_data: base64data, 
+            mime_type: blob.type || "audio/webm",
             sentence: generatedSentence, 
-            dialect: dialect
+            dialect,
         };
-
-        try {
-    
-            const azureResponse = await api.post("/checkPronunciation", payload);
-            const results = azureResponse.data;
+        const azureResponse = await api.post("checkPronunciation", payload, { signal: controller.signal });
+        if (!isCurrent()) return;
+        const results = azureResponse.data;
+        if (!Array.isArray(results) || !results.length || results.length > 2000 || results.some(item =>
+          !Array.isArray(item) || typeof item[0] !== "string" || item[0].length > 1000 ||
+          !["True", "False"].includes(item[1]) || !["True", "False"].includes(item[2]))) {
+          throw new Error("Invalid assessment response.");
+        }
 
             const failedLetters = results
                 .filter(item => item[1] === "False")
@@ -421,7 +452,7 @@ const sendAudioToServer = (blob) => {
                 html += (isPronouncedCorrect === "True" ? `<span class="text-green-500">` : `<span class="text-red-500">`);
                 amountCorrect += (isPronouncedCorrect === "True" ? 1 : 0);
                 html += (isStressedCorrect === "False" ? `<u>` : "");
-                html += letter;
+                html += escapeHtml(letter);
                 html += (isStressedCorrect === "False" ? `</u>` : "");
                 html += "</span>";
 
@@ -450,7 +481,7 @@ const sendAudioToServer = (blob) => {
             const isSentenceFullyPronounced = !Object.values(correctWords).includes(false);
   
             if (isSentenceFullyPronounced) {
-              console.log("Sentence pronounced correctly!");
+
               if (!isLessonComplete && !isCurrentCorrect) handleCorrectAnswer();
             } else {
 
@@ -474,35 +505,34 @@ const sendAudioToServer = (blob) => {
                       sentence: generatedSentence,
                       dialect: dialect,
                       base64_data: base64data,
+                      mime_type: blob.type || "audio/webm",
                       azure_results: results
-                  });
+                  }, { signal: controller.signal });
+                  if (!isCurrent()) return;
 
                   const finalHtml = `${statusMessage}${html}<div class='mt-6 p-4 rounded-2xl bg-black/10 border border-[var(--brand-gold)]/20 text-[20px] italic text-[var(--text-main)]'>
-                      ${coachingResponse.data.coach_tip}
+                      ${escapeHtml(coachingResponse.data.coach_tip ?? "")}
                   </div>`;
                   setFeedbackBox(finalHtml);
-              } catch (coachError) {
-                  console.error("Coaching failed:", coachError);
+              } catch {
+                  if (!isCurrent()) return;
                   setFeedbackBox(`${statusMessage}${html}`);
               }
             }
 
-        } catch (error) {
-            console.error("Evaluation flow failed:", error);
-            setFeedbackBox("<span class='text-red-500'>Connection error. Please check your network.</span>");
-        }
-    };
-  
-    reader.readAsDataURL(blob);
+    } catch {
+      if (isCurrent()) setFeedbackBox("<span class='text-red-500'>Couldn't assess this recording. Please try again.</span>");
+    } finally {
+      if (isCurrent()) setIsEvaluating(false);
+    }
 };
-
 
   const handleAudioRecording = async (blob) => {
-  setFeedbackBox("Processing...");
-  setRecordedAudio(blob);
-  sendAudioToServer(blob);
-  handleActivityHistory();
-};
+    if (!validSentence(spanishSentence) || loading || isEvaluating) return;
+    setRecordedAudio(blob);
+    void sendAudioToServer(blob);
+    void handleActivityHistory();
+  };
 
   const handleActivityHistory = async () => {
     let activity = `Practiced ${topic} lesson ${lesson}, at ${level} difficulty.`;
@@ -517,11 +547,11 @@ const sendAudioToServer = (blob) => {
         cur.push(activity);
         const updated = {...profile, activities: cur};
         setProfile(updated, user.uid);
-        await api.patch(`/updateActivityHistory?uid=${user.uid}&activity=${activity}`);
+        await api.patch("updateActivityHistory", null, { params: { uid: user.uid, activity } });
         setPracticed(true);
-      } catch (error) {
-        console.log(error);
-      }
+      } catch {
+      // The failed update leaves the current local state available for retry.
+    }
     }
   };
 
@@ -529,23 +559,23 @@ const sendAudioToServer = (blob) => {
     switch (action) {
       case 'updateStudyStreak': {
         try {
-          api.patch(`/updateStudyStreak?uid=${user.uid}&new_streak=${newStudyStreak}`);
+          await api.patch(`/updateStudyStreak?uid=${user.uid}&new_streak=${newStudyStreak}`);
           const updated = { ...profile, studyStreak: newStudyStreak, lastLogin: new Date().toISOString().replace('T', ' ').slice(0,19)};
           setProfile(updated, user.uid);
           toast(`Congrats, you've hit a study streak of ${newStudyStreak}!`);
-        } catch (error) {
-          console.log(error);
-        }
+        } catch {
+      // The failed update leaves the current local state available for retry.
+    }
         break;
       }
       case 'updateLastLogin': {
         try {
-          api.patch(`/updateStudyStreak?uid=${user.uid}&new_streak=${0}`);
+          await api.patch(`/updateStudyStreak?uid=${user.uid}&new_streak=${0}`);
           const updated = { ...profile, studyStreak: 0, lastLogin: new Date().toISOString().replace('T', ' ').slice(0,19)};
           setProfile(updated, user.uid);
-        } catch (error) {
-          console.log(error);
-        }
+        } catch {
+      // The failed update leaves the current local state available for retry.
+    }
         break;
       }
       default:
@@ -584,8 +614,7 @@ const sendAudioToServer = (blob) => {
     } , 10000);
 
     if (topic && lesson && level) {
-      const savedSelections = localStorage.getItem('lessonSelections');
-      const selections = savedSelections ? JSON.parse(savedSelections) : {};
+      const selections = readLessonSelections(localStorage, user?.uid);
       const currentTopicProgress = selections[topic] || {};
       const completedCombos = currentTopicProgress.completedCombinations || {};
       const comboKey = `${lesson}-${level}`;
@@ -601,7 +630,7 @@ const sendAudioToServer = (blob) => {
           }
         }
       };
-      localStorage.setItem('lessonSelections', JSON.stringify(updatedSelections));
+      writeLessonSelections(localStorage, user?.uid, updatedSelections);
     }
 
     try {
@@ -659,19 +688,19 @@ const sendAudioToServer = (blob) => {
         };
         setProfile(updated, user.uid);
       }
-    } catch (error) {
-      console.log("Trophy Error:", error);
+    } catch {
+      // The failed update leaves the current local state available for retry.
     }
   };
 
   const completePracticeSession = async () => {
     try {
       const sessions = profile.practiceSessions + 1;
-      api.patch(`/updatePracticeSessions?uid=${user.uid}&new_session_value=${sessions}`);
+      await api.patch(`/updatePracticeSessions?uid=${user.uid}&new_session_value=${sessions}`);
       const updated = { ...profile, practiceSessions: sessions};
       setProfile(updated, user.uid);
-    } catch (error) {
-      console.log(error);
+    } catch {
+      // The failed update leaves the current local state available for retry.
     }
   };
 
@@ -680,8 +709,8 @@ const sendAudioToServer = (blob) => {
       await api.patch(`/updateCompletedCombos?uid=${user.uid}&lesson=${lesson}&topic=${topicIndex}&level=${level}`);
       await api.patch(`/updateComboCount?uid=${user.uid}&new_combo_count=${newComboCount}`);
       await api.patch(`/updateAccuracy?uid=${user.uid}&new_accuracy=${newAccuracy}`);
-    } catch (error) {
-      console.log(error);
+    } catch {
+      // The failed update leaves the current local state available for retry.
     }
   };
 
@@ -766,6 +795,7 @@ const sendAudioToServer = (blob) => {
                 )}
               </div>
 
+              {questionError && <p role="alert" className="mt-4 text-red-500">{questionError}</p>}
               {feedbackHTML && (
                 <div
                   className="mt-6 w-full rounded-2xl border-2 border-[var(--border-color)] px-6 py-4 text-center"
@@ -776,7 +806,7 @@ const sendAudioToServer = (blob) => {
               <div className="flex flex-wrap justify-center gap-4 mt-8">
                 <Button
                   onClick={() => handlePlayAudio(spanishSentence)}
-                  disabled={loading || isSpeaking}
+                  disabled={loading || isSpeaking || !validSentence(spanishSentence)}
                   className="h-20 w-20 rounded-full bg-[var(--brand-gold)] text-black hover:scale-110 active:scale-95 transition-all shadow-lg"
                 >
                   <FaVolumeUp size={28} />
@@ -808,7 +838,7 @@ const sendAudioToServer = (blob) => {
                 </p>
                 <Button
                   onClick={handleCaptureSelection}
-                  disabled={!hasHighlightedText}
+                  disabled={!hasHighlightedText || !validSentence(spanishSentence)}
                   className={`rounded-full px-10 py-7 font-black transition-all uppercase text-xs tracking-[0.2em] ${
                     hasHighlightedText 
                     ? "bg-white text-black scale-105 shadow-2xl border-none" 
@@ -822,7 +852,8 @@ const sendAudioToServer = (blob) => {
             </div>
   
             <div className="w-full max-w-2xl p-10 rounded-[40px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] relative shadow-inner">
-              <AudioRecorder onRecordingComplete={handleAudioRecording} />
+              <AudioRecorder onRecordingComplete={handleAudioRecording} disabled={loading || !validSentence(spanishSentence)} />
+              {isEvaluating && <p role="status" className="mt-3 text-center">Checking your recording...</p>}
               {selectedText && (
                 <div className="mt-8 text-center animate-in fade-in zoom-in-95 duration-500">
                   <span className="text-[10px] font-black uppercase text-[var(--brand-gold)] tracking-[0.3em]">Currently Targeting</span>

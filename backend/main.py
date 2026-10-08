@@ -1,83 +1,90 @@
-import os
-import json
-import base64
-import uvicorn
-from fastapi import FastAPI, HTTPException, Form, Request
-from fastapi.responses import JSONResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-import random
-import librosa
-import soundfile as sf
-import numpy as np
-import string
+"""Pronunciemos API. Authentication and HTTP limits apply to every private route."""
 import asyncio
-import subprocess
-from collections import deque
-from pathlib import Path
-
-import firebase_admin
-from firebase_admin import credentials, auth, firestore
-from google.cloud.firestore_v1.base_query import FieldFilter
-
-from pydantic import BaseModel
-
-from models import LoginSchema, SignUpSchema, ChunkSchema, BaseSchema
-
-
-
-#import pyrebase
-#import config
-from datetime import datetime, timezone
-from google.cloud.firestore_v1.base_query import FieldFilter
-from openai import OpenAI
-
-import pronunciationChecking
-import pronunciationFeedback
-import ipaTransliteration as epi
-import whisperIPAtranscription as stt
+import base64
+import json
+import logging
+import os
 import random
-import librosa
-import soundfile as sf
-import numpy as np
-import string
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Annotated, Literal
 
 from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from google.cloud.firestore_v1.base_query import FieldFilter
+
+from models import (AudioData, BaseSchema, CoachingData, Counter, Identifier,
+                    Topic, TranscriptionData, UID)
+from security import SecurityMiddleware, firebase_app, finish_thread
+
 load_dotenv()
-
-import requests
-import traceback
-import httpx
-
-if not firebase_admin._apps:
-    #check if file exists
-    if os.path.exists("spanish-pronunciation-pro-firebase-adminsdk-fbsvc-c91263f812.json"):
-        cred = credentials.Certificate("spanish-pronunciation-pro-firebase-adminsdk-fbsvc-c91263f812.json")
-    else:
-        firebase_creds_json = os.environ.get("FIREBASE_CREDENTIALS")
-        temp_path = "/tmp/firebase_credentials.json"
-        with open(temp_path, "w") as f:
-            f.write(firebase_creds_json)
-        cred = credentials.Certificate(temp_path)
-    firebase_admin.initialize_app(cred)
-
-
-app = FastAPI(
-    root_path="/pronunciemos",
-    description = "API's for the Spanish Pronunciation Pro Project",
-    title = "SPP API's",
-    
-)
-
-app.mount("/audio", StaticFiles(directory="audio"), name="audio")
-
-with open("accent_metadata.json", "r", encoding="utf-8") as f:
-    accent_data = json.load(f)
-
-
+logger = logging.getLogger("pronunciemos.api")
 BASE_DIR = Path(__file__).resolve().parent
-
 QUESTION_BANK_PATH = BASE_DIR / "question_bank.json"
+development = os.environ.get("APP_ENV", "production") == "development"
+app = FastAPI(
+    description="API for the Spanish Pronunciation Pro Project",
+    title="SPP API",
+    docs_url="/docs" if development else None,
+    redoc_url="/redoc" if development else None,
+    openapi_url="/openapi.json" if development else None,
+)
+app.mount("/audio", StaticFiles(directory=str(BASE_DIR / "audio")), name="audio")
+with (BASE_DIR / "accent_metadata.json").open(encoding="utf-8") as metadata:
+    accent_data = json.load(metadata)
+
+# CORS wraps the boundary so even authentication/size errors carry CORS headers.
+app.add_middleware(SecurityMiddleware)
+origins = ["https://chdr.cs.ucf.edu", "https://spanish-pronunciation-pro.vercel.app",
+           "https://spanish-pronunciation-pro-nine.vercel.app"]
+if development:
+    origins += ["http://localhost:3002", "http://localhost:5173", "http://127.0.0.1:5173"]
+if os.environ.get("CORS_ORIGINS"):
+    origins = [origin.strip() for origin in os.environ["CORS_ORIGINS"].split(",") if origin.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=False,
+                   allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+                   allow_headers=["Authorization", "Content-Type"])
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(_request, _error):
+    # Pydantic's default errors include input values, potentially audio or PII.
+    return JSONResponse({"detail": "Invalid request parameters."}, status_code=422)
+
+
+@app.exception_handler(Exception)
+async def internal_error(_request, error):
+    logger.error("Request failed (%s)", type(error).__name__)
+    return JSONResponse({"detail": "Service temporarily unavailable."}, status_code=503,
+                        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                                 "Referrer-Policy": "no-referrer"})
+
+
+@lru_cache(maxsize=1)
+def database():
+    from firebase_admin import firestore
+    return firestore.client(app=firebase_app())
+
+
+def stats_document(uid):
+    documents = database().collection("user_stats").where(
+        filter=FieldFilter("id", "==", uid)).limit(1).get(timeout=10)
+    if not documents:
+        raise HTTPException(404, "User statistics not found.")
+    return documents[0]
+
+
+def update_stats(uid, updates):
+    document = stats_document(uid)
+    database().collection("user_stats").document(document.id).update(updates, timeout=10)
+    return JSONResponse({"message": "User statistics updated."}, status_code=201)
 
 
 def normalize_bank_key(value: str) -> str:
@@ -177,342 +184,118 @@ def refill_question_queue(key):
     return queue
 
 @app.get("/")
-async def root():
+async def root_health():
     return {"message": "Pronunciemos backend is online", "status": "success"}
 
 
-'''
-if __name__ == "__main__":
-    uvicorn.run("main:app", host="127.0.0.1", port=8080, reload=True)
-'''
-
-
-origins = [
-    "http://localhost:3002",
-    "https://chdr.cs.ucf.edu", 
-    "http://chdr.cs.ucf.edu:3002",
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://spanish-pronunciation-pro.vercel.app",
-	"https://spanish-pronunciation-pro-nine.vercel.app"
-]
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins = origins,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-db = firestore.client()
-#firebase = pyrebase.initialize_app(config.firebaseConfig)
-
-class AudioData(BaseModel):
-    base64_data: str
-
-from typing import Optional
-
-class TranscriptionData(BaseModel):
-     sentence: str
-     base64_data: str
-     dialect: str
-     mime_type: Optional[str] = None
-
-"""class TranscriptionData(BaseModel):
-     sentence: str
-     base64_data: str
-     dialect: str
-"""
-###
-# openai import
-import openai
-openai.api_key = os.getenv("OPENAI_API_KEY")
-
-#gemini import
-import google.generativeai as genai
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-generation_config = {
-  "temperature": 0.4,
-}
-
-model = genai.GenerativeModel(
-  model_name="gemini-2.5-flash",
-  generation_config=generation_config,
-)
-
-
-@app.post("/sendVoiceNote")
-async def send_voice_note(data: AudioData):
-    try:
-        # Decode base64 string
-        audio_bytes = base64.b64decode(data.base64_data)
-
-        # Write to disk
-        audio_file_name = "audio.webm"
-        with open(audio_file_name, "wb") as f:
-            f.write(audio_bytes)
-
-        # Transcribe using OpenAI Whisper
-        with open(audio_file_name, "rb") as audio_file:
-            transcript = openai.audio.transcriptions.create(
-                model="whisper-1",
-                file=audio_file,
-                response_format="text",
-                language="es" 
-            )
-            print(f"DEBUG: Whisper heard: {transcript.text}")
-
-        return transcript  # returns raw text
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Error processing audio: {str(e)}"
-        )
-
-# user statistics are display on the profile page.
+# Synchronous Firestore routes run in FastAPI's worker pool, never on the loop.
 @app.get("/getUserStatistics")
-async def getUserStatistics(uid):
-    try:
+def getUserStatistics(uid: UID):
+    return JSONResponse({"user_stats": stats_document(uid).to_dict()}, status_code=201)
 
-        doc_ref = db.collection('user_stats')
 
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        
-        return JSONResponse(content={"user_stats": query_ref[0].to_dict()},
-                             status_code=201)
-
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error finding user statistics. {str(e)}"
-        )
-    
-# Initialize the user statistics after the user creates an account.
 @app.post("/setUserStatistics")
-async def setUserStatistics(request: BaseSchema):
+def setUserStatistics(data: BaseSchema, request: Request):
+    if data.id != request.state.uid:
+        raise HTTPException(403, "User access denied.")
+    collection = database().collection("user_stats")
+    if collection.where(filter=FieldFilter("id", "==", data.id)).limit(1).get(timeout=10):
+        raise HTTPException(409, "User statistics already exist.")
+    stats = {
+        "id": data.id, "accuracy_rate": 0, "combo_count": 0, "practice_sessions": 0,
+        "study_streak": 0, "last_login": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        "achievements": {}, "activities": [], "completed_combos": [None] * 7,
+        "completed_topics": {},
+    }
+    # Deterministic create prevents duplicate initializations racing to reset data.
+    from google.api_core.exceptions import AlreadyExists
     try:
-        date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        
-        doc_ref = db.collection('user_stats')
+        collection.document(data.id).create(stats, timeout=10)
+    except AlreadyExists:
+        raise HTTPException(409, "User statistics already exist.") from None
+    return JSONResponse({"message": "User statistics initialized."}, status_code=201)
 
-        data = {
-            'id': request.id,
-            'accuracy_rate': int(0),
-            'combo_count': int(0),
-            'practice_sessions': int(0),
-            'study_streak': int(0),
-            'last_login': date,
-            'achievements': {},
-            'activities': [],
-            'completed_combos': [None] * 7,
-            'completed_topics': {},
-        }
 
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", request.id)).get()
-        if(query_ref):
-                    raise HTTPException(
-                    status_code=400,
-                    detail= f"User statistics already exist."
-                ) 
-        else:
-            doc = doc_ref.document()
-            doc.set(data)
-            return JSONResponse(content={"message": "User statistics were successfully intialized."}, 
-                                    status_code = 201)
-        
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error intializing user statistics {str(e)}."
-        )
-
-# After calculating the users new accuracy, update the accuracy value.
 @app.patch("/updateAccuracy")
-async def updateAccuracy(uid, new_accuracy: int):
-    try:
-        doc_ref = db.collection('user_stats')
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        doc_id = query_ref[0].id
-        doc_ref = db.collection('user_stats').document(doc_id).update({"accuracy_rate": new_accuracy})
-        return JSONResponse(content={"message": f"Accuracy was successfully updated to a value of {(new_accuracy)}%" }, 
-                                    status_code = 201)
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error updating user accuracy. {str(e)}"
-        )
-    
-# When the user completes a practice session, update the value.
+def updateAccuracy(uid: UID, new_accuracy: Annotated[int, Query(ge=0, le=100)]):
+    return update_stats(uid, {"accuracy_rate": new_accuracy})
+
+
 @app.patch("/updatePracticeSessions")
-async def updatePracticeSessions(uid, new_session_value):
-    try:
-        doc_ref = db.collection('user_stats')
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        doc_id = query_ref[0].id
-        doc_ref = db.collection('user_stats').document(doc_id).update({"practice_sessions": new_session_value})
-        return JSONResponse(content={"message": f"User has successfully completed a practice session." }, 
-                                    status_code = 201)
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error completing practice session. {str(e)}"
-        )
+def updatePracticeSessions(uid: UID, new_session_value: Counter):
+    return update_stats(uid, {"practice_sessions": new_session_value})
 
-# When the user finishes all the chunks present in a lesson, update the amount of lessons they've completed.
+
 @app.patch("/updateComboCount")
-async def updateComboCount(uid, new_combo_count):
-    try:
-        doc_ref = db.collection('user_stats')
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        doc_id = query_ref[0].id
-        doc_ref = db.collection('user_stats').document(doc_id).update({"combo_count": new_combo_count})
-        return JSONResponse(content={"message": f"User has successfully completed a lesson, the amount of lessons they've completed has been incremented." }, 
-                                    status_code = 201)
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error completing lesson. {str(e)}"
-        )
-    
-# When a user logs in consecutively update their study streak.
+def updateComboCount(uid: UID, new_combo_count: Counter):
+    return update_stats(uid, {"combo_count": new_combo_count})
+
+
 @app.patch("/updateStudyStreak")
-async def updateStudyStreak(uid, new_streak):
-    try:
-        date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+def updateStudyStreak(uid: UID, new_streak: Counter):
+    return update_stats(uid, {"study_streak": new_streak,
+        "last_login": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")})
 
-        doc_ref = db.collection('user_stats')
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        doc_id = query_ref[0].id
-        doc_ref = db.collection('user_stats').document(doc_id).update({"study_streak": new_streak,
-                                                                       "last_login": date})
-        return JSONResponse(content={"message": f"User has logged in consecutively, study streak was incremented." }, 
-                                    status_code = 201)
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error updating streak. {str(e)}"
-        )
 
-# Set an achievment to true.
 @app.patch("/updateAchievements")
-async def updateAchievements(uid, achievement: str):
-     try:
-          date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+def updateAchievements(uid: UID, achievement: Literal["0", "1", "2", "3", "4", "5", "6"]):
+    document = stats_document(uid)
+    achievements = document.to_dict().get("achievements", {})
+    achievements[achievement] = {"completed": True,
+        "completion_date": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")}
+    return update_stats(uid, {"achievements": achievements})
 
-          doc_ref = db.collection('user_stats')
 
-          query_ref = doc_ref.where(filter=FieldFilter("id", "==", uid)).get()
-          
-          doc = query_ref[0]
-          doc_id = doc.id
-          achievements = doc.to_dict().get('achievements', [])
-
-          achievements[achievement] = {
-               "completed": True,
-               "completion_date": date
-          }
-          
-          doc_ref = db.collection('user_stats').document(doc_id).update({"achievements": achievements})
-
-          return JSONResponse(content={"message": f"User has successfully earned achievement {achievement}"},
-                            status_code=201)      
-        
-     except Exception as e:
-                         raise HTTPException(
-            status_code=400,
-            detail= f"Error updating achievements. {str(e)}"
-        )
-
-        
-# Push newest activity to the activities array, if the list is full then pop the old activities.
 @app.patch("/updateActivityHistory")
-async def updateActivityHistory(uid, activity):
-    try:
-        doc_ref = db.collection('user_stats')
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-        doc_id = query_ref[0].id
-        doc_ref = db.collection('user_stats').document(doc_id).get()
-        activities = doc_ref.to_dict().get('activities', [])
+def updateActivityHistory(uid: UID, activity: Annotated[str, Query(min_length=1, max_length=500)]):
+    document = stats_document(uid)
+    activities = document.to_dict().get("activities", [])[-2:]
+    activities.append(activity)
+    return update_stats(uid, {"activities": activities})
 
-        while(len(activities) >= 3 and len(activities) > 0):
-            activities.pop(0)
 
-        activities.append(activity)
+# Mirrors the existing lesson categories, including regional completion keys.
+COMBO_LESSONS = (
+    {"a", "e", "i", "o", "u"},
+    {"soft_consonants", "hard_consonants", "vowel_consonant_combos"},
+    {"ñ", "rr", "ll", "ch", "qu"},
+    {"ai", "ue", "eu", "au", "ei", "ia", "io", "oi", "ui", "ie"},
+    {"accent_marks"},
+    {"regional_differences", "mexico", "spain", "argentina", "caribe"},
+)
+COMBO_LEVELS = ({"words", "simple_sentences", "complex_sentences"},
+                {"words", "sentences"}, {"words", "sentences"},
+                {"words", "sentences"}, {"regional_practice"}, {"easy", "medium", "hard"})
 
-        doc_ref = db.collection('user_stats').document(doc_id).update({"activities": activities})
 
-        return JSONResponse(content={"message": f"User's recent activity has been added to their history.'" }, 
-                                    status_code = 201)
-
-    except Exception as e:
-        raise HTTPException(
-            status_code=400,
-            detail= f"Error updating activity history. {str(e)}"
-        )
-
-# Set a chunk to completed, (Stored as a map as firestore does not allow the storage of 2-d arrays / lists)
 @app.patch("/updateCompletedCombos")
-# chunk, lesson, difficulty
-async def updateCompletedCombos(uid, lesson: str, topic: int, level: str):
-    try:
-        doc_ref = db.collection('user_stats')
+def updateCompletedCombos(uid: UID, lesson: Identifier, topic: Topic, level: Identifier):
+    if lesson not in COMBO_LESSONS[topic] or level not in COMBO_LEVELS[topic]:
+        raise HTTPException(422, "Invalid lesson combination.")
+    document = stats_document(uid)
+    combos = document.to_dict().get("completed_combos", [])
+    if not isinstance(combos, list):
+        raise HTTPException(503, "User progress unavailable.")
+    combos += [None] * max(0, 7 - len(combos))
+    if combos[topic] is None:
+        combos[topic] = {}
+    combos[topic][lesson + "-" + level] = True
+    return update_stats(uid, {"completed_combos": combos})
 
-        query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
 
-        doc = query_ref[0]
-        doc_id = doc.id
-        data = doc.to_dict()
-        combos = data.get('completed_combos', [])
-
-        if combos[topic] is None:
-              combos[topic] = {}
-
-        combos[topic][lesson+"-"+level] = True
-
-        doc_ref = db.collection('user_stats').document(doc_id).update({"completed_combos": combos})
-
-        return JSONResponse(content={"message": "Chunk was successfully updated."},
-                            status_code=201)
-    except Exception as e:
-                raise HTTPException(
-            status_code=400,
-            detail= f"Error updating chunk progress. {str(e)}"
-        )
-
-# Updates the lesson progress array in the lessons collection.
 @app.patch("/updateTopicProgress")
-async def updateTopicProgress(uid, topic: int):
-     try:
-
-          doc_ref = db.collection('user_stats')
-          query_ref = doc_ref.where(filter= FieldFilter("id", "==", uid)).get()
-
-          doc = query_ref[0]
-          doc_id = doc.id
-          topics = doc.to_dict().get('completed_topics', {})
-
-          print(topics)
-
-          topics[str(topic)] = True
-
-          doc_ref = db.collection('user_stats').document(doc_id).update({"completed_topics": topics})
-
-          return JSONResponse(content={"message": "Lesson progress was successfully updated."}, 
-                                    status_code = 201)
-        
-     except Exception as e:
-         raise HTTPException(
-              status_code=400,
-              detail= f"Error updating lesson progress. {str(e)}"
-         )
+def updateTopicProgress(uid: UID, topic: Topic):
+    document = stats_document(uid)
+    topics = document.to_dict().get("completed_topics", {})
+    topics[str(topic)] = True
+    return update_stats(uid, {"completed_topics": topics})
 
 
 @app.post("/generateSentence")
 async def generateSentence(
-    chunk: str,
-    lesson: str,
-    difficulty: str
+    chunk: Identifier,
+    lesson: Identifier,
+    difficulty: Identifier
 ):
     """
     Return one premade question without repeating questions
@@ -531,12 +314,7 @@ async def generateSentence(
         if key not in QUESTION_BANK:
             raise HTTPException(
                 status_code=404,
-                detail=(
-                    "No premade questions found for "
-                    f"chunk='{chunk}', "
-                    f"lesson='{lesson}', "
-                    f"difficulty='{difficulty}'."
-                ),
+                detail="No premade questions found for this lesson.",
             )
 
         # Get the existing queue for this lesson.
@@ -565,202 +343,102 @@ async def generateSentence(
     return question["text"]
 
 
-@app.post("/get-coaching")
-async def get_coaching(data: dict):
-    failed_letters = data.get("failed_letters", [])
-    sentence = data.get("sentence", "")
-    dialect = data.get("dialect", "latam")
-    base64_audio = data.get("base64_data")
-    results = data.get("azure_results", [])
-    
-    print(f"DEBUG: Coaching request received. azure_results: {results}, Sentence: '{sentence}', Dialect: '{dialect}'")
-
-    if not failed_letters:
-        return {"coach_tip": "Perfect!"}
-
-    marked_word = ""
-    current_pos = 0
-
-    for result in results:
-        sound = result[0]      
-        is_correct = result[1] 
-       
-        sound_len = len(sound)
-        
-        original_segment = sentence[current_pos : current_pos + sound_len]
-        
-        if is_correct == "False":
-            marked_word += f"[{original_segment}]"
-        else:
-            marked_word += original_segment
-            
-        
-        current_pos += sound_len
-
-    print(f"DEBUG: Received coaching request with failed letters: {marked_word}, sentence: '{sentence}', dialect: '{dialect}'")
-
-    # DECISION TREE (primary, deterministic): classify the errors already
-    # graded by Azure into a fixed set of phonetic categories (trilled r,
-    # tapped r, enye, jota, ceceo, sheismo, intervocalic b/d/g, vowel
-    # purity, stress placement, etc.) and return a canned, reviewable tip.
-    # Same input -> same output every time, which the LLM call below can't
-    # guarantee.
-    feedback = pronunciationFeedback.generate_feedback(results, sentence, dialect)
-
-    # FALLBACK (Gemini): only used when the decision tree couldn't pin the
-    # error to one of its known categories ("general") - e.g. an unusual or
-    # compound error the tree doesn't have a rule for yet. Remove this
-    # block entirely if you'd rather always stay deterministic.
-    if feedback["category"] != "general" or not base64_audio:
-        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
-
-    prompt = [
-        { "mime_type": "audio/wav", "data": base64_audio },
-        f"SYSTEM: High-precision grading (Azure) confirmed errors in these bracketed zones: {marked_word} for the word/text '{sentence}', with focus on '{dialect}' dialect/sound. "
-        f"ANALYSIS TASK (Internal): Listen to the audio. Why did they miss the bracketed sounds? Did they substitute a word (like 'dog')? "
-        f"OUTPUT RULE: Do NOT show your internal analysis. Do NOT list '1.' or '2.' in your response. "
-        f"COACHING TIP: Provide exactly 2 sentences of direct, physical advice to the student, written in English (the student is an English speaker learning Spanish). "
-        f"Focus ONLY on the bracketed errors. If they said the wrong word entirely, tell them."
-    ]
-
-    try:
-        response = await asyncio.wait_for(
-            asyncio.to_thread(model.generate_content, prompt),
-            timeout=10,
-        )
-        return {"coach_tip": response.text.strip(), "category": "llm_fallback"}
-    except asyncio.TimeoutError:
-        print("DEBUG: Gemini coaching call timed out, falling back to deterministic tip.")
-        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
-    except Exception as e:
-        print(f"DEBUG: Gemini coaching call failed ({e}), falling back to deterministic tip.")
-        return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
-
-@app.post("/generateRegionalSentence")
-async def generateRegionalSentence(topic: str, region: str = ""):
-    try:
-        matches = [
-            item for item in accent_data
-        ]
-        if not matches:
-            raise HTTPException(status_code=404, detail="No matching audio clips found")
-
-        clip = random.choice(matches)
-
-        return {
-            "sentence": clip["sentence"],
-            "region": clip["accent"],
-            "audio_url": f"audio/{clip['file']}",
-            "clip_id": clip["id"]
-        }
-
-    except Exception as e:
-        print(f"Audio clip selection error: {e}")
-        raise HTTPException(status_code=500, detail=f"Error loading audio: {str(e)}")
-    
+def transcribe_worker(data):
+    from audio_security import validated_audio
+    from openai import OpenAI
+    with validated_audio(data.base64_data, data.mime_type) as (_source, wav):
+        with OpenAI(api_key=os.getenv("OPENAI_API_KEY"), timeout=30, max_retries=0) as client:
+            with open(wav, "rb") as recording:
+                transcript = client.audio.transcriptions.create(
+                    model="whisper-1", file=recording, response_format="text", language="es")
+        return {"transcript": transcript if isinstance(transcript, str) else transcript.text}
 
 
+@app.post("/sendVoiceNote")
+async def send_voice_note(data: AudioData):
+    return await finish_thread(transcribe_worker, data)
 
-@app.get("/testAI")
-async def testAI():
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-    try:
-        # A tiny 2-word prompt
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": "Say hi"}],
-            max_tokens=5,
-            timeout=200.0
-        )
-        return {"status": "success", "response": response.choices[0].message.content}
-    except Exception as e:
-        return {"status": "error", "detail": str(e)}
 
+def assessment_worker(data):
+    from audio_security import validated_audio
+    with validated_audio(data.base64_data, data.mime_type) as (_source, wav):
+        import pronunciationChecking
+        import whisperIPAtranscription as stt
+        if data.dialect == "accent_marks":
+            return pronunciationChecking.correct_pronunciation_with_accents(data.sentence, wav)
+        # Executor waits for both workers, even when one fails, before the
+        # TemporaryDirectory can delete their shared request-local WAV.
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            azure = executor.submit(pronunciationChecking.correct_pronunciation_azure,
+                                    data.sentence, wav, data.dialect)
+            whisper = executor.submit(stt.transcribe, wav)
+            output, whisper_ipa = azure.result(), whisper.result()
+        return pronunciationChecking.attach_heard_phonemes(
+            data.sentence, data.dialect, output, whisper_ipa)
 
 
 @app.post("/checkPronunciation")
 async def checkPronunciation(data: TranscriptionData):
-    input_file = None
-    output_file = None
-    converted = None
+    return await finish_thread(assessment_worker, data)
 
-    try:
-        sentence = data.sentence
-        audio_bytes = base64.b64decode(data.base64_data)
-        mime_type = (data.mime_type or "").split(";")[0].strip().lower()
 
-        ext_map = {
-            "audio/webm": ".webm",
-            "audio/wav": ".wav",
-            "audio/x-wav": ".wav",
-            "audio/mp4": ".mp4",
-            "audio/mpeg": ".mp3",
-            "audio/ogg": ".ogg",
-        }
+@lru_cache(maxsize=1)
+def coaching_model():
+    import google.generativeai as genai
+    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+    return genai.GenerativeModel(model_name="gemini-2.5-flash",
+                                generation_config={"temperature": 0.4})
 
-        input_ext = ext_map.get(mime_type, ".webm")
-        input_file = ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + input_ext
-        output_file = "tmp_" + ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + ".wav"
 
-        with open(input_file, "wb") as f:
-            f.write(audio_bytes)
+def coaching_worker(data):
+    from contextlib import nullcontext
+    from audio_security import validated_audio
+    # Validate optional audio even if deterministic feedback will be enough.
+    context = validated_audio(data.base64_data, data.mime_type) if data.base64_data else nullcontext(None)
+    with context as paths:
+        import pronunciationFeedback
+        feedback = pronunciationFeedback.generate_feedback(data.azure_results, data.sentence, data.dialect)
+        if not data.failed_letters:
+            return {"coach_tip": "Perfect!"}
+        if feedback["category"] != "general" or not paths:
+            return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
+        position, marked = 0, ""
+        for result in data.azure_results:
+            segment = data.sentence[position:position + len(result[0])]
+            marked += f"[{segment}]" if result[1] == "False" else segment
+            position += len(result[0])
+        prompt = [
+            {"mime_type": "audio/wav", "data": Path(paths[1]).read_bytes()},
+            f"High-precision grading confirmed errors in these bracketed zones: {marked} "
+            f"for '{data.sentence}', focusing on '{data.dialect}'. Provide exactly two sentences "
+            "of direct physical pronunciation advice in English. Focus on bracketed errors. "
+            "Do not show internal analysis or numbered lists.",
+        ]
+        try:
+            response = coaching_model().generate_content(prompt, request_options={"timeout": 10})
+            return {"coach_tip": response.text.strip(), "category": "llm_fallback"}
+        except Exception as exc:
+            logger.warning("Coaching fallback unavailable (%s)", type(exc).__name__)
+            return {"coach_tip": feedback["coach_tip"], "category": feedback["category"]}
 
-        print("Saved input file:", input_file)
-        print("Mime type:", mime_type if mime_type else "missing")
-        print("Input size:", os.path.getsize(input_file))
-        import subprocess  # (or rely on the import at line 500 if it's at module level)
 
-        converted = "conv_" + ''.join(random.choices(string.ascii_letters + string.digits, k=20)) + ".wav"
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", input_file, "-ar", "16000", "-ac", "1", converted],
-            check=True, capture_output=True,
-        )
-        audio, sampling_rate = librosa.load(converted, sr=16000, mono=True, duration=30.0)  # float32, no dtype argument
-        sf.write(output_file, audio, 16000, subtype="PCM_32")
+@app.post("/get-coaching")
+async def get_coaching(data: CoachingData):
+    return await finish_thread(coaching_worker, data)
 
-        print("Converted output file:", output_file)
-        print("Converted output size:", os.path.getsize(output_file))
 
-        if data.dialect == "accent_marks":
-            # This lesson already used Whisper internally (sequentially) -
-            # unaffected by this change other than getting the preloaded,
-            # already-faster model from the restructured module.
-            output = pronunciationChecking.correct_pronunciation_with_accents(sentence, output_file)
-        else:
-            # Run Azure grading and Whisper IPA transcription concurrently
-            # instead of back-to-back. Azure's call is blocking network I/O
-            # and Whisper's is blocking CPU inference, so both are wrapped
-            # in asyncio.to_thread and awaited together via gather() - total
-            # added latency is max(azure_time, whisper_time), not the sum.
-            azure_task = asyncio.to_thread(
-                pronunciationChecking.correct_pronunciation_azure, sentence, output_file, data.dialect
-            )
-            whisper_task = stt.transcribe_async(output_file)
+@app.post("/generateRegionalSentence")
+async def generateRegionalSentence(topic: Literal["regional_differences"],
+        region: Literal["", "mexico", "spain", "argentina", "caribe"] = ""):
+    # Preserve selection from the full bank: this exercise asks the student to
+    # identify a region, so filtering by the suggested region reveals the answer.
+    if not accent_data:
+        raise HTTPException(404, "No matching audio clips found.")
+    clip = random.choice(accent_data)
+    return {"sentence": clip["sentence"], "region": clip["accent"],
+            "audio_url": f"audio/{clip['file']}", "clip_id": clip["id"]}
 
-            output, whisper_ipa = await asyncio.gather(azure_task, whisper_task)
 
-            # Enrich Azure's per-phoneme output with what Whisper's model
-            # actually heard, for positions Azure marked incorrect. Adds a
-            # 5th field per row (None / "" / the heard text - see
-            # attach_heard_phonemes' docstring for what each means).
-            output = pronunciationChecking.attach_heard_phonemes(sentence, data.dialect, output, whisper_ipa)
-
-        return output
-
-    except Exception as e:
-        print("Error:", str(e))
-        traceback.print_exc()
-        raise HTTPException(
-            status_code=500,
-            detail=f"Error in pronunciation checking: {str(e)}"
-        )
-
-    finally:
-        for path in [input_file, output_file]:
-            if path and os.path.exists(path):
-                os.remove(path)
-                print(f"{path} deleted successfully.")
-                
-                
-root = FastAPI(lifespan=app.router.lifespan_context)
+# Both supported deployment entry points use the same secured application.
+root = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 root.mount("/pronunciemos", app)

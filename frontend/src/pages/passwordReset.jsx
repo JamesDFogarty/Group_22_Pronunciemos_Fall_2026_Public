@@ -24,20 +24,11 @@ function passwordReset() {
 
     try {
       await sendPasswordResetEmail(auth, email);
-      toast.success(<>Password Reset Email Sent! 
-      <br /> Please check your Spam!</>);
+      toast.success("If this email can receive a reset link, it will arrive shortly. Check your spam folder.");
       setTimeout(() => navigate('/login'), 3000);
-    } catch (error) {
-      switch (error.code) {
-        case "auth/invalid-email":
-          toast.error("Email is not valid.");
-          break;
-        case "auth/user-not-found":
-          toast.error("No account found with this email.");
-          break;
-        default:
-          toast.error("Error sending reset email.");
-      }
+    } catch {
+      toast.success("If this email can receive a reset link, it will arrive shortly. Check your spam folder.");
+      setTimeout(() => navigate('/login'), 3000);
     }
   };
 
@@ -94,4 +85,4 @@ function passwordReset() {
   );
 }
 
-export default passwordReset; 
+export default passwordReset;

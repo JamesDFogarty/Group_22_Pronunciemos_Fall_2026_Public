@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import Confetti from 'react-confetti';
 import { lessonCategories } from '@/lessonCategories';
@@ -10,7 +10,8 @@ import { FaArrowLeft, FaArrowRight, FaVolumeUp } from 'react-icons/fa';
 
 import { useProfile } from '@/profileContext.jsx';
 import { auth } from '@/firebase';
-import axios from 'axios';
+import api, { sessionScope } from '../api.js';
+import { backendDestination, validSentence } from '../apiSecurity.js';
 
 const RegionalLesson = () => {
     const [searchParams] = useSearchParams();
@@ -29,6 +30,14 @@ const RegionalLesson = () => {
     const [isRegenerating, setIsRegenerating] = useState(false);
     const [showConfetti, setShowConfetti] = useState(false);
     const [feedback, setFeedback] = useState(null);
+    const questionRequestRef = useRef(null);
+    const audioRef = useRef(null);
+    const nextQuestionTimer = useRef(null);
+    useEffect(() => () => {
+      questionRequestRef.current?.abort();
+      audioRef.current?.pause();
+      clearTimeout(nextQuestionTimer.current);
+    }, []);
 
     const isCurrentComboComplete = profile?.completedCombos?.[5]?.[`${topicId}-easy`] === true;
     //const isCurrentComboComplete = profile?.completedCombos?.[5]?.[topicId] === true;
@@ -49,9 +58,9 @@ const RegionalLesson = () => {
         curCombos[5] = regionalCombos;
       
         try {
-          await axios.patch(`${import.meta.env.VITE_API_URL}/updateTopicProgress?uid=${user.uid}&topic=5`);
+          await api.patch("updateTopicProgress", null, { params: { uid: user.uid, topic: 5 } });
           
-          await axios.patch(`${import.meta.env.VITE_API_URL}/updateCompletedCombos?uid=${user.uid}&topic=5&lesson=${topicId}&level=easy`);
+          await api.patch("updateCompletedCombos", null, { params: { uid: user.uid, topic: 5, lesson: topicId, level: "easy" } });
       
           setProfile({ 
             ...profile, 
@@ -60,55 +69,55 @@ const RegionalLesson = () => {
           }, user.uid);
           
           toast.success("🏆 Trophy Unlocked: World Traveler!");
-        } catch (err) {
-          console.error("Progress save failed:", err);
-          setProfile({ ...profile, completedTopics: updatedTopics, completedCombos: curCombos }, user.uid);
+        } catch {
+          toast.error("Couldn't save your progress. Please try again.");
         }
       };
 
     const generateQuestion = async () => {
         if (!category) return;
+        questionRequestRef.current?.abort();
+        clearTimeout(nextQuestionTimer.current);
+        audioRef.current?.pause();
+        const controller = new AbortController();
+        questionRequestRef.current = controller;
+        const scope = sessionScope.snapshot();
+        const isCurrent = () => !controller.signal.aborted && sessionScope.isCurrent(scope);
         setFeedback(null);
+        setCurrentQuestion(null);
         setIsRegenerating(true);
         try {
             const randomLesson = category.lessons[Math.floor(Math.random() * category.lessons.length)];
-            const regionValue = randomLesson.value;
-    
-            const response = await fetch(
-                //`${import.meta.env.VITE_API_URL}/generateRegionalSentence?topic=${topicId}&region=${regionValue}&difficulty=${difficulty}`, 
-                `${import.meta.env.VITE_API_URL}/generateRegionalSentence?topic=${topicId}&region=${regionValue}`,
-                { method: "POST" }
-            );
-            const data = await response.json();
-            setCurrentQuestion({
-                sentence: data.sentence,
-                correctAnswer: data.region,
-                audioUrl: import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || "https://chdr.cs.ucf.edu/pronunciemos/"
+            const response = await api.post("generateRegionalSentence", null, {
+              params: { topic: topicId, region: randomLesson.value }, signal: controller.signal,
             });
-        } catch (err) {
-            const regions = Object.keys(category.fallbacks || {});
-            const randomRegion = regions[Math.floor(Math.random() * regions.length)];
-            setCurrentQuestion({
-                sentence: category.fallbacks[randomRegion] || "¡Hola! ¿Cómo estás?",
-                correctAnswer: randomRegion
-            });
+            const data = response.data;
+            if (!validSentence(data?.sentence) || !category.lessons.some(item => item.value === data.region) ||
+                typeof data.audio_url !== "string" || !/^audio\/[a-zA-Z0-9_-]+\.mp3$/.test(data.audio_url)) {
+              throw new Error("Invalid question response.");
+            }
+            const audioUrl = backendDestination(api.defaults.baseURL, data.audio_url);
+            if (isCurrent()) setCurrentQuestion({ sentence: data.sentence, correctAnswer: data.region, audioUrl });
+        } catch {
+            if (isCurrent()) {
+              setCurrentQuestion(null);
+              setFeedback({ type: "error", message: "Couldn't load a question. Select New Phrase to try again." });
+            }
         } finally {
-            setIsRegenerating(false);
+            if (isCurrent()) setIsRegenerating(false);
         }
     };
 
     useEffect(() => {
-        if (category) generateQuestion();
+        if (category) void generateQuestion();
     }, [category]);
 
     const handlePlayAudio = (audioUrl) => {
         if (!audioUrl) return;
-
+        audioRef.current?.pause();
         const audio = new Audio(audioUrl);
-        audio.play().catch((err) => {
-            console.error("Audio playback error:", err);
-            toast.error("Couldn't play audio.");
-        });
+        audioRef.current = audio;
+        audio.play().catch(() => toast.error("Couldn't play audio."));
     };
 
     const handleGuess = (guess) => {
@@ -127,7 +136,7 @@ const RegionalLesson = () => {
                 setIsFinished(true);
                 handleTrophyUnlock(); 
             } else {
-                setTimeout(() => {
+                nextQuestionTimer.current = setTimeout(() => {
                     generateQuestion();
                 }, 1000);
             }
@@ -201,6 +210,7 @@ const RegionalLesson = () => {
                                     <Button
                                         className="h-20 w-20 rounded-full bg-[var(--brand-gold)] text-black hover:scale-110 active:scale-95 transition-all shadow-lg"
                                         onClick={() => handlePlayAudio(currentQuestion?.audioUrl)}
+                                        disabled={!currentQuestion || isRegenerating}
                                     >
                                         <FaVolumeUp size={28} />
                                     </Button>
@@ -225,7 +235,7 @@ const RegionalLesson = () => {
                             )}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                                 {category.lessons.map((region) => (
-                                    <button key={region.value} onClick={() => handleGuess(region.value)} className="group relative py-8 px-10 rounded-[35px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] text-[var(--text-main)] font-black text-xl hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-all">
+                                    <button key={region.value} disabled={!currentQuestion || isRegenerating} onClick={() => handleGuess(region.value)} className="group relative py-8 px-10 rounded-[35px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] text-[var(--text-main)] font-black text-xl hover:border-[var(--brand-gold)] hover:text-[var(--brand-gold)] transition-all">
                                         <span className="relative z-10 uppercase tracking-widest">{region.label}</span>
                                     </button>
                                 ))}

@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validProfileImage() {
+      return request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+    }
+
+    // Overwrite one stable object instead of accumulating timestamped uploads.
+    match /users/{uid}/profile {
+      allow get, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && validProfileImage();
+    }
+
+    // Existing profile_{Date.now()} objects remain readable/deletable by owners.
+    // New uploads must use the stable path above; listing is never allowed.
+    match /users/{uid}/{fileName} {
+      allow get, delete: if isOwner(uid) && fileName.matches('^profile_[0-9]+$');
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

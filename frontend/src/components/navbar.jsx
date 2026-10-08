@@ -4,6 +4,10 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { auth } from "@/firebase";
 import { signOut } from "firebase/auth";
+import { toast } from "sonner";
+import { clearUserSession } from "../apiSecurity.js";
+import { sessionScope } from "../api.js";
+import { queryClient } from "../queryClient.jsx";
 import LOGO from '@/assets/images/LOGO.png';
 
 function Navbar() {
@@ -12,6 +16,8 @@ function Navbar() {
 
   const handleLogout = async () => {
     try {
+      sessionScope.cancel();
+      clearUserSession(queryClient, localStorage);
       localStorage.removeItem("theme");
       localStorage.removeItem("app-brand-color");
       localStorage.removeItem("app-font");
@@ -22,9 +28,8 @@ function Navbar() {
 
       await signOut(auth);
 
-      console.log("Logged out and preferences cleared.");
-    } catch (error) {
-      console.error("Error signing out:", error);
+    } catch {
+      toast.error("Couldn't sign out. Please try again.");
     }
   };
 

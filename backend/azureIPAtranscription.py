@@ -1,12 +1,71 @@
 import os 
 import azure.cognitiveservices.speech as speechsdk
 import re
+import json
+import threading
+import time
+import wave
+
+from fastapi import HTTPException
+
+
+SPEECH_TIMEOUT_SECONDS = 40
+_speech_slots = threading.BoundedSemaphore(4)
+
+
+def _recognize_with_deadline(recognizer, resources, deadline):
+	"""Bound SDK waiting without leaving a timed-out SDK reading temp files.
+
+	The SDK receives already-read PCM in memory. A timed-out daemon retains its
+	capacity slot and audio resources until it exits, bounding lingering calls.
+	"""
+	if not _speech_slots.acquire(blocking=False):
+		raise HTTPException(503, "Speech assessment is temporarily unavailable.")
+	finished = threading.Event()
+	state = {}
+
+	def recognize():
+		try:
+			# Keep the SDK stream/config alive through the native call.
+			state["result"] = recognizer.recognize_once()
+		except Exception:
+			state["failed"] = True
+		finally:
+			_ = resources
+			_speech_slots.release()
+			finished.set()
+
+	worker = threading.Thread(target=recognize, name="speech-assessment", daemon=True)
+	try:
+		worker.start()
+	except Exception:
+		_speech_slots.release()
+		raise HTTPException(503, "Speech assessment is temporarily unavailable.") from None
+	if not finished.wait(max(0, deadline - time.monotonic())):
+		raise HTTPException(503, "Speech assessment timed out. Please try again.")
+	if state.get("failed"):
+		raise HTTPException(503, "Speech assessment is temporarily unavailable.")
+	return state["result"]
 
 # Get accuracy of each IPA symbol of correct pronunciation from Azure's Pronunciation Assessment tool
 def azure_transcribe(filepath, sentence, dialect):
+	deadline = time.monotonic() + SPEECH_TIMEOUT_SECONDS
 	speech_config = speechsdk.SpeechConfig(subscription=os.getenv("AZURE_API_KEY"), endpoint=os.getenv("AZURE_ENDPOINT"))
-	speech_config.set_property(speechsdk.PropertyId.Speech_LogFilename, "azure_log.txt")
-	audio_config = speechsdk.audio.AudioConfig(filename=filepath)
+	speech_config.set_property(speechsdk.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs, "10000")
+	speech_config.set_property(speechsdk.PropertyId.SpeechServiceConnection_EndSilenceTimeoutMs, "1500")
+	speech_config.set_property(speechsdk.PropertyId.SpeechServiceConnection_EnableAudioLogging, "false")
+	# Consume the isolated, validated WAV fully before starting the SDK. It
+	# cannot continue accessing temporary files after an external-call timeout.
+	with wave.open(filepath, "rb") as wav:
+		stream_format = speechsdk.audio.AudioStreamFormat(
+			samples_per_second=wav.getframerate(), bits_per_sample=wav.getsampwidth() * 8,
+			channels=wav.getnchannels(),
+		)
+		pcm = wav.readframes(wav.getnframes())
+	stream = speechsdk.audio.PushAudioInputStream(stream_format=stream_format)
+	stream.write(pcm)
+	stream.close()
+	audio_config = speechsdk.audio.AudioConfig(stream=stream)
 	lang = ""
 	if dialect == "spain":
 		lang = "es-ES"
@@ -35,24 +94,14 @@ def azure_transcribe(filepath, sentence, dialect):
 
 	speech_recognizer = speechsdk.SpeechRecognizer(speech_config=speech_config, language=lang, audio_config=audio_config)
 	pronunciation_config = speechsdk.PronunciationAssessmentConfig(
-		json_string='{"referenceText":"' + input_sentence + '","gradingSystem":"HundredMark","granularity":"Phoneme","phonemeAlphabet":"IPA"}'
+		json_string=json.dumps({"referenceText": input_sentence, "gradingSystem": "HundredMark", "granularity": "Phoneme", "phonemeAlphabet": "IPA"})
 		)
 	
 
 	pronunciation_config.apply_to(speech_recognizer)
-	speech_recognition_result = speech_recognizer.recognize_once()
-
-	# DEBUG: surface the real reason recognition succeeded/failed, instead
-	# of only finding out indirectly via an AttributeError on .words below.
-	print("DEBUG Azure result reason:", speech_recognition_result.reason)
+	speech_recognition_result = _recognize_with_deadline(speech_recognizer, (stream, audio_config), deadline)
 	if speech_recognition_result.reason == speechsdk.ResultReason.Canceled:
-		cancellation = speech_recognition_result.cancellation_details
-		print("DEBUG Cancellation reason:", cancellation.reason)
-		print("DEBUG Cancellation error details:", cancellation.error_details)
-	elif speech_recognition_result.reason == speechsdk.ResultReason.NoMatch:
-		print("DEBUG NoMatch details:", speech_recognition_result.no_match_details)
-	elif speech_recognition_result.reason == speechsdk.ResultReason.RecognizedSpeech:
-		print("DEBUG Recognized text:", speech_recognition_result.text)
+		raise HTTPException(503, "Speech assessment is temporarily unavailable.")
 
 	pronunciation_assessment_result = speechsdk.PronunciationAssessmentResult(speech_recognition_result)
 
@@ -62,9 +111,10 @@ def azure_transcribe(filepath, sentence, dialect):
 		for word in pronunciation_assessment_result.words:
 			for phoneme in word.phonemes:
 				pronounced_correctly.append(True if phoneme.accuracy_score >= 80 else False)
-	except Exception as e:
-		print(e)
-		speech_recognition_result = speech_recognizer.recognize_once()
+	except Exception:
+		speech_recognition_result = _recognize_with_deadline(speech_recognizer, (stream, audio_config), deadline)
+		if speech_recognition_result.reason == speechsdk.ResultReason.Canceled:
+			raise HTTPException(503, "Speech assessment is temporarily unavailable.")
 
 		pronunciation_assessment_result = speechsdk.PronunciationAssessmentResult(speech_recognition_result)
 		if (hasattr(pronunciation_assessment_result, "words")):

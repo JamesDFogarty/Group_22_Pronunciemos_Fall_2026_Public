@@ -1,117 +1,145 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Button } from "@/components/ui/button"; 
 import { FaMicrophone, FaStop, FaPlay } from "react-icons/fa";
+import { createRecordingGate, MAX_AUDIO_BYTES, MAX_RECORDING_MS } from "../apiSecurity.js";
 
-function AudioRecorder({ onRecordingComplete }) {
+function AudioRecorder({ onRecordingComplete, disabled = false }) {
   const [isRecording, setIsRecording] = useState(false);
+  const [isStarting, setIsStarting] = useState(false);
   const [audioBlob, setAudioBlob] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
   const mediaRecorderRef = useRef(null);
-  const audioChunksRef = useRef([]);
-  // Ref to manage playback and prevent overlapping audio
+  const streamRef = useRef(null);
+  const timerRef = useRef(null);
   const activeAudioRef = useRef(null);
+  const audioUrlRef = useRef(null);
+  const mountedRef = useRef(true);
+  const disabledRef = useRef(disabled);
+  const callbackRef = useRef(onRecordingComplete);
+  const recordingGateRef = useRef(createRecordingGate());
+  const startingRef = useRef(false);
+  disabledRef.current = disabled;
+  callbackRef.current = onRecordingComplete;
 
-  // Cleanup audio on unmount to prevent ghost sounds
-  useEffect(() => {
-    return () => {
-      if (activeAudioRef.current) {
-        activeAudioRef.current.pause();
-      }
-    };
+  const stopTracks = useCallback((stream = streamRef.current) => {
+    stream?.getTracks().forEach(track => track.stop());
+    if (streamRef.current === stream) streamRef.current = null;
   }, []);
-
-  const getSupportedMimeType = () => {
-    const mimeTypes = [
-      'audio/webm;codecs=opus',
-      'audio/webm',
-      'audio/mp4',
-      'audio/ogg;codecs=opus',
-      'audio/ogg'
-    ];
-  
-    for (const type of mimeTypes) {
-      if (MediaRecorder.isTypeSupported(type)) {
-        return type;
-      }
-    }
-  
-    return '';
-  };
-  
-  const handleStartRecording = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      audioChunksRef.current = [];
-  
-      const mimeType = getSupportedMimeType();
-  
-      mediaRecorderRef.current = mimeType
-        ? new MediaRecorder(stream, { mimeType })
-        : new MediaRecorder(stream);
-  
-      console.log("Recorder mimeType:", mediaRecorderRef.current.mimeType);
-  
-      mediaRecorderRef.current.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
-      };
-  
-      mediaRecorderRef.current.onstop = () => {
-        const actualType =
-          mediaRecorderRef.current?.mimeType ||
-          audioChunksRef.current?.[0]?.type ||
-          'audio/webm';
-  
-        const blob = new Blob(audioChunksRef.current, { type: actualType });
-  
-        console.log("Final blob type:", blob.type);
-        console.log("Final blob size:", blob.size);
-  
-        setAudioBlob(blob);
-  
-        if (onRecordingComplete) {
-          onRecordingComplete(blob);
-        }
-  
-        stream.getTracks().forEach(track => track.stop());
-      };
-  
-      mediaRecorderRef.current.start();
-      setIsRecording(true);
+  const stopPlayback = useCallback(() => {
+    activeAudioRef.current?.pause();
+    activeAudioRef.current = null;
+    if (audioUrlRef.current) URL.revokeObjectURL(audioUrlRef.current);
+    audioUrlRef.current = null;
+  }, []);
+  const handleStopRecording = useCallback(() => {
+    clearTimeout(timerRef.current);
+    if (mediaRecorderRef.current?.state === "recording") mediaRecorderRef.current.stop();
+    stopTracks();
+    // onstop releases the recorder; keep starts blocked until its final chunk arrives.
+    if (!mediaRecorderRef.current && mountedRef.current) setIsRecording(false);
+  }, [stopTracks]);
+  useEffect(() => {
+    const gate = recordingGateRef.current;
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      gate.invalidate();
+      handleStopRecording();
+      stopPlayback();
+    };
+  }, [handleStopRecording, stopPlayback]);
+  useEffect(() => {
+    if (disabled) {
+      recordingGateRef.current.invalidate();
+      handleStopRecording();
+      stopPlayback();
       setAudioBlob(null);
-    } catch (err) {
-      console.error("Mic access error:", err);
     }
-  };
+  }, [disabled, handleStopRecording, stopPlayback]);
 
-
-
-  const handleStopRecording = () => {
-    if (mediaRecorderRef.current && mediaRecorderRef.current.state === "recording") {
-      mediaRecorderRef.current.stop();
-      setIsRecording(false);
+  const handleStartRecording = async () => {
+    if (disabledRef.current || startingRef.current || mediaRecorderRef.current) return;
+    startingRef.current = true;
+    const ticket = recordingGateRef.current.begin();
+    if (!ticket) { startingRef.current = false; return; }
+    setIsStarting(true);
+    setErrorMessage("");
+    stopPlayback();
+    setAudioBlob(null);
+    try {
+      if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+        throw new Error("Recording is unavailable in this browser.");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current || disabledRef.current || !recordingGateRef.current.isCurrent(ticket)) {
+        stream.getTracks().forEach(track => track.stop());
+        recordingGateRef.current.finish(ticket);
+        return;
+      }
+      streamRef.current = stream;
+      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus', 'audio/ogg']
+        .find(type => MediaRecorder.isTypeSupported(type));
+      if (!mimeType) throw new Error("No compatible recording format is available.");
+      const recorder = new MediaRecorder(stream, { mimeType });
+      mediaRecorderRef.current = recorder;
+      const chunks = [];
+      let bytes = 0;
+      let tooLarge = false;
+      recorder.ondataavailable = (event) => {
+        if (!event.data?.size || tooLarge) return;
+        bytes += event.data.size;
+        if (bytes > MAX_AUDIO_BYTES) {
+          tooLarge = true;
+          chunks.length = 0;
+          if (mountedRef.current) setErrorMessage("Recording exceeds 2 MiB. Try a shorter recording.");
+          handleStopRecording();
+        } else chunks.push(event.data);
+      };
+      recorder.onerror = () => {
+        tooLarge = true;
+        if (mountedRef.current) setErrorMessage("Recording failed. Please try again.");
+        handleStopRecording();
+      };
+      recorder.onstop = () => {
+        const maySubmit = recordingGateRef.current.finish(ticket);
+        stopTracks(stream);
+        if (mediaRecorderRef.current !== recorder) return;
+        clearTimeout(timerRef.current);
+        mediaRecorderRef.current = null;
+        if (!mountedRef.current) return;
+        setIsRecording(false);
+        const blob = new Blob(chunks, { type: recorder.mimeType });
+        if (!maySubmit || disabledRef.current || tooLarge || !blob.size || blob.size > MAX_AUDIO_BYTES) return;
+        setAudioBlob(blob);
+        callbackRef.current?.(blob);
+      };
+      recorder.start(250);
+      setIsRecording(true);
+      timerRef.current = setTimeout(handleStopRecording, MAX_RECORDING_MS);
+    } catch {
+      recordingGateRef.current.finish(ticket);
+      stopTracks();
+      mediaRecorderRef.current = null;
+      if (mountedRef.current) setErrorMessage("Couldn't access the microphone. Allow microphone access and try again in a supported browser.");
+    } finally {
+      startingRef.current = false;
+      if (mountedRef.current) setIsStarting(false);
     }
   };
 
   const playRecording = () => {
-    if (audioBlob) {
-      // If something is already playing, stop it immediately
-      if (activeAudioRef.current) {
-        activeAudioRef.current.pause();
-        activeAudioRef.current.currentTime = 0;
-      }
-
-      const audioUrl = URL.createObjectURL(audioBlob);
-      const audio = new Audio(audioUrl);
-      activeAudioRef.current = audio;
-
-      audio.play();
-      
-      audio.onended = () => {
-        URL.revokeObjectURL(audioUrl);
-        activeAudioRef.current = null;
-      };
-    }
+    if (!audioBlob || disabled) return;
+    stopPlayback();
+    const audioUrl = URL.createObjectURL(audioBlob);
+    audioUrlRef.current = audioUrl;
+    const audio = new Audio(audioUrl);
+    activeAudioRef.current = audio;
+    audio.onended = stopPlayback;
+    audio.onerror = stopPlayback;
+    audio.play().catch(() => {
+      stopPlayback();
+      setErrorMessage("Couldn't play this recording.");
+    });
   };
 
   return (
@@ -124,6 +152,8 @@ function AudioRecorder({ onRecordingComplete }) {
 
         <Button
           onClick={isRecording ? handleStopRecording : handleStartRecording}
+          disabled={!isRecording && (disabled || isStarting)}
+          aria-label={isRecording ? "Stop recording" : "Start recording"}
           variant="outline"
           size="icon"
           className={`relative z-10 rounded-full w-20 h-20 border-2 transition-all duration-300 bg-transparent
@@ -141,10 +171,11 @@ function AudioRecorder({ onRecordingComplete }) {
       </div>
 
       <p className="text-xs font-bold tracking-widest text-[var(--text-main)] opacity-60 uppercase">
-        {isRecording ? 'Listening...' : 'Tap to Practice'}
+        {isRecording ? 'Listening (up to 29 seconds)...' : disabled ? 'Load a question to practice' : 'Tap to Practice'}
       </p>
 
-      {}
+      <p className="text-xs text-center text-[var(--text-muted)]">Audio is processed by external speech services. Record up to 29 seconds.</p>
+      {errorMessage && <p role="alert" className="text-sm text-red-500">{errorMessage}</p>}
       {audioBlob && (
         <Button
           onClick={playRecording}

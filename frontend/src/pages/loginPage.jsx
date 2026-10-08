@@ -35,9 +35,8 @@ function LoginPage({ user, isFetching }) {
     try {
       await signInWithEmailAndPassword(auth, cred.email, cred.password);
       navigate('/dashboard');
-    } catch (error) {
-      const systemMessage = error.message.replace(/^Firebase:\s*/i, "");
-      toast.error("Error: " + systemMessage);
+    } catch {
+      toast.error("Couldn't sign in. Check your details and try again.");
     }
   };
 
@@ -45,9 +44,8 @@ function LoginPage({ user, isFetching }) {
     try {
       await signInWithPopup(auth, googleProvider);
       toast.success('Logged in with Google!');
-    } catch (error) {
-      const systemMessage = error.message.replace(/^Firebase:\s*/i, "");
-      toast.error("Google Error: " + systemMessage);
+    } catch {
+      toast.error("Couldn't sign in with Google. Please try again.");
     }
   };
 

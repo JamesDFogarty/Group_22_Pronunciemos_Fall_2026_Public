@@ -100,10 +100,6 @@ def correct_pronunciation_azure(sentence, audio_path, dialect):
 	else:
 		output_mapping.transliterate_latam()
 		output_mapping.set_indices()
-	print(len(correct_pronunciation))
-	print(len(output_mapping.ipa_indices))
-	
-	print(dialect)
 	for i in range(len(correct_pronunciation)):
 		if i < len(output_mapping.ipa_indices):
 			index = output_mapping.ipa_indices[i][1]
@@ -124,7 +120,6 @@ def correct_pronunciation_with_accents(sentence, audio_path):
 	# Python translator to remove punctuation & whitespace
 	stress_translator = str.maketrans('', '', string.whitespace + 'ː' + 'ˑ' + "," + "ʼ" + "ˌ")
 	user_ipa = stress_tr.transcribe(audio_path)
-	print(user_ipa)
 	user_ipa = remove_double_letters(user_ipa)
 	user_ipa = preprocess_user_ipa(user_ipa)
 	user_ipa = user_ipa.translate(stress_translator)
@@ -144,8 +139,6 @@ def compare_strings(sentence, user_ipa, pronunciation_scores):
 	indices = copy.deepcopy(sentence_mapping.ipa_indices)
 	sentence_mapping.transliterate_stress()
 	correct_ipa = sentence_mapping.get_ipa()
-	print("User ipa: " + user_ipa)
-	print("Correct ipa: " + correct_ipa)
 	sentence_mapping.set_indices()
 	sequence_matcher = SequenceMatcher(None, user_ipa, correct_ipa)
 	opcode_list = sequence_matcher.get_opcodes()
@@ -159,8 +152,6 @@ def compare_strings(sentence, user_ipa, pronunciation_scores):
 
 	# Send output as array of written letter(s) followed by whether those letters were pronounced correctly
 	# Use Azure to check if the IPA letters are correct, Whisper to check stress
-	print("azure array length: " + str(len(pronunciation_scores)))
-	print("indice length: " + str(len(indices)))
 	for i in range(len(pronunciation_scores)):
 		if i < len(indices) and indices[i][1] < len(sentence_mapping.ipa_mapping):
 			index = indices[i][1]
@@ -253,10 +244,7 @@ def insert_incorrect(sentence_mapping, user_ipa, correct_ipa, start_pos, end_pos
 	if "ˈ" in user_ipa:
 		# Approximate where the incorrect syllable starts and ends in correct_ipa
 		approx_pos = round(user_ipa.index("ˈ") / len(user_ipa) * (end_pos - start_pos)) + start_pos
-		print("Approx: " + str(approx_pos) + " " + " start: " + str(start_pos))
 		start = sentence_mapping.ipa_indices[approx_pos][1]
-		print(start)
-		print(len(sentence_mapping.syllable_mapping))
 		start = sentence_mapping.syllable_mapping[start][1]
 		end = sentence_mapping.syllable_mapping[start][2]
 		for i in range(start, end):
