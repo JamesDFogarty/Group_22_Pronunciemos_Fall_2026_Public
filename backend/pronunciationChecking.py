@@ -84,8 +84,8 @@ def attach_heard_phonemes(sentence, dialect, output_str, whisper_ipa):
 
 
 # Check pronunciation with Azure Pronunciation Assessment tool
-def correct_pronunciation_azure(sentence, audio_path, dialect):
-	correct_pronunciation = stt.azure_transcribe(audio_path, sentence, dialect)
+def correct_pronunciation_azure(sentence, audio_path, dialect, threshold=75):
+	correct_pronunciation = stt.azure_transcribe(audio_path, sentence, dialect, threshold)
 	output_mapping = epi.sentenceMapping(sentence)
 	if dialect == "spain":
 		output_mapping.transliterate_eu()
@@ -116,7 +116,7 @@ def correct_pronunciation_azure(sentence, audio_path, dialect):
 	return output_str
 
 # Check pronunciation for accent marks lesson
-def correct_pronunciation_with_accents(sentence, audio_path):
+def correct_pronunciation_with_accents(sentence, audio_path, threshold=75):
 	# Python translator to remove punctuation & whitespace
 	stress_translator = str.maketrans('', '', string.whitespace + 'ː' + 'ˑ' + "," + "ʼ" + "ˌ")
 	user_ipa = stress_tr.transcribe(audio_path)

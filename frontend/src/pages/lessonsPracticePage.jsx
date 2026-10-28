@@ -422,10 +422,11 @@ const sendAudioToServer = async (blob) => {
         const generatedSentence = selectedText || spanishSentence;
         const dialect = topic === "accent_marks" ? topic : lesson;
         const payload = { 
-            base64_data: base64data, 
-            mime_type: blob.type || "audio/webm",
-            sentence: generatedSentence, 
-            dialect,
+          base64_data: base64data, 
+          mime_type: blob.type || "audio/webm",
+          sentence: generatedSentence, 
+          dialect,
+          difficulty: level,
         };
         const azureResponse = await api.post("checkPronunciation", payload, { signal: controller.signal });
         if (!isCurrent()) return;

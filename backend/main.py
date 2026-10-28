@@ -24,6 +24,7 @@ from models import (AudioData, BaseSchema, CoachingData, Counter, Identifier,
                     Topic, TranscriptionData, UID)
 from security import SecurityMiddleware, firebase_app, finish_thread
 
+
 load_dotenv()
 logger = logging.getLogger("pronunciemos.api")
 BASE_DIR = Path(__file__).resolve().parent
@@ -255,6 +256,8 @@ def updateActivityHistory(uid: UID, activity: Annotated[str, Query(min_length=1,
 
 
 # Mirrors the existing lesson categories, including regional completion keys.
+DEFAULT_ACCURACY_THRESHOLD = 75
+DIFFICULTY_THRESHOLDS = {"complex_sentences": 70}
 COMBO_LESSONS = (
     {"a", "e", "i", "o", "u"},
     {"soft_consonants", "hard_consonants", "vowel_consonant_combos"},
@@ -360,6 +363,7 @@ async def send_voice_note(data: AudioData):
 
 
 def assessment_worker(data):
+    threshold = DIFFICULTY_THRESHOLDS.get(data.difficulty, DEFAULT_ACCURACY_THRESHOLD)
     from audio_security import validated_audio
     with validated_audio(data.base64_data, data.mime_type) as (_source, wav):
         import pronunciationChecking
@@ -370,7 +374,7 @@ def assessment_worker(data):
         # TemporaryDirectory can delete their shared request-local WAV.
         with ThreadPoolExecutor(max_workers=2) as executor:
             azure = executor.submit(pronunciationChecking.correct_pronunciation_azure,
-                                    data.sentence, wav, data.dialect)
+                                    data.sentence, wav, data.dialect, threshold)
             whisper = executor.submit(stt.transcribe, wav)
             output, whisper_ipa = azure.result(), whisper.result()
         return pronunciationChecking.attach_heard_phonemes(

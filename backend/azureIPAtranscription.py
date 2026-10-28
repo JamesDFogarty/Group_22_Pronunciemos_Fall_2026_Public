@@ -11,6 +11,7 @@ from fastapi import HTTPException
 
 SPEECH_TIMEOUT_SECONDS = 40
 _speech_slots = threading.BoundedSemaphore(4)
+DEFAULT_ACCURACY_THRESHOLD = 75
 
 
 def _recognize_with_deadline(recognizer, resources, deadline):
@@ -48,7 +49,7 @@ def _recognize_with_deadline(recognizer, resources, deadline):
 	return state["result"]
 
 # Get accuracy of each IPA symbol of correct pronunciation from Azure's Pronunciation Assessment tool
-def azure_transcribe(filepath, sentence, dialect):
+def azure_transcribe(filepath, sentence, dialect, threshold=DEFAULT_ACCURACY_THRESHOLD):
 	deadline = time.monotonic() + SPEECH_TIMEOUT_SECONDS
 	speech_config = speechsdk.SpeechConfig(subscription=os.getenv("AZURE_API_KEY"), endpoint=os.getenv("AZURE_ENDPOINT"))
 	speech_config.set_property(speechsdk.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs, "10000")
@@ -110,7 +111,7 @@ def azure_transcribe(filepath, sentence, dialect):
 	try:
 		for word in pronunciation_assessment_result.words:
 			for phoneme in word.phonemes:
-				pronounced_correctly.append(True if phoneme.accuracy_score >= 80 else False)
+				pronounced_correctly.append(phoneme.accuracy_score >= threshold)
 	except Exception:
 		speech_recognition_result = _recognize_with_deadline(speech_recognizer, (stream, audio_config), deadline)
 		if speech_recognition_result.reason == speechsdk.ResultReason.Canceled:
@@ -120,6 +121,6 @@ def azure_transcribe(filepath, sentence, dialect):
 		if (hasattr(pronunciation_assessment_result, "words")):
 			for word in pronunciation_assessment_result.words:
 				for phoneme in word.phonemes:
-					pronounced_correctly.append(True if phoneme.accuracy_score >= 80 else False)
+					pronounced_correctly.append(phoneme.accuracy_score >= threshold)
 
 	return pronounced_correctly
