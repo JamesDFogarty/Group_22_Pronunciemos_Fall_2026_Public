@@ -510,14 +510,21 @@ const sendAudioToServer = async (blob) => {
                   }, { signal: controller.signal });
                   if (!isCurrent()) return;
 
+                  const tipHtml = (coachingResponse.data.coach_tip ?? "")
+                    .split(/<br\s*\/?>/gi)
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                    .map((s) => `<p class="mb-3 last:mb-0">${escapeHtml(s)}</p>`)
+                    .join("");
+
                   const finalHtml = `${statusMessage}${html}<div class='mt-6 p-4 rounded-2xl bg-black/10 border border-[var(--brand-gold)]/20 text-[20px] italic text-[var(--text-main)]'>
-                      ${escapeHtml(coachingResponse.data.coach_tip ?? "")}
-                  </div>`;
+                    ${tipHtml}
+                    </div>`;
                   setFeedbackBox(finalHtml);
-              } catch {
-                  if (!isCurrent()) return;
-                  setFeedbackBox(`${statusMessage}${html}`);
-              }
+                  } catch {
+                    if (!isCurrent()) return;
+                    setFeedbackBox(`${statusMessage}${html}`);
+                  }
             }
 
     } catch {
