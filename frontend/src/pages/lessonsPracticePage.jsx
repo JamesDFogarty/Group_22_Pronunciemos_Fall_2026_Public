@@ -612,6 +612,19 @@ const sendAudioToServer = async (blob) => {
       navigate(practicePath);
     }
   };
+  
+  const handleContinuePractice = () => {
+  // Same bookkeeping handleFinishAndNext does, but stay on this lesson.
+  setAmountToPracticeSession(prev => prev - 1);
+  setCorrectAmount(0);
+  setCurrentAccuracy(0);
+  setUses(0);
+  setAttempts(0);
+  setLessonComplete(false);
+  setCurrentCorrect(false);
+  setShowConfetti(false);
+  fetchSentence();   // already clears the old sentence, feedback and selection
+};
 
   const completeTopic = async () => {
     toast("Congratulations! You've completed this topic.");
@@ -747,7 +760,7 @@ const sendAudioToServer = async (blob) => {
   };
 
   return (
-    <div className="flex flex-col items-center min-h-screen p-6 relative bg-[var(--bg-main)] transition-all duration-500 overflow-x-hidden lesson-content-container">
+    <div className="flex flex-col items-center min-h-screen p-3 relative bg-[var(--bg-main)] transition-all duration-500 overflow-x-hidden lesson-content-container">
     {showConfetti && (
       <Confetti
         width={dimensions.width}
@@ -767,7 +780,7 @@ const sendAudioToServer = async (blob) => {
   
       <main className="relative z-10 w-full max-w-5xl flex flex-col items-center">
         
-        <div className="w-full mb-10 px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="w-full mb-4 px-4 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left flex-1">
             <span className="text-[var(--brand-gold)] text-[20px] font-black uppercase tracking-[0.4em] mb-2 block opacity-70">
               Training Module
@@ -787,12 +800,12 @@ const sendAudioToServer = async (blob) => {
           </div>
         </div>
   
-        <Card className="w-full rounded-[60px] p-8 md:p-16 border-2 bg-[var(--bg-card)] border-[var(--border-color)] shadow-2xl transition-all duration-500 min-h-[500px] flex flex-col">
-          <CardContent className="p-0 flex flex-col items-center flex-grow space-y-12">
+        <Card className="w-full rounded-3xl p-4 md:p-8 border-2 bg-[var(--bg-card)] border-[var(--border-color)] shadow-2xl transition-all duration-500   flex flex-col">
+          <CardContent className="p-0 flex flex-col items-center flex-grow space-y-4">
             
             <div className="text-center w-full relative">
               <div 
-                className="text-4xl md:text-6xl font-black leading-tight text-[var(--text-main)] tracking-tight min-h-[160px] max-w-4xl mx-auto flex items-center justify-center transition-all duration-300" 
+                className="text-4xl md:text-6xl font-black leading-tight text-[var(--text-main)] tracking-tight min-h-[100px] max-w-4xl mx-auto flex items-center justify-center transition-all duration-300" 
                 id="sentenceBox"
                 suppressHydrationWarning
               >
@@ -806,7 +819,7 @@ const sendAudioToServer = async (blob) => {
               {questionError && <p role="alert" className="mt-4 text-red-500">{questionError}</p>}
               
   
-              <div className="flex flex-wrap justify-center gap-4 mt-8">
+              <div className="flex flex-wrap justify-center gap-3 mt-4">
                 <Button
                   onClick={() => handlePlayAudio(spanishSentence)}
                   disabled={loading || isSpeaking || !validSentence(spanishSentence)}
@@ -835,7 +848,7 @@ const sendAudioToServer = async (blob) => {
                 )}
               </div>
   
-              <div className="mt-12 pt-8 border-t border-[var(--border-color)] flex flex-col items-center gap-4">
+              <div className="mt-12 pt-8 border-t border-[var(--border-color)] flex flex-col items-center gap-2">
                 <p className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest opacity-60">
                   Isolation Mode: Highlight text above to practice specific fragments
                 </p>
@@ -854,7 +867,7 @@ const sendAudioToServer = async (blob) => {
               </div>
             </div>
   
-            <div className="w-full max-w-2xl p-10 rounded-[40px] bg-[var(--bg-main)] border-2 border-[var(--border-color)] relative shadow-inner">
+            <div className="w-full max-w-2xl p-10 rounded-3xl bg-[var(--bg-main)] border-2 border-[var(--border-color)] relative shadow-inner">
               <AudioRecorder onRecordingComplete={handleAudioRecording} disabled={loading || !validSentence(spanishSentence)} />
               {isEvaluating && <p role="status" className="mt-3 text-center">Checking your recording...</p>}
               {selectedText && (
@@ -900,13 +913,23 @@ const sendAudioToServer = async (blob) => {
             )}
 
             {isLessonComplete && (
-                <Button 
-                    onClick={handleFinishAndNext}
-                    className="w-full py-12 rounded-[30px] bg-green-500 text-black text-3xl font-black shadow-xl"
+              <div className="w-full flex flex-col sm:flex-row gap-4">
+                <Button
+                onClick={() => navigate('/lessons')}
+                variant="ghost"
+                className="flex-1 py-12 rounded-[30px] bg-[var(--brand-gold)] text-black text-2xl font-black shadow-xl"
                 >
-                    Finish Lesson
+                  Lesson Selection
                 </Button>
+                <Button
+                onClick={handleContinuePractice}
+                className="flex-1 py-12 rounded-[30px] bg-green-500 text-black text-2xl font-black shadow-xl"
+                >
+                  Continue Practicing
+                </Button>
+              </div>
             )}
+
           </CardContent>
         </Card>
         {}
