@@ -27,6 +27,7 @@ class AudioData(APIModel):
 class TranscriptionData(AudioData):
     sentence: Sentence
     dialect: Dialect
+    difficulty: Identifier | None = None
 
 
 FeedbackText = Annotated[str, StringConstraints(max_length=128)]
