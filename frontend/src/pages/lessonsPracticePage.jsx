@@ -804,12 +804,7 @@ const sendAudioToServer = async (blob) => {
               </div>
 
               {questionError && <p role="alert" className="mt-4 text-red-500">{questionError}</p>}
-              {feedbackHTML && (
-                <div
-                  className="mt-6 w-full rounded-2xl border-2 border-[var(--border-color)] px-6 py-4 text-center"
-                  dangerouslySetInnerHTML={{ __html: feedbackHTML }}
-                />
-              )}
+              
   
               <div className="flex flex-wrap justify-center gap-4 mt-8">
                 <Button
@@ -869,6 +864,12 @@ const sendAudioToServer = async (blob) => {
                 </div>
               )}
             </div>
+            {feedbackHTML && (
+                <div
+                  className="mt-6 w-full rounded-2xl border-2 border-[var(--border-color)] px-6 py-4 text-center"
+                  dangerouslySetInnerHTML={{ __html: feedbackHTML }}
+                />
+              )}
   
             <div className="w-full pt-4">
               <h3 className="text-center font-black text-[10px] uppercase tracking-[0.4em] text-[var(--text-muted)] mb-8 opacity-80">
