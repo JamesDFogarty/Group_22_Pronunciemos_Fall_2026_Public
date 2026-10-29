@@ -195,17 +195,23 @@ class SecurityMiddleware:
                 raise HTTPException(429, "Request limit exceeded.")
             uid = None
             if not public and scope["method"] != "OPTIONS":
-                auth_headers = [v for k, v in scope["headers"] if k.lower() == b"authorization"]
-                if len(auth_headers) != 1:
-                    raise HTTPException(401, "Authentication required.")
-                value = auth_headers[0].decode("latin1")
-                match = re.fullmatch(r"Bearer ([A-Za-z0-9_.-]{1,8192})", value, flags=re.IGNORECASE)
-                if not match:
-                    raise HTTPException(401, "Invalid authentication.")
-                uid = await finish_thread(verify_token, match.group(1))
-                if not self.users.allow(uid) or (path in AUDIO_ROUTES and not self.audio.allow(uid)):
-                    raise HTTPException(429, "Request limit exceeded.")
-                scope.setdefault("state", {})["uid"] = uid
+                if os.environ.get("DEMO_SKIP_AUTH") == "1":
+                    # TEMPORARY DEMO MODE: no token verification. Remove after the demo.
+                    key = "demo:" + peer
+                    if not self.users.allow(key) or (path in AUDIO_ROUTES and not self.audio.allow(key)):
+                        raise HTTPException(429, "Request limit exceeded.")
+                else:
+                    auth_headers = [v for k, v in scope["headers"] if k.lower() == b"authorization"]
+                    if len(auth_headers) != 1:
+                        raise HTTPException(401, "Authentication required.")
+                    value = auth_headers[0].decode("latin1")
+                    match = re.fullmatch(r"Bearer ([A-Za-z0-9_.-]{1,8192})", value, flags=re.IGNORECASE)
+                    if not match:
+                        raise HTTPException(401, "Invalid authentication.")
+                    uid = await finish_thread(verify_token, match.group(1))
+                    if not self.users.allow(uid) or (path in AUDIO_ROUTES and not self.audio.allow(uid)):
+                        raise HTTPException(429, "Request limit exceeded.")
+                    scope.setdefault("state", {})["uid"] = uid
             lengths = [v for k, v in scope["headers"] if k.lower() == b"content-length"]
             if lengths:
                 if len(lengths) != 1 or not re.fullmatch(rb"[0-9]+", lengths[0]):
