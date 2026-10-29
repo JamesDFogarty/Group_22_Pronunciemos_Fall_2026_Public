@@ -22,21 +22,33 @@ _firebase_lock = threading.Lock()
 
 
 def firebase_app():
-    """Keep existing credential sources; never create a shared credential file."""
     import firebase_admin
     from firebase_admin import credentials
+
     with _firebase_lock:
         try:
-            return firebase_admin.get_app()
+            app = firebase_admin.get_app()
         except ValueError:
-            path = Path(__file__).resolve().parent / "spanish-pronunciation-pro-firebase-adminsdk-fbsvc-c91263f812.json"
-            if path.exists():
-                credential = credentials.Certificate(str(path))
-            elif os.environ.get("FIREBASE_CREDENTIALS"):
-                credential = credentials.Certificate(json.loads(os.environ["FIREBASE_CREDENTIALS"]))
-            else:
-                credential = credentials.ApplicationDefault()
-            return firebase_admin.initialize_app(credential, {"httpTimeout": 10})
+            raw_credentials = os.environ.get("FIREBASE_CREDENTIALS")
+            if not raw_credentials:
+                raise RuntimeError("FIREBASE_CREDENTIALS is missing.")
+
+            service_account = json.loads(raw_credentials)
+            if service_account.get("project_id") != "pronunciemos-local":
+                raise RuntimeError("Wrong Firebase credential project.")
+
+            app = firebase_admin.initialize_app(
+                credentials.Certificate(service_account),
+                {
+                    "projectId": "pronunciemos-local",
+                    "httpTimeout": 10,
+                },
+            )
+
+        if app.project_id != "pronunciemos-local":
+            raise RuntimeError("Firebase project mismatch.")
+
+        return app
 
 
 def verify_token(token):
