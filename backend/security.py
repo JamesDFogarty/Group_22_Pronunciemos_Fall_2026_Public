@@ -21,22 +21,47 @@ AUDIO_ROUTES = {"/sendVoiceNote", "/checkPronunciation", "/get-coaching"}
 _firebase_lock = threading.Lock()
 
 
+EXPECTED_FIREBASE_PROJECT = os.environ.get("EXPECTED_FIREBASE_PROJECT", "pronunciemos-local")
+KEY_FILE = Path(__file__).resolve().parent / "spanish-pronunciation-pro-firebase-adminsdk-fbsvc-c91263f812.json"
+
+
+def _load_service_account():
+    """Return (source, info) from the key file, else FIREBASE_CREDENTIALS. No ADC fallback."""
+    candidates = []
+    if KEY_FILE.exists():
+        candidates.append(("key file", json.loads(KEY_FILE.read_text(encoding="utf-8"))))
+    raw = os.environ.get("FIREBASE_CREDENTIALS")
+    if raw:
+        candidates.append((".env FIREBASE_CREDENTIALS", json.loads(raw)))
+    if not candidates:
+        raise RuntimeError("No Firebase credentials: key file missing and FIREBASE_CREDENTIALS unset.")
+    projects = {name: info.get("project_id") for name, info in candidates}
+    if len(set(projects.values())) > 1:
+        # Project IDs are not secret; key material is never logged.
+        logger.warning("Firebase credential sources disagree: %s", projects)
+    return candidates[0]
+
+
 def firebase_app():
-    """Keep existing credential sources; never create a shared credential file."""
     import firebase_admin
     from firebase_admin import credentials
     with _firebase_lock:
         try:
             return firebase_admin.get_app()
         except ValueError:
-            path = Path(__file__).resolve().parent / "spanish-pronunciation-pro-firebase-adminsdk-fbsvc-c91263f812.json"
-            if path.exists():
-                credential = credentials.Certificate(str(path))
-            elif os.environ.get("FIREBASE_CREDENTIALS"):
-                credential = credentials.Certificate(json.loads(os.environ["FIREBASE_CREDENTIALS"]))
-            else:
-                credential = credentials.ApplicationDefault()
-            return firebase_admin.initialize_app(credential, {"httpTimeout": 10})
+            pass
+        source, info = _load_service_account()
+        project = info.get("project_id")
+        if project != EXPECTED_FIREBASE_PROJECT:
+            msg = f"Firebase credential from {source} is for '{project}', expected '{EXPECTED_FIREBASE_PROJECT}'."
+            logger.error(msg)
+            raise RuntimeError(msg)
+        app = firebase_admin.initialize_app(
+            credentials.Certificate(info),
+            {"projectId": project, "httpTimeout": 10},
+        )
+        logger.info("Firebase initialized: project=%s source=%s", project, source)
+        return app
 
 
 def verify_token(token):
